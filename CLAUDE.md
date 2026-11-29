@@ -1,0 +1,37 @@
+# CLAUDE.md — seaman2030
+
+Leia primeiro `docs/HANDOFF.md` (estado do projeto, decisões, pendências e armadilhas do ambiente). Este arquivo só resume as regras de trabalho.
+
+## Quem é o dono
+Anderson, estudante de Ciência da Computação (UNIFOR). Ele é o **revisor e dono do produto**; a IA escreve o código. Idioma: português do Brasil.
+
+## Como trabalhar com ele
+- Crítica direta, sem elogio genérico. Se algo estiver comum ou frágil, dizer.
+- **Explicar antes de avançar.** Cada decisão de arquitetura vem com o que se ganha e o que se paga (concessões). Ele usa o projeto para estudar *Fundamentos de Arquitetura de Software*. Ensinar de forma simples, passo a passo.
+- Não encher de perguntas. Perguntar só quando a resposta muda o que será feito.
+- Nunca usar analogias ou sugestões de modelagem/renderização 3D arquitetônica.
+- Sugerir diferenciais criativos (mecânicas, gamificação) em vez de só validar.
+
+## Regras do projeto
+- **Personagem original** (cão vira-lata com rosto humano). Não usar imagens, falas ou nomes do Seaman original ("Seaman" é marca registrada; o repositório é público). Estudar a *estrutura* dos temas do original, nunca copiar texto.
+- Entrada do jogador: no máximo **10 palavras / 120 caracteres**, validada no servidor, antes do `Brain` (ADR-0009).
+- O motor decide o estado; a LLM só fala (ADR-0002). Dependência: `domain/` não importa `infra/`.
+- Privacidade: nunca enviar e-mail nem nome do Google para a LLM (ADR-0007).
+- Não escrever código além do plano aprovado (`docs/fatia-0-plano.md`) sem aprovação.
+
+## Disciplina de testes
+- Todo teste de proteção só vale depois de **quebrar a proteção de propósito** e ver o teste falhar (teste de mutação manual). Já houve teste que passava com a violação plantada.
+- Preferir testes de propriedade (`fast-check`, semente fixa) para regras gerais, mais testes de fronteira nos limites (120 passa, 121 não).
+- Rodar de verdade e mostrar a saída; não afirmar que passa sem rodar.
+- Em `fast-check`, usar bloco com chaves no predicado (`(x) => { expect(...) }`).
+
+## ADRs
+Novo ADR em `docs/adr/NNNN-titulo.md` com: Status, Contexto, Decisão, **Concessões (ganhamos / pagamos)**, Consequências, Pendências.
+
+## Comandos
+`cd web && npm install && npm test` (Vitest) e `npm run typecheck`.
+
+## Ambiente (resumo; detalhe no HANDOFF)
+- A sessão em nuvem não enxerga o disco do usuário: gravar via `device_commit_files`.
+- `git push` pelo dispositivo é bloqueado. Caminho que funciona: criar um `git bundle` no disco, trazer com `device_stage_files`, clonar com `add_repo` (acesso de push) e fazer fast-forward + push de lá, mantendo os mesmos códigos de commit.
+- Commit no disco precisa de permissão de exclusão (`device_request_delete_permission`), senão o git deixa `.lock`. Identidade de commit: a dos commits existentes do repositório.
