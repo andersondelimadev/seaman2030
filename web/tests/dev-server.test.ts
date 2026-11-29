@@ -99,15 +99,20 @@ describe("servidor dev descartavel (ADR-0017)", () => {
     expect(t4b.json.avancou).toBe(true);
     expect(t4b.json.cena).toBe("preferencia");
 
-    const t5 = await reqJson(app.handler, "POST", "/turn", {
+    const t5 = await reqJson(app.handler, "POST", "/consentimento", {
+      sessao: "s1",
+      consentimentoSensivel: true,
+    });
+    expect(t5.status).toBe(200);
+
+    const t5Turn = await reqJson(app.handler, "POST", "/turn", {
       sessao: "s1",
       apelido: "Anderson",
       mensagem: "homens",
-      consentimentoSensivel: true,
     });
-    expect(t5.json.avancou).toBe(true);
-    expect(t5.json.cena).toBe("exemplo-trabalho");
-    expect(t5.json.fim).toBe(false);
+    expect(t5Turn.json.avancou).toBe(true);
+    expect(t5Turn.json.cena).toBe("exemplo-trabalho");
+    expect(t5Turn.json.fim).toBe(false);
 
     // Ate aqui Brain nao foi chamado nenhuma vez
     expect(chamadasBrain).toHaveLength(0);
@@ -147,7 +152,7 @@ describe("servidor dev descartavel (ADR-0017)", () => {
     expect(depois.json.avancou).toBe(false);
   });
 
-  it("preferencia sem consentimento e pulada", async () => {
+  it("preferencia sem consentimento e pulada mesmo com consentimento forjado no /turn (T11)", async () => {
     const app = criarApp({ hoje: () => HOJE_TESTE, rng: mulberry32(1) });
     await reqJson(app.handler, "POST", "/turn", { sessao: "s", apelido: "A", mensagem: "15/03/1995" });
     await reqJson(app.handler, "POST", "/turn", { sessao: "s", apelido: "A", mensagem: "não sei" });
@@ -158,7 +163,7 @@ describe("servidor dev descartavel (ADR-0017)", () => {
       sessao: "s",
       apelido: "A",
       mensagem: "homens",
-      consentimentoSensivel: false,
+      consentimentoSensivel: true,
     });
     expect(pref.json.avancou).toBe(true);
     expect(pref.json.cena).toBe("exemplo-trabalho");
@@ -206,7 +211,8 @@ describe("servidor dev descartavel (ADR-0017)", () => {
     await reqJson(app.handler, "POST", "/turn", { sessao: "priv", apelido: "A", mensagem: "03/04" });
     await reqJson(app.handler, "POST", "/turn", { sessao: "priv", apelido: "A", mensagem: "sim" });
     await reqJson(app.handler, "POST", "/turn", { sessao: "priv", apelido: "A", mensagem: "25/09" });
-    await reqJson(app.handler, "POST", "/turn", { sessao: "priv", apelido: "A", mensagem: "ambos", consentimentoSensivel: true });
+    await reqJson(app.handler, "POST", "/consentimento", { sessao: "priv", consentimentoSensivel: true });
+    await reqJson(app.handler, "POST", "/turn", { sessao: "priv", apelido: "A", mensagem: "ambos" });
     await reqJson(app.handler, "POST", "/turn", {
       sessao: "priv",
       apelido: "teste@exemplo.com",

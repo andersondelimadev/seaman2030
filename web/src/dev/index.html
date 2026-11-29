@@ -119,6 +119,9 @@
       erroEl.textContent = "";
       const res = await fetch("/abertura?sessao=" + encodeURIComponent(sessao));
       const d = await res.json();
+      if (typeof d.consentimentoSensivel === "boolean") {
+        consentEl.checked = d.consentimentoSensivel;
+      }
       atualizarStatus(d.humor, d.cena, d.bloqueado || d.fim, Boolean(d.sensivel));
       if (d.abertura) {
         addMsg(d.abertura, "bicho");
@@ -136,7 +139,6 @@
           sessao,
           apelido: apelidoEl.value,
           mensagem: texto,
-          consentimentoSensivel: consentEl.checked,
         }),
       });
       const d = await res.json();
@@ -152,7 +154,14 @@
       }
     }
 
-    consentEl.addEventListener("change", atualizarMic);
+    consentEl.addEventListener("change", () => {
+      atualizarMic();
+      void fetch("/consentimento", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessao, consentimentoSensivel: consentEl.checked }),
+      });
+    });
 
     document.getElementById("form").addEventListener("submit", async (e) => {
       e.preventDefault();

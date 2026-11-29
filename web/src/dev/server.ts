@@ -26,6 +26,7 @@ type SessaoEstado = {
   fatos: string[];
   ficha: Record<string, Coletado>;
   famososUsados: string[];
+  consentimentoSensivel: boolean;
   bloqueado: boolean;
   falaBloqueio?: string;
 };
@@ -57,6 +58,7 @@ function estadoInicial(): SessaoEstado {
     fatos: [],
     ficha: {},
     famososUsados: [],
+    consentimentoSensivel: false,
     bloqueado: false,
   };
 }
@@ -147,8 +149,32 @@ export function criarApp(opcoes: AppOpcoes = {}) {
           fim: false,
           bloqueado: false,
           sensivel: Boolean(cena.campo?.sensivel),
+          consentimentoSensivel: st.consentimentoSensivel,
           humor: st.humor,
         });
+        return;
+      }
+
+      if (req.method === "POST" && path === "/consentimento") {
+        let body: Record<string, unknown>;
+        try {
+          body = JSON.parse(await lerBody(req)) as Record<string, unknown>;
+        } catch {
+          responderJson(res, 400, { erro: "JSON invalido" });
+          return;
+        }
+        const sessaoId = typeof body.sessao === "string" ? body.sessao.trim() : "";
+        if (!sessaoId || sessaoId.length > 80) {
+          responderJson(res, 400, { erro: "sessao invalida" });
+          return;
+        }
+        if (typeof body.consentimentoSensivel !== "boolean") {
+          responderJson(res, 400, { erro: "consentimentoSensivel deve ser booleano" });
+          return;
+        }
+        const st = obterOuCriar(sessaoId);
+        st.consentimentoSensivel = body.consentimentoSensivel;
+        responderJson(res, 200, { ok: true, consentimentoSensivel: st.consentimentoSensivel });
         return;
       }
 
@@ -182,7 +208,6 @@ export function criarApp(opcoes: AppOpcoes = {}) {
         const sessaoId = typeof body.sessao === "string" ? body.sessao.trim() : "";
         const apelido = typeof body.apelido === "string" ? body.apelido.trim() : "";
         const mensagem = body.mensagem;
-        const consentimentoSensivel = Boolean(body.consentimentoSensivel);
 
         if (!sessaoId || sessaoId.length > 80) {
           responderJson(res, 400, { erro: "sessao invalida" });
@@ -236,7 +261,7 @@ export function criarApp(opcoes: AppOpcoes = {}) {
             ultimaFala: st.ultimaFala,
             fatos: st.fatos,
             humor: st.humor,
-            consentimentoSensivel,
+            consentimentoSensivel: st.consentimentoSensivel,
             famososUsados: st.famososUsados,
             ficha: st.ficha,
           },
