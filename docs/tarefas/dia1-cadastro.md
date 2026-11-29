@@ -99,4 +99,74 @@ Atualizar `docs/HANDOFF.md` (ADR-0016, nova contagem de testes e mutantes, esta 
 `cd web && npm ci && npm run typecheck && npm test` verdes; todos os mutantes listados pegos; nenhum teste existente alterado além de adaptação mecânica; `git diff` sem arquivo fora do escopo; seção `## Resultado` preenchida.
 
 ## Resultado
-(preenchido pelo agente de código)
+
+### Comandos rodados e contagem de testes
+- `cd web && npm run typecheck`: **0 erros** (`tsc --noEmit`).
+- `cd web && npm test`: **14 arquivos, 306 testes passando** (182 anteriores + 124 novos: 41 em `data.test.ts`, 58 em `campos.test.ts`, 12 em `handleTurn.test.ts`, 2 em `humor.test.ts`, 11 em `roteiro.test.ts`).
+- `python docs/mutacao-manual-cadastro.py`: **42 de 42 mutantes pegos** (0 sobreviventes).
+
+### Commits realizados (sem push)
+- `007de94` T1: parser e validacao de datas e idade no dominio
+- `ccca9c5` T1: reforca testes de parseDiaMes e normalizacao
+- `480c000` T2: leitura deterministica de campos e consentimento sensivel
+- `ad837ef` T3: integra cenas de campo, portao de idade e humor no handleTurn
+- `7d5348c` T2/T3: corrige negacao em preferencia, remove HOJE_PADRAO e testa motivo em coletado
+- `fa0485d` T2/T3: inclui nem e jamais na negacao, valida mensagem do throw e remove checagem morta
+- `d16b33a` T4: adiciona cenas de cadastro do Dia 1 e testes de roteiro e Guard
+- `eb840af` T4: reforca dicas de formato, adiciona semDado e testes ponta a ponta
+- `26a083a` T4: proibe promessa de dado salvo em semDado e exige aviso em repete
+- *(commit T5 a seguir com HANDOFF, script de mutacao e esta secao)*
+
+### Saída do script de mutação (`docs/mutacao-manual-cadastro.py`)
+```text
+PEGO        T1: >= vira > em podeJogar
+PEGO        T1: IDADE_MINIMA vira 15
+PEGO        T1: IDADE_MINIMA vira 17
+PEGO        T1: < vira <= em idadeEm
+PEGO        T1: esquece limite futuro
+PEGO        T1: limite de 120 anos vira 121
+PEGO        T1: ehBissexto ignora seculo
+PEGO        T1: aceita ano de 2 digitos (15/03/95)
+PEGO        T1: regex ano \d{4} -> \d{2,4} (parseDiaMes)
+PEGO        T1: nao consome todos os tokens em parseDataCompleta
+PEGO        T1: nao consome todos os tokens em parseDiaMes
+PEGO        T1: parseDiaMes devolve o ano
+PEGO        T1: aceita 31 em abril
+PEGO        T1: remove normalizar() em tokenizar
+PEGO        T2: esquece regra 'nao sou solteiro'
+PEGO        T2: recusa em campo obrigatorio vira valida
+PEGO        T2: podePerguntar ignora consentimento
+PEGO        T2: desconhecido vale fora de dia-mes
+PEGO        T2: 'homens e mulheres' vira so homens
+PEGO        T2: remove regra de negacao em lerPreferencia
+PEGO        T2: remove 'nem' da negacao em lerPreferencia
+PEGO        T2: remove 'jamais' da negacao em lerPreferencia
+PEGO        T2: remove throw de deps.hoje em lerCampo
+PEGO        T3: data do menor aparece em coletado
+PEGO        T3: bloqueado ausente
+PEGO        T3: checagem de idade usa > no lugar de >=
+PEGO        T3: checagem de idade ignorada
+PEGO        T3: Brain chamado em cena de campo
+PEGO        T3: sensivel lida sem consentimento
+PEGO        T3: ok:false sobe rancor
+PEGO        T3: ok:true nao zera raiva
+PEGO        T3: coletado sem motivo na ramificacao de sucesso
+PEGO        T3: usa confirmacoes no lugar de semDado
+PEGO        T3: coletado presente em cena sem campo
+PEGO        T4: repeticao com / (Guard pega)
+PEGO        T4: tira dica da preferencia
+PEGO        T4: remove recusaIdade
+PEGO        T4: remove pulou da preferencia
+PEGO        T4: tira 'Se nao sabe' de repete do pai
+PEGO        T4: tira 'Se nao sabe' de repetePassivo da mae
+PEGO        T4: tira 'com quatro digitos' do jogador
+PEGO        T4: semDado afirma que guardou
+42 de 42 pegos
+```
+
+### Pendências e dúvidas registradas
+- `lacunas` e `mapearCena` (`src/domain/arvore.ts`) ainda não entendem cenas com `campo` (**T6**).
+- Definir saída para quem se recusa a dar a data de nascimento (campo obrigatório hoje repete indefinidamente).
+- Definir fala de falha de leitura para quem trava no teto de raiva.
+- Persistência da ficha do jogador no banco (RLS e eventual criptografia em repouso).
+- Decidir se `falaDeRepeticao` deve omitir `scene.abertura` quando a dica de formato já estiver no prefixo de `repete`.
