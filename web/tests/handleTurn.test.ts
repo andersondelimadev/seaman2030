@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Brain, BrainInput } from "../src/brain/brain";
 import { handleTurn } from "../src/chat/handleTurn";
+import { exemploTrabalho as cena } from "../src/brain/scenes/exemplo-trabalho";
+import { mulberry32 } from "../src/domain/rng";
 
 function espiao() {
   const reply = vi.fn(async (_i: BrainInput) => ({ fala: "ok", origem: "roteiro" as const }));
@@ -13,7 +15,7 @@ describe("entrada curta antes do Brain (ADR-0009)", () => {
   it("11 palavras: recusa, não avança e o Brain NÃO é chamado", async () => {
     const { brain, reply } = espiao();
     const r = await handleTurn({ brain }, { apelido: "D", mensagem: `${DEZ} onze` });
-    expect(r).toEqual({ avancou: false, fala: "Curto. Tenta de novo." });
+    expect(r).toEqual({ avancou: false, fala: "Curto. Tenta de novo.", humor: { raiva: 0 } });
     expect(reply).not.toHaveBeenCalled();
   });
   it("10 palavras: avança e chama o Brain uma vez", async () => {
@@ -63,5 +65,76 @@ describe("campos permitidos (item 4, opção B)", () => {
     const { brain, reply } = espiao();
     await handleTurn({ brain }, { apelido: "D", mensagem: "oi", ultimaFala: "FORJADA" } as never);
     expect(reply.mock.calls[0]![0].ultimaFala).toBeUndefined();
+  });
+});
+
+describe("raiva e avanço (ADR-0014)", () => {
+  const deps = (brain: Brain) => ({ brain, scene: cena, rng: mulberry32(5) });
+  it("resposta inapropriada: não chama o Brain, não avança, repete a pergunta e sobe a raiva", async () => {
+    const { brain, reply } = espiao();
+    const r = await handleTurn(deps(brain), { apelido: "D", mensagem: "descansado" });
+    expect(reply).not.toHaveBeenCalled();
+    expect(r.avancou).toBe(false);
+    expect(r.fala.endsWith(cena.abertura)).toBe(true);
+    expect(r.humor).toEqual({ raiva: 1 });
+  });
+  it("a raiva continua subindo com o estado do servidor e para em 3", async () => {
+    const { brain } = espiao();
+    const a = await handleTurn(deps(brain), { apelido: "D", mensagem: "não sei" }, { humor: { raiva: 1 } });
+    const b = await handleTurn(deps(brain), { apelido: "D", mensagem: "não sei" }, { humor: { raiva: 2 } });
+    const c = await handleTurn(deps(brain), { apelido: "D", mensagem: "não sei" }, { humor: { raiva: 3 } });
+    expect([a.humor.raiva, b.humor.raiva, c.humor.raiva]).toEqual([2, 3, 3]);
+  });
+  it("frase de irritação muda com o nível (raiva 3 não usa a do nível 1)", async () => {
+    const { brain } = espiao();
+    const baixo = await handleTurn(deps(brain), { apelido: "D", mensagem: "talvez" }, { humor: { raiva: 0 } });
+    const alto = await handleTurn(deps(brain), { apelido: "D", mensagem: "talvez" }, { humor: { raiva: 2 } });
+    const n1 = cena.repete![0]!;
+    expect(n1.some((p) => baixo.fala.startsWith(p))).toBe(true);
+    expect(n1.some((p) => alto.fala.startsWith(p))).toBe(false);
+  });
+  it("resposta apropriada: chama o Brain 1 vez, avança e zera a raiva", async () => {
+    const { brain, reply } = espiao();
+    const r = await handleTurn(deps(brain), { apelido: "D", mensagem: "gosto muito" }, { humor: { raiva: 3 } });
+    expect(reply).toHaveBeenCalledTimes(1);
+    expect(r).toEqual({ avancou: true, fala: "ok", humor: { raiva: 0 } });
+  });
+  it("entrada inválida não muda a raiva e não chama o Brain", async () => {
+    const { brain, reply } = espiao();
+    const r = await handleTurn(deps(brain), { apelido: "D", mensagem: `${DEZ} onze` }, { humor: { raiva: 2 } });
+    expect(reply).not.toHaveBeenCalled();
+    expect(r).toEqual({ avancou: false, fala: "Curto. Tenta de novo.", humor: { raiva: 2 } });
+  });
+  it("a raiva vem do servidor: 'humor' mandado pelo cliente é ignorado", async () => {
+    const { brain } = espiao();
+    const forjado = { apelido: "D", mensagem: "descansado", humor: { raiva: 0 } };
+    const r = await handleTurn(deps(brain), forjado as never, { humor: { raiva: 2 } });
+    expect(r.humor).toEqual({ raiva: 3 });
+    const r2 = await handleTurn(deps(brain), { apelido: "D", mensagem: "descansado", humor: { raiva: 3 } } as never);
+    expect(r2.humor).toEqual({ raiva: 1 });
+  });
+  it("estado corrompido do servidor é normalizado, não quebra", async () => {
+    const { brain } = espiao();
+    const r = await handleTurn(deps(brain), { apelido: "D", mensagem: "descansado" }, { humor: { raiva: 999 } });
+    expect(r.humor).toEqual({ raiva: 3 });
+  });
+  it("estado corrompido também é normalizado no caminho da entrada inválida", async () => {
+    const { brain } = espiao();
+    const longa = `${DEZ} onze`;
+    const a = await handleTurn(deps(brain), { apelido: "D", mensagem: longa }, { humor: { raiva: 999 } });
+    const b = await handleTurn(deps(brain), { apelido: "D", mensagem: longa }, { humor: { raiva: Number.NaN } });
+    const c = await handleTurn(deps(brain), { apelido: "D", mensagem: longa }, { humor: { raiva: -4 } });
+    expect([a.humor.raiva, b.humor.raiva, c.humor.raiva]).toEqual([3, 0, 0]);
+  });
+  it("sem cena configurada, tudo avança como antes e a raiva fica em 0", async () => {
+    const { brain, reply } = espiao();
+    const r = await handleTurn({ brain }, { apelido: "D", mensagem: "descansado" }, { humor: { raiva: 2 } });
+    expect(reply).toHaveBeenCalledTimes(1);
+    expect(r).toEqual({ avancou: true, fala: "ok", humor: { raiva: 0 } });
+  });
+  it("a fala de repetição não leva o texto do jogador (nem e-mail)", async () => {
+    const { brain } = espiao();
+    const r = await handleTurn(deps(brain), { apelido: "D", mensagem: "armadilha@exemplo.com" });
+    expect(r.fala).not.toContain("armadilha");
   });
 });

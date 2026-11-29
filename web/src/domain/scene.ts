@@ -11,6 +11,10 @@ export type Scene = {
   /** Fala neutra quando não há reação para a leitura (ex.: "Hm. Continue."). */
   neutra: string;
   reacoes: Partial<Record<Reading, SceneLine[]>>;
+  /** ADR-0014: leituras que contam como resposta apropriada. Ausente = aceita tudo. */
+  espera?: readonly Reading[];
+  /** ADR-0014: frases de irritação por nível de raiva (índice 0 = nível 1). */
+  repete?: readonly (readonly string[])[];
 };
 
 export function chooseReaction(

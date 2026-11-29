@@ -5,6 +5,12 @@ export const exemploTrabalho: Scene = {
   id: "exemplo-trabalho",
   abertura: "Gosta disso ou só aguenta?",
   neutra: "Hm. Continue.",
+  espera: ["concorda", "discorda"],
+  repete: [
+    ["Não foi isso que eu perguntei.", "Responda o que eu perguntei."],
+    ["De novo. Preste atenção.", "Está me ouvindo? Responda."],
+    ["Já chega. Responda agora.", "Minha paciência acabou. Responda."],
+  ],
   reacoes: {
     concorda: [
       { peso: 3, tipo: "concordar", fala: "Raro. Anote isso." },

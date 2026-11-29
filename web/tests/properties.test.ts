@@ -266,7 +266,7 @@ describe("um turno de chat: propriedades", () => {
           expect(r.avancou).toBe(true);
         } else {
           expect(reply).not.toHaveBeenCalled();
-          expect(r).toEqual({ avancou: false, fala: REFUSAL_LINE });
+          expect(r).toEqual({ avancou: false, fala: REFUSAL_LINE, humor: { raiva: 0 } });
         }
       }),
     );
@@ -330,28 +330,42 @@ describe("simulação de 1000 turnos de conversa", () => {
     "a".repeat(130), "sim", "nunca", "ontem foi café", "não? sim? talvez", "meu email é fulano@site.com",
     "oi​oi​oi​oi​oi​oi​oi​oi​oi​oi​oi​oi",
   ];
-  it("1000 turnos aleatórios: nada quebra, regras de avanço e de repetição valem em todos", async () => {
+  it("1000 turnos com a regra de raiva: avanço, repetição e humor seguem o ADR-0014 em todos", async () => {
     const rng = mulberry32(2026);
     const brain = new ScriptedBrain(scene, mulberry32(7));
+    const deps = { brain, scene, rng: mulberry32(11) };
     let ultima: string | undefined;
+    let humor = { raiva: 0 };
     let avancou = 0;
+    let repetiu = 0;
     let recusou = 0;
     for (let i = 0; i < 1000; i++) {
       const msg = POOL[Math.floor(rng() * POOL.length)] ?? "";
-      const r = await handleTurn({ brain }, { apelido: "D", mensagem: msg }, { ultimaFala: ultima });
-      expect(r.avancou).toBe(validateInput(msg).ok);
+      const antes = humor.raiva;
+      const r = await handleTurn(deps, { apelido: "D", mensagem: msg }, { ultimaFala: ultima, humor });
+      const valida = validateInput(msg).ok;
+      const apropriada = valida && (scene.espera ?? []).includes(readAnswer(msg));
+      expect(r.avancou).toBe(apropriada);
       expect(validarFala(r.fala).ok || r.fala === REFUSAL_LINE).toBe(true);
-      if (r.avancou) {
-        avancou++;
-        if ((scene.reacoes[readAnswer(msg)] ?? []).length > 1) expect(r.fala).not.toBe(ultima);
-        ultima = r.fala;
-      } else {
+      expect(Number.isInteger(r.humor.raiva) && r.humor.raiva >= 0 && r.humor.raiva <= 3).toBe(true);
+      if (!valida) {
         recusou++;
         expect(r.fala).toBe(REFUSAL_LINE);
+        expect(r.humor.raiva).toBe(antes);
+      } else if (apropriada) {
+        avancou++;
+        expect(r.humor.raiva).toBe(0);
+        ultima = r.fala;
+      } else {
+        repetiu++;
+        expect(r.fala.endsWith(scene.abertura)).toBe(true);
+        expect(r.humor.raiva).toBe(Math.min(3, antes + 1));
       }
+      humor = r.humor;
     }
-    expect(avancou + recusou).toBe(1000);
-    expect(avancou).toBeGreaterThan(300);
+    expect(avancou + repetiu + recusou).toBe(1000);
+    expect(avancou).toBeGreaterThan(50);
+    expect(repetiu).toBeGreaterThan(200);
     expect(recusou).toBeGreaterThan(100);
   });
 });
