@@ -22,7 +22,7 @@ export const TATICAS_SARCASMO = [
 
 export const MAX_CELULA = 100;
 export const MAX_LINHAS = 40;
-const PROIBIDO_FALA = /["«»—]/;
+const PROIBIDO_FALA = /["«»—“”„‘’–]/;
 
 const TIPOS_SET = new Set<string>(TIPOS_PERGUNTA);
 const TATICAS_SET = new Set<string>(TATICAS_SARCASMO);
@@ -74,6 +74,10 @@ export function validarDia(arquivo: string, conteudo: string): string[] {
     }
 
     const [tema, tipo, reacao, tatica, memoria] = celulas as [string, string, string, string, string];
+
+    if (!tema.trim()) {
+      erros.push(`${arquivo} (linha ${numLinha}): célula "Tema" não pode ser vazia`);
+    }
 
     for (const [nomeCol, valor] of [
       ["Tema", tema],
