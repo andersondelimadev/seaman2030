@@ -16,7 +16,8 @@ Anderson, estudante de Ciência da Computação (UNIFOR). Ele é o **revisor e d
 - **Personagem original** (cão vira-lata com rosto humano). Não usar imagens, falas ou nomes do Seaman original ("Seaman" é marca registrada; o repositório é público). Estudar a *estrutura* dos temas do original, nunca copiar texto.
 - Entrada do jogador: no máximo **10 palavras / 120 caracteres**, validada no servidor, antes do `Brain` (ADR-0009).
 - O motor decide o estado; a LLM só fala (ADR-0002). Dependência: `domain/` não importa `infra/`.
-- Privacidade: nunca enviar e-mail nem nome do Google para a LLM (ADR-0007).
+- Privacidade: nunca enviar e-mail, link nem nome do Google para a LLM; o `Brain` só recebe o envelope `{apelido, mensagem, fatos}` (ADR-0007, 0013).
+- Voz é o modo principal; voz e texto passam pelo mesmo caminho de validação (ADR-0012). Fala do bicho passa pelo `Guard`.
 - Não escrever código além do plano aprovado (`docs/fatia-0-plano.md`) sem aprovação.
 
 ## Disciplina de testes

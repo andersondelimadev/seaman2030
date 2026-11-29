@@ -36,3 +36,8 @@ A leitura só ramifica onde é confiável: sim/não e palavras-chave claras. Tod
 - Definir os pesos iniciais e o teto de `imprevisivel` por dia (ajuste por teste de simulação dos 21 dias).
 - Definir a lista de tipos de leitura que o `ScriptedBrain` consegue ler com confiança.
 - Escolher o formato de arquivo das cenas (JSON ou YAML) na Fatia 1.
+
+## Adendo (2026-11-29)
+- Nova leitura **`incerto`** ("não sei", "talvez"): válida para o jogador, mas o bicho pode se irritar.
+- **Direção do jogo (a implementar, ADR-0014):** o bicho precisa de resposta **apropriada** para avançar; senão **repete a fala com mais raiva**, como o original. Isso pede estado de humor/raiva por turno, decidido pelo motor.
+- **Árvore de roteiros:** mapear respostas possíveis e finais, para simular e testar caminhos.

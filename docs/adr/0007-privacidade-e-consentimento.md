@@ -28,3 +28,8 @@ O jogo conversa sobre trabalho, saúde e família: dados sensíveis. Parte deles
 - Redigir o texto do consentimento (rascunho na Fatia 0, a ser validado por pessoa qualificada; isto não é aconselhamento jurídico).
 - Confirmar que "A e B ao mesmo tempo" significa dois níveis configuráveis, não os dois ligados ao mesmo tempo.
 - Verificar retenção e uso de dados do plano gratuito do provedor escolhido.
+
+## Adendo (2026-11-29)
+- O jogador pode dizer o próprio nome; ele não é removido. **E-mails e links nunca saem**, inclusive falados ("arroba", "ponto com"). Fato com e-mail/link é descartado.
+- O `Brain` recebe só o envelope `{apelido, mensagem, fatos}` (ver ADR-0013).
+- **Voz:** o STT do navegador pode enviar áudio ao fornecedor do navegador; o texto de consentimento deve dizer isso. Não guardamos áudio (ADR-0012).

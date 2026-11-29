@@ -1,7 +1,7 @@
 // ADR-0010: cena = abertura + leitura + reação (dados, não código).
 import { pickWeighted, type Rng, type Weighted } from "./rng";
 
-export type Reading = "concorda" | "discorda" | "pergunta" | "vago" | "ofensivo";
+export type Reading = "concorda" | "discorda" | "pergunta" | "incerto" | "vago" | "ofensivo";
 export type ReactionKind = "concordar" | "discordar" | "perguntar" | "opinar" | "desviar" | "imprevisivel";
 export type SceneLine = Weighted & { tipo: ReactionKind };
 

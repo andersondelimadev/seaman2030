@@ -16,6 +16,10 @@ export const exemploTrabalho: Scene = {
       { peso: 2, tipo: "discordar", fala: "Reclamar é fácil. Mudar dá trabalho." },
       { peso: 2, tipo: "perguntar", fala: "E por que não muda?" },
     ],
+    incerto: [
+      { peso: 3, tipo: "discordar", fala: "Não sabe? Pense melhor. Eu espero." },
+      { peso: 2, tipo: "perguntar", fala: "Nada passa pela sua cabeça? Nada?" },
+    ],
     vago: [
       { peso: 3, tipo: "desviar", fala: "Hm. Continue." },
       { peso: 1, tipo: "desviar", fala: "Falamos disso outro dia." },

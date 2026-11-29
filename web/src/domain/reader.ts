@@ -15,10 +15,15 @@ function tokens(text: string): string[] {
     .filter(Boolean);
 }
 
+// Frases de incerteza (comparadas por palavras inteiras): "não sei" NÃO é discordância.
+const INCERTEZA = ["nao sei", "sei la", "talvez", "depende", "nao tenho certeza", "tanto faz", "nao lembro", "nao faco ideia"];
+
 export function readAnswer(text: string): Reading {
   const t = tokens(text);
   if (t.some((w) => OFENSA.has(w))) return "ofensivo";
   if (text.includes("?")) return "pergunta";
+  const frase = ` ${t.join(" ")} `;
+  if (INCERTEZA.some((i) => frase.includes(` ${i} `))) return "incerto";
   if (t.some((w) => NEG.has(w))) return "discorda";
   if (t.some((w) => POS.has(w))) return "concorda";
   return "vago";

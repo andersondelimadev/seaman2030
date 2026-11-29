@@ -7,7 +7,8 @@ import { FallbackBrain } from "../src/brain/fallback";
 import { ScriptedBrain } from "../src/brain/scripted";
 import { exemploTrabalho as scene } from "../src/brain/scenes/exemplo-trabalho";
 import { handleTurn } from "../src/chat/handleTurn";
-import { countWords, REFUSAL_LINE, validateInput } from "../src/domain/input";
+import { validarFala } from "../src/domain/guard";
+import { countWords, normalizar, REFUSAL_LINE, validateInput } from "../src/domain/input";
 import { buildLlmPayload } from "../src/domain/payload";
 import { mulberry32, pickWeighted } from "../src/domain/rng";
 import { readAnswer } from "../src/domain/reader";
@@ -15,38 +16,35 @@ import { chooseReaction, type Reading } from "../src/domain/scene";
 
 fc.configureGlobal({ numRuns: 1000, seed: 20261128 });
 
-const LEITURAS: Reading[] = ["concorda", "discorda", "pergunta", "vago", "ofensivo"];
+const LEITURAS: Reading[] = ["concorda", "discorda", "pergunta", "incerto", "vago", "ofensivo"];
+const INVISIVEIS = ["​", "‌", "‍", "⁠", "﻿", "­", "\u0007"];
 const palavra = fc.stringMatching(/^[a-zA-Z]{1,8}$/);
 const separador = fc.constantFrom(" ", "  ", "\n", "\t");
 const frase = fc
   .tuple(fc.array(palavra, { minLength: 0, maxLength: 25 }), separador)
   .map(([ws, sep]) => ws.join(sep));
-const textoQualquer = fc.oneof(fc.string({ unit: "binary", maxLength: 200 }), frase);
+// Texto ASCII (aqui o oráculo "contar \S+" é independente do código).
+const textoAscii = fc.oneof(fc.string({ maxLength: 200 }), frase);
+const textoBinario = fc.string({ unit: "binary", maxLength: 300 });
 const NEUTRAS = ["trabalho", "sistema", "descansado", "cansado", "casa", "hoje", "ontem", "cafe", "musica"];
 const soNeutras = fc.array(fc.constantFrom(...NEUTRAS), { minLength: 1, maxLength: 8 }).map((w) => w.join(" "));
+const entrada = { apelido: "D", mensagem: "oi" };
+const roteiro: Brain = { reply: async () => ({ fala: "reserva", origem: "roteiro" }) };
 
 describe("limite de entrada: propriedades", () => {
-  it("ok se, e somente se, não vazio, até 120 caracteres e até 10 palavras", () => {
+  it("(ASCII) ok se, e somente se, não vazio, até 120 caracteres e até 10 palavras", () => {
     fc.assert(
-      fc.property(textoQualquer, (s) => {
+      fc.property(textoAscii, (s) => {
         const t = s.trim();
-        const palavras = (t.match(/\S+/g) ?? []).length; // outro jeito de contar (oráculo)
-        const esperado = t !== "" && t.length <= 120 && palavras <= 10;
-        expect(validateInput(s).ok).toBe(esperado);
+        const palavras = (t.match(/\S+/g) ?? []).length; // oráculo independente
+        expect(validateInput(s).ok).toBe(t !== "" && t.replace(/\s+/g, " ").length <= 120 && palavras <= 10);
       }),
     );
   });
-  it("de 1 a 10 palavras curtas sempre passa", () => {
+  it("de 1 a 10 palavras curtas sempre passa; de 11 a 40 sempre é recusada", () => {
     fc.assert(
-      fc.property(fc.array(palavra, { minLength: 1, maxLength: 10 }), (ws) => {
-        expect(validateInput(ws.join(" ")).ok).toBe(true);
-      }),
-    );
-  });
-  it("de 11 a 40 palavras sempre é recusada", () => {
-    fc.assert(
-      fc.property(fc.array(palavra, { minLength: 11, maxLength: 40 }), (ws) => {
-        expect(validateInput(ws.join(" ")).ok).toBe(false);
+      fc.property(fc.array(palavra, { minLength: 1, maxLength: 40 }), (ws) => {
+        expect(validateInput(ws.join(" ")).ok).toBe(ws.length <= 10);
       }),
     );
   });
@@ -64,10 +62,33 @@ describe("limite de entrada: propriedades", () => {
       }),
     );
   });
-  it("countWords concorda com o oráculo", () => {
+  it("separadores invisíveis NUNCA reduzem a contagem de palavras (item 3)", () => {
     fc.assert(
-      fc.property(textoQualquer, (s) => {
-        expect(countWords(s)).toBe((s.match(/\S+/g) ?? []).length);
+      fc.property(
+        fc.array(palavra, { minLength: 1, maxLength: 30 }),
+        fc.array(fc.constantFrom(...INVISIVEIS), { minLength: 1, maxLength: 5 }),
+        (ws, invs) => {
+          const texto = ws.map((w, i) => (i === 0 ? w : invs[i % invs.length] + w)).join("");
+          expect(countWords(texto)).toBe(ws.length);
+          expect(validateInput(texto).ok).toBe(ws.length <= 10 && Array.from(ws.join(" ")).length <= 120);
+        },
+      ),
+    );
+  });
+  it("normalizar é idempotente e nunca deixa invisível nem espaço duplo", () => {
+    fc.assert(
+      fc.property(textoBinario, (s) => {
+        const n = normalizar(s);
+        expect(normalizar(n)).toBe(n);
+        expect(n).not.toMatch(/[\p{Cf}\p{Cc}]/u);
+        expect(n).not.toMatch(/\s{2}/);
+      }),
+    );
+  });
+  it("countWords nunca lança erro, para qualquer texto", () => {
+    fc.assert(
+      fc.property(textoBinario, (s) => {
+        expect(countWords(s)).toBeGreaterThanOrEqual(0);
       }),
     );
   });
@@ -76,7 +97,7 @@ describe("limite de entrada: propriedades", () => {
 describe("leitura da resposta: propriedades", () => {
   it("nunca lança erro e sempre devolve uma leitura válida, sempre a mesma", () => {
     fc.assert(
-      fc.property(fc.string({ unit: "binary", maxLength: 300 }), (s) => {
+      fc.property(textoBinario, (s) => {
         const r = readAnswer(s);
         expect(LEITURAS).toContain(r);
         expect(readAnswer(s)).toBe(r);
@@ -94,6 +115,13 @@ describe("leitura da resposta: propriedades", () => {
     fc.assert(
       fc.property(soNeutras, soNeutras, (a, b) => {
         expect(readAnswer(`${a} não ${b}`)).toBe("discorda");
+      }),
+    );
+  });
+  it("'não sei' no meio de palavras neutras é sempre incerto", () => {
+    fc.assert(
+      fc.property(soNeutras, soNeutras, (a, b) => {
+        expect(readAnswer(`${a} não sei ${b}`)).toBe("incerto");
       }),
     );
   });
@@ -117,8 +145,7 @@ describe("escolha de fala: propriedades", () => {
         (seed, leitura, ultima) => {
           const { fala } = chooseReaction(scene, leitura, mulberry32(seed), ultima);
           expect(todas.has(fala) || fala === scene.neutra).toBe(true);
-          const opcoes = scene.reacoes[leitura] ?? [];
-          if (opcoes.length > 1) expect(fala).not.toBe(ultima);
+          if ((scene.reacoes[leitura] ?? []).length > 1) expect(fala).not.toBe(ultima);
         },
       ),
     );
@@ -153,34 +180,76 @@ describe("escolha de fala: propriedades", () => {
   });
 });
 
-describe("privacidade do payload: propriedades", () => {
-  const email = fc.stringMatching(/^[a-z]{3,8}@[a-z]{3,8}\.com$/);
-  const nome = fc.stringMatching(/^[A-Z][a-z]{3,8} [A-Z][a-z]{3,8}$/);
-  const variar = fc.constantFrom((s: string) => s, (s: string) => s.toUpperCase(), (s: string) => s.toLowerCase());
-  it("o payload nunca contém e-mail nem nome do Google, nem nas falas, fatos ou mensagem", () => {
+describe("envelope para a LLM: propriedades (ADR-0007)", () => {
+  const local = fc.stringMatching(/^[a-z][a-z0-9]{2,8}$/);
+  const dominio = fc.stringMatching(/^[a-z]{3,8}$/);
+  const email = fc.tuple(local, dominio, fc.constantFrom("com", "com.br", "org", "net")).map(([l, d, t]) => `${l}@${d}.${t}`);
+  const emailFalado = fc.tuple(local, dominio).map(([l, d]) => `${l} arroba ${d} ponto com`);
+  const link = fc.tuple(dominio, fc.constantFrom("https://", "http://", "www.")).map(([d, p]) => `${p}${d}.com/x?y=1`);
+  const caixa = fc.constantFrom((s: string) => s, (s: string) => s.toUpperCase(), (s: string) => s.toLowerCase());
+  const ruido = fc.string({ maxLength: 25 });
+
+  it("e-mail digitado, em qualquer caixa, nunca sai (mensagem, apelido ou fatos)", () => {
     fc.assert(
-      fc.property(
-        email,
-        nome,
-        variar,
-        fc.array(fc.string({ maxLength: 30 }), { maxLength: 12 }),
-        fc.string({ maxLength: 30 }),
-        (em, no, v, ruido, extra) => {
-          const perfil = { apelido: "Dedé", email: em, nomeGoogle: no };
-          const fatos = [...ruido, `escreveu ${v(em)}`, `${v(no)} gosta de café`, extra];
-          const mensagem = `meu e-mail é ${v(em)} e me chamo ${v(no)}`;
-          const texto = JSON.stringify(buildLlmPayload(perfil, mensagem, fatos)).toLowerCase();
-          expect(texto).not.toContain(em.toLowerCase());
-          expect(texto).not.toContain(no.toLowerCase());
-        },
-      ),
+      fc.property(email, caixa, ruido, ruido, (em, v, a, b) => {
+        const p = buildLlmPayload({ apelido: `${a}${v(em)}`, mensagem: `${a} ${v(em)} ${b}`, fatos: [`escreveu ${v(em)}`, "gosta de café"] });
+        expect(JSON.stringify(p).toLowerCase()).not.toContain(em.toLowerCase());
+        expect(p.fatos).toEqual(["gosta de café"]);
+      }),
     );
   });
-  it("nunca passa de 5 fatos", () => {
+  it("e-mail FALADO ('arroba') nunca sai", () => {
     fc.assert(
-      fc.property(fc.array(fc.string({ maxLength: 20 }), { maxLength: 40 }), (fatos) => {
-        const p = buildLlmPayload({ apelido: "D", email: "x@y.com", nomeGoogle: "Fulano Tal" }, "oi", fatos);
+      fc.property(emailFalado, (em) => {
+        const p = buildLlmPayload({ apelido: "D", mensagem: `meu email é ${em} obrigado`, fatos: [] });
+        expect(p.mensagem).not.toContain("arroba");
+        expect(p.mensagem).toBe("meu email é [removido] obrigado");
+      }),
+    );
+  });
+  it("links nunca saem", () => {
+    fc.assert(
+      fc.property(link, (l) => {
+        const p = buildLlmPayload({ apelido: "D", mensagem: `veja ${l} agora`, fatos: [] });
+        expect(p.mensagem).toBe("veja [removido] agora");
+      }),
+    );
+  });
+  it("texto sem e-mail nem link passa intacto (não mutila o que o jogador diz)", () => {
+    fc.assert(
+      fc.property(soNeutras, (s) => {
+        expect(buildLlmPayload({ apelido: "D", mensagem: s, fatos: [] }).mensagem).toBe(s);
+      }),
+    );
+  });
+  it("nunca passa de 5 fatos e o envelope só tem 3 campos", () => {
+    fc.assert(
+      fc.property(fc.array(fc.stringMatching(/^[a-z ]{1,20}$/), { maxLength: 40 }), (fatos) => {
+        const p = buildLlmPayload({ apelido: "D", mensagem: "oi", fatos });
         expect(p.fatos.length).toBeLessThanOrEqual(5);
+        expect(Object.keys(p).sort()).toEqual(["apelido", "fatos", "mensagem"]);
+      }),
+    );
+  });
+});
+
+describe("Guard: propriedades (item 6)", () => {
+  it("fala aprovada nunca tem e-mail, link, símbolo de voz, invisível, nem passa de 280", () => {
+    fc.assert(
+      fc.property(textoBinario, (s) => {
+        const r = validarFala(s);
+        if (r.ok) {
+          expect(r.fala.length).toBeGreaterThan(0);
+          expect(Array.from(r.fala).length).toBeLessThanOrEqual(280);
+          expect(r.fala).not.toMatch(/[*_#`~|<>[\]{}\\^=/@]|[\p{Cf}\p{Cc}]|\p{Extended_Pictographic}|https?:|www\./u);
+        }
+      }),
+    );
+  });
+  it("fala só de palavras neutras e pontuação simples sempre passa", () => {
+    fc.assert(
+      fc.property(soNeutras, fc.constantFrom(".", "!", "?", "...", ","), (s, p) => {
+        expect(validarFala(`${s}${p}`).ok).toBe(true);
       }),
     );
   });
@@ -189,10 +258,9 @@ describe("privacidade do payload: propriedades", () => {
 describe("um turno de chat: propriedades", () => {
   it("válida: Brain chamado 1 vez e passo avança; inválida: Brain 0 vezes e recusa", async () => {
     await fc.assert(
-      fc.asyncProperty(textoQualquer, async (msg) => {
+      fc.asyncProperty(fc.oneof(textoAscii, textoBinario), async (msg) => {
         const reply = vi.fn(async () => ({ fala: "ok", origem: "roteiro" as const }));
-        const brain: Brain = { reply };
-        const r = await handleTurn({ brain }, { apelido: "D", mensagem: msg });
+        const r = await handleTurn({ brain: { reply } }, { apelido: "D", mensagem: msg });
         if (validateInput(msg).ok) {
           expect(reply).toHaveBeenCalledTimes(1);
           expect(r.avancou).toBe(true);
@@ -203,30 +271,52 @@ describe("um turno de chat: propriedades", () => {
       }),
     );
   });
+  it("o que chega ao Brain nunca contém o e-mail armadilha, em qualquer caixa", async () => {
+    await fc.assert(
+      fc.asyncProperty(
+        fc.stringMatching(/^[a-z]{4,8}$/),
+        fc.constantFrom((s: string) => s, (s: string) => s.toUpperCase()),
+        async (nome, v) => {
+          const reply = vi.fn(async () => ({ fala: "ok", origem: "roteiro" as const }));
+          const em = `${nome}@trap.com`;
+          await handleTurn({ brain: { reply } }, { apelido: v(em), mensagem: `oi ${v(em)}` }, { fatos: [v(em), "gosta de café"] });
+          expect(JSON.stringify(reply.mock.calls).toLowerCase()).not.toContain(em);
+        },
+      ),
+    );
+  });
 });
 
 describe("reserva da LLM: propriedades", () => {
-  const roteiro: Brain = { reply: async () => ({ fala: "reserva", origem: "roteiro" }) };
-  it("qualquer falha da LLM (erro com qualquer texto, ou valor estranho) resulta em fala, nunca em erro", async () => {
+  const llmComEnvelope = { apelido: "D", mensagem: "oi", fatos: [] as string[] };
+  it("qualquer falha da LLM (erro com qualquer texto) resulta em fala, nunca em erro", async () => {
     await fc.assert(
       fc.asyncProperty(fc.string({ maxLength: 40 }), async (msgErro) => {
-        const llm: Brain = {
-          reply: async () => {
-            throw new Error(msgErro);
-          },
-        };
-        const r = await new FallbackBrain(llm, roteiro, 50).reply({ apelido: "D", mensagem: "oi" });
+        const llm: Brain = { reply: async () => { throw new Error(msgErro); } };
+        const r = await new FallbackBrain(llm, roteiro, { timeoutMs: 50 }).reply(llmComEnvelope);
         expect(r).toEqual({ fala: "reserva", origem: "roteiro" });
       }),
-      { numRuns: 1000 },
     );
   });
-  it("LLM que nunca responde cai no roteiro por timeout (100 execuções)", async () => {
-    const llm: Brain = { reply: () => new Promise(() => {}) };
+  it("qualquer fala da LLM que o Guard recusa vira roteiro; a que ele aceita passa", async () => {
+    await fc.assert(
+      fc.asyncProperty(textoBinario, async (fala) => {
+        const llm: Brain = { reply: async () => ({ fala, origem: "llm" }) };
+        const r = await new FallbackBrain(llm, roteiro, { timeoutMs: 50 }).reply(llmComEnvelope);
+        const g = validarFala(fala);
+        expect(r.origem).toBe(g.ok ? "llm" : "roteiro");
+        if (!g.ok) expect(r.fala).toBe("reserva");
+      }),
+    );
+  });
+  it("LLM que nunca responde: sempre roteiro E sempre cancelada (100 execuções)", async () => {
     await fc.assert(
       fc.asyncProperty(fc.integer({ min: 1, max: 5 }), async (ms) => {
-        const r = await new FallbackBrain(llm, roteiro, ms).reply({ apelido: "D", mensagem: "oi" });
+        let sinal: AbortSignal | undefined;
+        const llm: Brain = { reply: (_i, o) => { sinal = o?.signal; return new Promise(() => {}); } };
+        const r = await new FallbackBrain(llm, roteiro, { timeoutMs: ms }).reply(llmComEnvelope);
         expect(r.origem).toBe("roteiro");
+        expect(sinal?.aborted).toBe(true);
       }),
       { numRuns: 100 },
     );
@@ -235,9 +325,10 @@ describe("reserva da LLM: propriedades", () => {
 
 describe("simulação de 1000 turnos de conversa", () => {
   const POOL = [
-    "gosto", "não gosto", "adoro muito", "e você?", "descansado", "você é burro", "", "   ",
+    "gosto", "não gosto", "adoro muito", "e você?", "descansado", "você é burro", "", "   ", "não sei", "sei lá",
     "trabalho com sistema", "um dois tres quatro cinco seis sete oito nove dez onze doze",
-    "a".repeat(130), "sim", "nunca", "ontem foi café", "não? sim? talvez",
+    "a".repeat(130), "sim", "nunca", "ontem foi café", "não? sim? talvez", "meu email é fulano@site.com",
+    "oi​oi​oi​oi​oi​oi​oi​oi​oi​oi​oi​oi",
   ];
   it("1000 turnos aleatórios: nada quebra, regras de avanço e de repetição valem em todos", async () => {
     const rng = mulberry32(2026);
@@ -247,13 +338,12 @@ describe("simulação de 1000 turnos de conversa", () => {
     let recusou = 0;
     for (let i = 0; i < 1000; i++) {
       const msg = POOL[Math.floor(rng() * POOL.length)] ?? "";
-      const r = await handleTurn({ brain }, { apelido: "D", mensagem: msg, ultimaFala: ultima });
+      const r = await handleTurn({ brain }, { apelido: "D", mensagem: msg }, { ultimaFala: ultima });
       expect(r.avancou).toBe(validateInput(msg).ok);
-      expect(r.fala.length).toBeGreaterThan(0);
+      expect(validarFala(r.fala).ok || r.fala === REFUSAL_LINE).toBe(true);
       if (r.avancou) {
         avancou++;
-        const opcoes = scene.reacoes[readAnswer(msg)] ?? [];
-        if (opcoes.length > 1) expect(r.fala).not.toBe(ultima);
+        if ((scene.reacoes[readAnswer(msg)] ?? []).length > 1) expect(r.fala).not.toBe(ultima);
         ultima = r.fala;
       } else {
         recusou++;

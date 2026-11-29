@@ -21,3 +21,18 @@ describe("leitura da resposta", () => {
     expect(readAnswer("você é burro")).toBe("ofensivo");
   });
 });
+
+describe("incerteza (revisão, item 8)", () => {
+  it.each(["não sei", "Sei lá", "talvez", "Depende", "não tenho certeza", "tanto faz", "não faço ideia"])(
+    "%s é incerto, não discordância",
+    (frase) => {
+      expect(readAnswer(frase)).toBe("incerto");
+    },
+  );
+  it("'não gosto' continua sendo discorda", () => {
+    expect(readAnswer("não gosto")).toBe("discorda");
+  });
+  it("'sei' sozinho ou 'saber' não é incerteza", () => {
+    expect(readAnswer("eu sei tudo")).toBe("vago");
+  });
+});
