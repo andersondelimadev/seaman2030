@@ -186,3 +186,152 @@ describe("rancor e tom (ADR-0015)", () => {
     }
   });
 });
+
+describe("cenas de campo e portao de idade (ADR-0016)", () => {
+  const HOJE = { ano: 2026, mes: 11, dia: 29 };
+  const cenaData = {
+    id: "nascimento-jogador",
+    abertura: "Quando voce nasceu?",
+    neutra: "Certo.",
+    reacoes: {},
+    campo: { id: "nascimento-jogador", tipo: "data-completa" as const, obrigatorio: true, idadeMinima: 16 },
+    confirmacoes: ["Anotado.", "Registrado."],
+    recusaIdade: ["Novo demais."],
+    repete: [["Tente de novo."], ["Formato errado."], ["Ultima vez."]],
+  };
+  const cenaPref = {
+    id: "preferencia",
+    abertura: "Voce prefere homens ou mulheres?",
+    neutra: "Certo.",
+    reacoes: {},
+    campo: { id: "preferencia", tipo: "preferencia" as const, sensivel: true },
+    confirmacoes: ["Entendi."],
+    pulou: ["Pulei essa."],
+    repete: [["Diga homens ou mulheres."]],
+  };
+
+  it("teste-armadilha: cena de campo nao chama Brain e coleta valor", async () => {
+    const { brain, reply } = espiao();
+    const r = await handleTurn(
+      { brain, scene: cenaData, hoje: HOJE, rng: mulberry32(1) },
+      { apelido: "D", mensagem: "15 de março de 1995" },
+      { humor: { raiva: 2, rancor: 3 } },
+    );
+    expect(reply).not.toHaveBeenCalled();
+    expect(r.avancou).toBe(true);
+    expect(r.coletado).toEqual({ campo: "nascimento-jogador", valor: { dia: 15, mes: 3, ano: 1995 } });
+    expect(r.humor).toEqual({ raiva: 0, rancor: 3 });
+    expect(["Anotado.", "Registrado."]).toContain(r.fala);
+    expect(r.bloqueado).toBeUndefined();
+  });
+
+  it("sensivel sem consentimento pula sem ler a resposta", async () => {
+    const { brain, reply } = espiao();
+    const r = await handleTurn(
+      { brain, scene: cenaPref, rng: mulberry32(1) },
+      { apelido: "D", mensagem: "homens" },
+      { consentimentoSensivel: false, humor: { raiva: 1, rancor: 2 } },
+    );
+    expect(reply).not.toHaveBeenCalled();
+    expect(r.avancou).toBe(true);
+    expect(r.fala).toBe("Pulei essa.");
+    expect(r.coletado).toEqual({ campo: "preferencia", valor: null, motivo: "sem-consentimento" });
+    expect(r.humor).toEqual({ raiva: 0, rancor: 2 });
+    expect(JSON.stringify(r)).not.toContain("homens");
+  });
+
+  it("sensivel com consentimento le normalmente", async () => {
+    const { brain, reply } = espiao();
+    const r = await handleTurn(
+      { brain, scene: cenaPref, rng: mulberry32(1) },
+      { apelido: "D", mensagem: "homens" },
+      { consentimentoSensivel: true },
+    );
+    expect(reply).not.toHaveBeenCalled();
+    expect(r.avancou).toBe(true);
+    expect(r.coletado).toEqual({ campo: "preferencia", valor: "homens" });
+  });
+
+  it("entrada longa demais continua recusada antes de tudo em cena de campo", async () => {
+    const { brain, reply } = espiao();
+    const r = await handleTurn({ brain, scene: cenaData, hoje: HOJE }, { apelido: "D", mensagem: `${DEZ} onze` });
+    expect(reply).not.toHaveBeenCalled();
+    expect(r).toEqual({ avancou: false, fala: "Curto. Tenta de novo.", humor: { raiva: 0, rancor: 0 } });
+  });
+
+  it("falha de leitura sobe raiva mas NAO sobe rancor", async () => {
+    const { brain, reply } = espiao();
+    const r = await handleTurn(
+      { brain, scene: cenaData, hoje: HOJE, rng: mulberry32(1) },
+      { apelido: "D", mensagem: "banana" },
+      { humor: { raiva: 0, rancor: 2 } },
+    );
+    expect(reply).not.toHaveBeenCalled();
+    expect(r.avancou).toBe(false);
+    expect(r.humor).toEqual({ raiva: 1, rancor: 2 });
+    expect("coletado" in r).toBe(false);
+  });
+
+  it("portao de idade: menor de 16 bloqueia, nao guarda data e nao chama Brain", async () => {
+    const { brain, reply } = espiao();
+    const r = await handleTurn(
+      { brain, scene: cenaData, hoje: HOJE, rng: mulberry32(1) },
+      { apelido: "D", mensagem: "10/05/2012" },
+      { humor: { raiva: 1, rancor: 2 } },
+    );
+    expect(reply).not.toHaveBeenCalled();
+    expect(r.avancou).toBe(false);
+    expect(r.bloqueado).toBe(true);
+    expect(r.fala).toBe("Novo demais.");
+    expect(r.coletado).toEqual({ campo: "nascimento-jogador", valor: null, motivo: "idade-minima" });
+    expect(r.humor).toEqual({ raiva: 1, rancor: 2 });
+    expect(JSON.stringify(r)).not.toContain("2012");
+  });
+
+  it("portao de idade: fronteira exata 16 hoje passa; 15 anos e 364 dias bloqueia", async () => {
+    const { brain } = espiao();
+    const passa = await handleTurn(
+      { brain, scene: cenaData, hoje: HOJE, rng: mulberry32(1) },
+      { apelido: "D", mensagem: "29/11/2010" },
+    );
+    expect(passa.avancou).toBe(true);
+    expect(passa.bloqueado).toBeUndefined();
+    expect(passa.coletado).toEqual({ campo: "nascimento-jogador", valor: { dia: 29, mes: 11, ano: 2010 } });
+
+    const bloqueia = await handleTurn(
+      { brain, scene: cenaData, hoje: HOJE, rng: mulberry32(1) },
+      { apelido: "D", mensagem: "30/11/2010" },
+    );
+    expect(bloqueia.avancou).toBe(false);
+    expect(bloqueia.bloqueado).toBe(true);
+    expect(bloqueia.coletado).toEqual({ campo: "nascimento-jogador", valor: null, motivo: "idade-minima" });
+  });
+
+  it("cena data-completa sem idadeMinima nao checa idade", async () => {
+    const { brain } = espiao();
+    const cenaSemIdade = {
+      ...cenaData,
+      campo: { id: "outra-data", tipo: "data-completa" as const },
+    };
+    const r = await handleTurn(
+      { brain, scene: cenaSemIdade, hoje: HOJE, rng: mulberry32(1) },
+      { apelido: "D", mensagem: "01/01/2020" },
+    );
+    expect(r.avancou).toBe(true);
+    expect(r.bloqueado).toBeUndefined();
+  });
+
+  it("cena data-completa sem deps.hoje lanca Error", async () => {
+    const { brain } = espiao();
+    await expect(
+      handleTurn({ brain, scene: cenaData }, { apelido: "D", mensagem: "15/03/1995" }),
+    ).rejects.toThrow();
+  });
+
+  it("cena sem campo nao inclui coletado nem bloqueado", async () => {
+    const { brain } = espiao();
+    const r = await handleTurn({ brain, scene: cena }, { apelido: "D", mensagem: "gosto muito" });
+    expect("coletado" in r).toBe(false);
+    expect("bloqueado" in r).toBe(false);
+  });
+});

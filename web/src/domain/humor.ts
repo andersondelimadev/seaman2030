@@ -35,11 +35,19 @@ export function respostaApropriada(scene: Scene, leitura: Reading): boolean {
   return scene.espera === undefined || scene.espera.includes(leitura);
 }
 
-/** Apropriada zera a raiva e mantém o rancor; inapropriada sobe os dois (raiva até 3, rancor até 9). */
-export function proximoHumor(humor: Partial<Humor>, apropriada: boolean): Humor {
+/** Apropriada zera a raiva e mantém o rancor; inapropriada sobe os dois (raiva até 3, rancor até 9, salvo contaRancor: false). */
+export function proximoHumor(
+  humor: Partial<Humor>,
+  apropriada: boolean,
+  opcoes?: { contaRancor?: boolean },
+): Humor {
   const atual = normalizarHumor(humor);
   if (apropriada) return { raiva: 0, rancor: atual.rancor };
-  return { raiva: Math.min(MAX_RAIVA, atual.raiva + 1), rancor: Math.min(MAX_RANCOR, atual.rancor + 1) };
+  const contaRancor = opcoes?.contaRancor ?? true;
+  return {
+    raiva: Math.min(MAX_RAIVA, atual.raiva + 1),
+    rancor: contaRancor ? Math.min(MAX_RANCOR, atual.rancor + 1) : atual.rancor,
+  };
 }
 
 /** Frases de irritação possíveis para o nível (1..3) e o tom; passivo sem frases próprias cai no normal. */

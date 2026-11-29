@@ -1,4 +1,5 @@
 // ADR-0010: cena = abertura + leitura + reação (dados, não código).
+import type { Campo } from "./campos";
 import { pickWeighted, type Rng, type Weighted } from "./rng";
 
 export type Reading = "concorda" | "discorda" | "pergunta" | "incerto" | "vago" | "ofensivo";
@@ -19,6 +20,11 @@ export type Scene = {
   repete?: readonly (readonly string[])[];
   /** ADR-0015: o mesmo que `repete`, para o tom passivo-agressivo. */
   repetePassivo?: readonly (readonly string[])[];
+  /** ADR-0016: coleta deterministica de dado pessoal em cena. */
+  campo?: Campo;
+  confirmacoes?: readonly string[];
+  pulou?: readonly string[];
+  recusaIdade?: readonly string[];
 };
 
 /** Falas do tom pedido; se a cena não tem nenhuma desse tom, cai nas normais. */

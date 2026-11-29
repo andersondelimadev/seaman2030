@@ -133,3 +133,15 @@ describe("repetição com tom", () => {
     expect(falaDeRepeticao(vazio, 1, mulberry32(1), "passivo-agressivo")).toBe("N1 G?");
   });
 });
+
+describe("proximoHumor com contaRancor: false (ADR-0016)", () => {
+  it("sobe raiva mas mantem o rancor quando contaRancor e false", () => {
+    expect(proximoHumor({ raiva: 1, rancor: 4 }, false, { contaRancor: false })).toEqual({ raiva: 2, rancor: 4 });
+    expect(proximoHumor({ raiva: 3, rancor: 4 }, false, { contaRancor: false })).toEqual({ raiva: 3, rancor: 4 });
+  });
+
+  it("padrao continua subindo o rancor", () => {
+    expect(proximoHumor({ raiva: 1, rancor: 4 }, false)).toEqual({ raiva: 2, rancor: 5 });
+    expect(proximoHumor({ raiva: 1, rancor: 4 }, false, { contaRancor: true })).toEqual({ raiva: 2, rancor: 5 });
+  });
+});
