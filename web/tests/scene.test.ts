@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../src/domain/rng";
-import { chooseReaction, linhasDoTom, type Scene } from "../src/domain/scene";
+import { chooseReaction, linhasDoTom, validarRoteiro, type Scene } from "../src/domain/scene";
 import { exemploTrabalho as scene } from "../src/brain/scenes/exemplo-trabalho";
 
 describe("escolha de fala (ADR-0010)", () => {
@@ -62,5 +62,39 @@ describe("tom das falas (ADR-0015)", () => {
   it("linhasDoTom: falas sem tom contam como normais", () => {
     const l = linhasDoTom(cena.reacoes.concorda!, "normal");
     expect(l.map((x) => x.fala)).toEqual(["normal A", "normal B"]);
+  });
+});
+
+describe("validarRoteiro (T9)", () => {
+  const base = (id: string, extra: Partial<Scene> = {}): Scene => ({
+    id,
+    abertura: "?",
+    neutra: "ok",
+    reacoes: {},
+    ...extra,
+  });
+
+  it("aceita roteiro valido com condicao apontando para campo anterior", () => {
+    const r: Scene[] = [
+      base("c1", { campo: { id: "c1", tipo: "sim-nao" } }),
+      base("c2", { condicao: { campo: "c1", igual: "sim" }, campo: { id: "c2", tipo: "dia-mes" } }),
+    ];
+    expect(() => validarRoteiro(r)).not.toThrow();
+  });
+
+  it("rejeita ids repetidos, condicao para cena posterior e valor impossivel", () => {
+    expect(() => validarRoteiro([base("a"), base("a")])).toThrow(/repetido/);
+    expect(() =>
+      validarRoteiro([
+        base("c2", { condicao: { campo: "c1", igual: "sim" } }),
+        base("c1", { campo: { id: "c1", tipo: "sim-nao" } }),
+      ]),
+    ).toThrow(/inexistente ou posterior/);
+    expect(() =>
+      validarRoteiro([
+        base("c1", { campo: { id: "c1", tipo: "sim-nao" } }),
+        base("c2", { condicao: { campo: "c1", igual: "homens" } }),
+      ]),
+    ).toThrow(/valor impossivel/);
   });
 });

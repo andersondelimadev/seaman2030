@@ -3,10 +3,12 @@ import { parseDataCompleta, parseDiaMes, type DataCompleta, type DiaMes, type Ho
 import { normalizar } from "./input";
 
 export type TipoCampo = "data-completa" | "dia-mes" | "sim-nao" | "preferencia";
+export type DonoCampo = "jogador" | "pai" | "mae" | "conjuge";
 
 export type Campo = {
   id: string;
   tipo: TipoCampo;
+  dono?: DonoCampo;
   obrigatorio?: boolean;
   sensivel?: boolean;
   /** So em data-completa: idade minima para jogar */

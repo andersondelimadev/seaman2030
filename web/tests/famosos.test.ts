@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Brain, BrainInput } from "../src/brain/brain";
-import { donoDoCampo, MODELOS_FAMOSOS, montarFalaFamoso } from "../src/brain/scenes/falas-famosos";
+import { MODELOS_FAMOSOS, montarFalaFamoso, textoDono } from "../src/brain/scenes/falas-famosos";
 import { handleTurn } from "../src/chat/handleTurn";
 import famososJson from "../src/data/famosos.json";
 import { escolherFamoso, type TabelaFamosos } from "../src/domain/famosos";
@@ -43,10 +43,11 @@ describe("escolherFamoso (ADR-0018)", () => {
 });
 
 describe("modelos de fala de famosos e Guard", () => {
-  it("donoDoCampo mapeia pai, mae e jogador", () => {
-    expect(donoDoCampo("nascimento-pai")).toBe("o seu pai");
-    expect(donoDoCampo("nascimento-mae")).toBe("a sua mãe");
-    expect(donoDoCampo("nascimento-jogador")).toBe("você");
+  it("textoDono mapeia pai, mae, conjuge e jogador", () => {
+    expect(textoDono("pai")).toBe("o seu pai");
+    expect(textoDono("mae")).toBe("a sua mãe");
+    expect(textoDono("conjuge")).toBe("o seu cônjuge");
+    expect(textoDono("jogador")).toBe("você");
   });
 
   it("toda combinacao de modelo x tom x amostra de pessoas passa no Guard e inclui dono", () => {
@@ -79,7 +80,7 @@ describe("integracao de famosos no handleTurn", () => {
     abertura: "Quando nasceu?",
     neutra: "Certo.",
     reacoes: {},
-    campo: { id: "nascimento-jogador", tipo: "data-completa" as const, obrigatorio: true, idadeMinima: 16 },
+    campo: { id: "nascimento-jogador", tipo: "data-completa" as const, dono: "jogador" as const, obrigatorio: true, idadeMinima: 16 },
     confirmacoes: ["Anotado."],
     recusaIdade: ["Novo demais."],
     repete: [["Diga data."]],
@@ -89,7 +90,7 @@ describe("integracao de famosos no handleTurn", () => {
     abertura: "E seu pai?",
     neutra: "Certo.",
     reacoes: {},
-    campo: { id: "nascimento-pai", tipo: "dia-mes" as const },
+    campo: { id: "nascimento-pai", tipo: "dia-mes" as const, dono: "pai" as const },
     confirmacoes: ["Anotado."],
     semDado: ["Sem problema."],
     repete: [["Diga dia e mes."]],

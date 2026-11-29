@@ -1,16 +1,26 @@
-// Cenas de cadastro do Dia 1 (ADR-0016). Texto provisorio; o dono reescreve depois.
+// Cenas de cadastro do Dia 1 (ADR-0016, ADR-0019). Texto provisorio; o dono reescreve depois.
 import { IDADE_MINIMA } from "../../domain/data";
 import type { Scene } from "../../domain/scene";
 
+export const ID_CAMPO = {
+  jogador: "nascimento-jogador",
+  pai: "nascimento-pai",
+  mae: "nascimento-mae",
+  conjuge: "conjuge",
+  conjugeNasc: "nascimento-conjuge",
+  preferencia: "preferencia",
+} as const;
+
 export const dia1Cadastro: Scene[] = [
   {
-    id: "nascimento-jogador",
+    id: ID_CAMPO.jogador,
     abertura: "Quando você nasceu? Diga dia, mês e ano.",
     neutra: "Certo. Anotado.",
     reacoes: {},
     campo: {
-      id: "nascimento-jogador",
+      id: ID_CAMPO.jogador,
       tipo: "data-completa",
+      dono: "jogador",
       obrigatorio: true,
       idadeMinima: IDADE_MINIMA,
     },
@@ -49,11 +59,11 @@ export const dia1Cadastro: Scene[] = [
     ],
   },
   {
-    id: "nascimento-pai",
+    id: ID_CAMPO.pai,
     abertura: "E o seu pai? Quando ele nasceu? Só o dia e o mês.",
     neutra: "Certo.",
     reacoes: {},
-    campo: { id: "nascimento-pai", tipo: "dia-mes" },
+    campo: { id: ID_CAMPO.pai, tipo: "dia-mes", dono: "pai" },
     confirmacoes: ["Anotado. Só dia e mês, como deve ser.", "Certo. Guardei."],
     semDado: ["Tudo bem, fica sem a data dele.", "Certo. Vamos pular essa."],
     repete: [
@@ -86,11 +96,11 @@ export const dia1Cadastro: Scene[] = [
     ],
   },
   {
-    id: "nascimento-mae",
+    id: ID_CAMPO.mae,
     abertura: "E a sua mãe? Dia e mês.",
     neutra: "Certo.",
     reacoes: {},
-    campo: { id: "nascimento-mae", tipo: "dia-mes" },
+    campo: { id: ID_CAMPO.mae, tipo: "dia-mes", dono: "mae" },
     confirmacoes: ["Anotado.", "Certo. Seguimos."],
     semDado: ["Certo, seguimos sem essa data.", "Sem problema. Pulando."],
     repete: [
@@ -123,11 +133,11 @@ export const dia1Cadastro: Scene[] = [
     ],
   },
   {
-    id: "conjuge",
+    id: ID_CAMPO.conjuge,
     abertura: "Tem alguém? Um cônjuge, digo.",
     neutra: "Certo.",
     reacoes: {},
-    campo: { id: "conjuge", tipo: "sim-nao" },
+    campo: { id: ID_CAMPO.conjuge, tipo: "sim-nao" },
     confirmacoes: ["Entendi. Seguimos.", "Certo. Não vou julgar. Muito."],
     semDado: ["Certo, não precisa contar.", "Tudo bem, seguimos em frente."],
     repete: [
@@ -160,12 +170,12 @@ export const dia1Cadastro: Scene[] = [
     ],
   },
   {
-    id: "nascimento-conjuge",
+    id: ID_CAMPO.conjugeNasc,
     abertura: "E o seu cônjuge? Quando nasceu? Só o dia e o mês.",
     neutra: "Certo.",
     reacoes: {},
-    condicao: { campo: "conjuge", valor: "sim" },
-    campo: { id: "nascimento-conjuge", tipo: "dia-mes" },
+    condicao: { campo: ID_CAMPO.conjuge, igual: "sim" },
+    campo: { id: ID_CAMPO.conjugeNasc, tipo: "dia-mes", dono: "conjuge" },
     confirmacoes: ["Anotado. Só dia e mês do seu cônjuge.", "Certo. Guardei."],
     semDado: ["Tudo bem, fica sem a data do seu cônjuge.", "Certo. Seguimos sem essa data."],
     repete: [
@@ -198,11 +208,11 @@ export const dia1Cadastro: Scene[] = [
     ],
   },
   {
-    id: "preferencia",
+    id: ID_CAMPO.preferencia,
     abertura: "E você prefere homens ou mulheres?",
     neutra: "Certo.",
     reacoes: {},
-    campo: { id: "preferencia", tipo: "preferencia", sensivel: true },
+    campo: { id: ID_CAMPO.preferencia, tipo: "preferencia", sensivel: true },
     confirmacoes: ["Anotado. Vamos em frente.", "Certo. Guardado."],
     semDado: ["Certo, respeito sua escolha. Seguimos.", "Tudo bem, não anotei nada. Vamos adiante."],
     pulou: [

@@ -13,7 +13,7 @@ import type { Coletado } from "../domain/campos";
 import type { Hoje } from "../domain/data";
 import { HUMOR_INICIAL, type Humor } from "../domain/humor";
 import type { Rng } from "../domain/rng";
-import { cenaAtendeCondicao, type Scene } from "../domain/scene";
+import { cenaAtendeCondicao, validarRoteiro, type Scene } from "../domain/scene";
 
 const ROTEIRO: readonly Scene[] = [...dia1Cadastro, exemploTrabalho];
 const FALA_FIM = exemploTrabalho.neutra;
@@ -83,6 +83,7 @@ function lerHtml(): string {
 }
 
 export function criarApp(opcoes: AppOpcoes = {}) {
+  validarRoteiro(ROTEIRO);
   const sessoes = new Map<string, SessaoEstado>();
   const obterHoje = opcoes.hoje ?? hojeDoServidor;
   const rng: Rng = opcoes.rng ?? (() => Math.random());

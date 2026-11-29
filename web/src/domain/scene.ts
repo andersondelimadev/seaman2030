@@ -1,5 +1,5 @@
 // ADR-0010: cena = abertura + leitura + reação (dados, não código).
-import type { Campo, Coletado } from "./campos";
+import type { Campo, Coletado, TipoCampo, Valor } from "./campos";
 import { pickWeighted, type Rng, type Weighted } from "./rng";
 
 export type Reading = "concorda" | "discorda" | "pergunta" | "incerto" | "vago" | "ofensivo";
@@ -23,7 +23,7 @@ export type Scene = {
   /** ADR-0016: coleta deterministica de dado pessoal em cena. */
   campo?: Campo;
   /** ADR-0019: cena so entra se a ficha tiver este campo com este valor. */
-  condicao?: { campo: string; valor: string };
+  condicao?: { campo: string; igual: Valor };
   confirmacoes?: readonly string[];
   semDado?: readonly string[];
   pulou?: readonly string[];
@@ -32,7 +32,40 @@ export type Scene = {
 
 export function cenaAtendeCondicao(scene: Scene, ficha: Readonly<Record<string, Coletado>>): boolean {
   if (!scene.condicao) return true;
-  return ficha[scene.condicao.campo]?.valor === scene.condicao.valor;
+  return ficha[scene.condicao.campo]?.valor === scene.condicao.igual;
+}
+
+function valorCompativel(tipo: TipoCampo, v: Valor): boolean {
+  if (tipo === "sim-nao") return v === "sim" || v === "nao" || v === "complicado";
+  if (tipo === "preferencia") return v === "homens" || v === "mulheres" || v === "ambos" || v === "nenhum";
+  if (tipo === "dia-mes") return typeof v === "object" && v !== null && "dia" in v && "mes" in v && !("ano" in v);
+  return typeof v === "object" && v !== null && "dia" in v && "mes" in v && "ano" in v;
+}
+
+export function validarRoteiro(roteiro: readonly Scene[]): void {
+  const idsCena = new Set<string>();
+  const camposAnteriores = new Map<string, Campo>();
+
+  for (const scene of roteiro) {
+    if (idsCena.has(scene.id)) {
+      throw new Error(`Roteiro invalido: id de cena repetido "${scene.id}"`);
+    }
+    idsCena.add(scene.id);
+
+    if (scene.condicao) {
+      const alvo = camposAnteriores.get(scene.condicao.campo);
+      if (!alvo) {
+        throw new Error(`Roteiro invalido: condicao em "${scene.id}" aponta para campo inexistente ou posterior "${scene.condicao.campo}"`);
+      }
+      if (!valorCompativel(alvo.tipo, scene.condicao.igual)) {
+        throw new Error(`Roteiro invalido: valor impossivel para tipo "${alvo.tipo}" em "${scene.id}"`);
+      }
+    }
+
+    if (scene.campo) {
+      camposAnteriores.set(scene.campo.id, scene.campo);
+    }
+  }
 }
 
 /** Falas do tom pedido; se a cena não tem nenhuma desse tom, cai nas normais. */

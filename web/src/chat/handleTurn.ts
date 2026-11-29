@@ -4,7 +4,8 @@
 //  3) monta o ENVELOPE seguro (ADR-0007): único ponto por onde o texto chega ao Brain;
 //  4) só aceita do cliente apelido e mensagem (item 4, opção B): ultimaFala, fatos e humor vêm do SERVIDOR.
 import type { Brain } from "../brain/brain";
-import { donoDoCampo, montarFalaFamoso } from "../brain/scenes/falas-famosos";
+import { ID_CAMPO } from "../brain/scenes/dia1-cadastro";
+import { montarFalaFamoso, textoDono } from "../brain/scenes/falas-famosos";
 import { montarFalaCasal, montarFalaRelacao, montarFalaTrio } from "../brain/scenes/falas-signos";
 import famososJson from "../data/famosos.json";
 import { lerCampo, podePerguntar, type Coletado } from "../domain/campos";
@@ -113,16 +114,16 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
       typeof leitura.valor === "object" &&
       "dia" in leitura.valor
     ) {
-      const dono = donoDoCampo(campo.id);
+      const dono = textoDono(campo.dono);
 
       if (campo.tipo === "dia-mes") {
-        const jogVal = estado.ficha?.["nascimento-jogador"]?.valor;
+        const jogVal = estado.ficha?.[ID_CAMPO.jogador]?.valor;
         if (jogVal !== null && jogVal !== undefined && typeof jogVal === "object" && "dia" in jogVal) {
           const signo = signoDe(leitura.valor.dia, leitura.valor.mes);
           const outro = signoDe(jogVal.dia, jogVal.mes);
           const rel = relacaoEntre(signo, outro);
           const falaSigno =
-            campo.id === "nascimento-conjuge"
+            campo.dono === "conjuge"
               ? montarFalaCasal(signo, outro, rel, tom, rng)
               : montarFalaRelacao(signo, outro, dono, rel, tom, rng);
           const combSigno = `${fala} ${falaSigno}`;
@@ -142,13 +143,13 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
       }
     }
 
-    if (campo.id === "nascimento-mae") {
+    if (campo.dono === "mae") {
       const signoDeValor = (v: unknown): Signo | null =>
         v !== null && v !== undefined && typeof v === "object" && "dia" in v && "mes" in v
           ? signoDe((v as { dia: number; mes: number }).dia, (v as { dia: number; mes: number }).mes)
           : null;
-      const sJog = signoDeValor(estado.ficha?.["nascimento-jogador"]?.valor);
-      const sPai = signoDeValor(estado.ficha?.["nascimento-pai"]?.valor);
+      const sJog = signoDeValor(estado.ficha?.[ID_CAMPO.jogador]?.valor);
+      const sPai = signoDeValor(estado.ficha?.[ID_CAMPO.pai]?.valor);
       const sMae = signoDeValor(leitura.valor);
       const trio = lerTrio([sJog, sPai, sMae]);
       const combTrio = `${fala} ${montarFalaTrio(trio, tom, rng)}`;

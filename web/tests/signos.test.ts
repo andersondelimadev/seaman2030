@@ -1,6 +1,7 @@
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import type { Brain, BrainInput } from "../src/brain/brain";
+import { ID_CAMPO } from "../src/brain/scenes/dia1-cadastro";
 import {
   MODELOS_CASAL,
   MODELOS_RELACAO,
@@ -125,22 +126,22 @@ describe("falas de signos e Guard", () => {
 
 describe("integracao de signos no handleTurn", () => {
   const cenaPai = {
-    id: "nascimento-pai",
+    id: ID_CAMPO.pai,
     abertura: "E seu pai?",
     neutra: "Certo.",
     reacoes: {},
-    campo: { id: "nascimento-pai", tipo: "dia-mes" as const },
+    campo: { id: ID_CAMPO.pai, tipo: "dia-mes" as const, dono: "pai" as const },
     confirmacoes: ["Anotado."],
     semDado: ["Sem problema."],
     repete: [["Diga dia e mes."]],
   };
   const cenaConjugeNasc = {
-    id: "nascimento-conjuge",
+    id: ID_CAMPO.conjugeNasc,
     abertura: "E o seu conjuge?",
     neutra: "Certo.",
     reacoes: {},
-    condicao: { campo: "conjuge", valor: "sim" },
-    campo: { id: "nascimento-conjuge", tipo: "dia-mes" as const },
+    condicao: { campo: ID_CAMPO.conjuge, igual: "sim" as const },
+    campo: { id: ID_CAMPO.conjugeNasc, tipo: "dia-mes" as const, dono: "conjuge" as const },
     confirmacoes: ["Anotado."],
     semDado: ["Sem problema."],
     repete: [["Diga dia e mes."]],
@@ -190,21 +191,21 @@ describe("integracao de signos no handleTurn", () => {
   it("trio na cena nascimento-mae: completo (3 tipos), pai desconhecido, mae recusou, menor bloqueado e ignora conjuge", async () => {
     const { brain } = espiao();
     const cenaMae = {
-      id: "nascimento-mae",
+      id: ID_CAMPO.mae,
       abertura: "E sua mae?",
       neutra: "Certo.",
       reacoes: {},
-      campo: { id: "nascimento-mae", tipo: "dia-mes" as const },
+      campo: { id: ID_CAMPO.mae, tipo: "dia-mes" as const, dono: "mae" as const },
       confirmacoes: ["Anotado."],
       semDado: ["Sem problema."],
       repete: [["Diga dia e mes."]],
     };
     const cenaJog = {
-      id: "nascimento-jogador",
+      id: ID_CAMPO.jogador,
       abertura: "Quando nasceu?",
       neutra: "Certo.",
       reacoes: {},
-      campo: { id: "nascimento-jogador", tipo: "data-completa" as const, obrigatorio: true, idadeMinima: 16 },
+      campo: { id: ID_CAMPO.jogador, tipo: "data-completa" as const, dono: "jogador" as const, obrigatorio: true, idadeMinima: 16 },
       confirmacoes: ["Anotado."],
       recusaIdade: ["Novo demais."],
       repete: [["Diga data."]],

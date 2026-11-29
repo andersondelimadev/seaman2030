@@ -1,12 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Brain, BrainInput } from "../src/brain/brain";
-import { dia1Cadastro } from "../src/brain/scenes/dia1-cadastro";
+import { dia1Cadastro, ID_CAMPO } from "../src/brain/scenes/dia1-cadastro";
 import { exemploTrabalho } from "../src/brain/scenes/exemplo-trabalho";
 import { handleTurn } from "../src/chat/handleTurn";
 import { IDADE_MINIMA } from "../src/domain/data";
 import { validarFala } from "../src/domain/guard";
 import { falaDeRepeticao } from "../src/domain/humor";
 import { mulberry32 } from "../src/domain/rng";
+import { validarRoteiro } from "../src/domain/scene";
 
 describe("roteiro próprio para voz", () => {
   const falas = [
@@ -56,20 +57,25 @@ describe("cena com espera e repetição (ADR-0014)", () => {
 });
 
 describe("dia 1 cadastro: estrutura, dicas de formato e Guard (T4)", () => {
-  it("tem as 6 cenas na ordem certa com ids unicos", () => {
+  it("tem as 6 cenas na ordem certa com ids unicos e passa em validarRoteiro", () => {
+    expect(() => validarRoteiro(dia1Cadastro)).not.toThrow();
     expect(dia1Cadastro.map((s) => s.id)).toEqual([
-      "nascimento-jogador",
-      "nascimento-pai",
-      "nascimento-mae",
-      "conjuge",
-      "nascimento-conjuge",
-      "preferencia",
+      ID_CAMPO.jogador,
+      ID_CAMPO.pai,
+      ID_CAMPO.mae,
+      ID_CAMPO.conjuge,
+      ID_CAMPO.conjugeNasc,
+      ID_CAMPO.preferencia,
     ]);
     const ids = new Set(dia1Cadastro.map((s) => s.id));
     const campoIds = new Set(dia1Cadastro.map((s) => s.campo?.id));
     expect(ids.size).toBe(6);
     expect(campoIds.size).toBe(6);
     for (const s of dia1Cadastro) expect(s.campo?.id).toBe(s.id);
+    expect(dia1Cadastro.find((s) => s.id === ID_CAMPO.jogador)?.campo?.dono).toBe("jogador");
+    expect(dia1Cadastro.find((s) => s.id === ID_CAMPO.pai)?.campo?.dono).toBe("pai");
+    expect(dia1Cadastro.find((s) => s.id === ID_CAMPO.mae)?.campo?.dono).toBe("mae");
+    expect(dia1Cadastro.find((s) => s.id === ID_CAMPO.conjugeNasc)?.campo?.dono).toBe("conjuge");
   });
 
   it("apenas preferencia e sensivel e tem pulou; apenas nascimento-jogador e obrigatoria com idadeMinima 16 e recusaIdade", () => {

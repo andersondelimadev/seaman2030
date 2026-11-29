@@ -1,7 +1,19 @@
 // Modelos de fala para aniversariante famoso por tom (ADR-0018).
+import type { DonoCampo } from "../../domain/campos";
 import type { Pessoa } from "../../domain/famosos";
 import type { Rng } from "../../domain/rng";
 import type { Tom } from "../../domain/scene";
+
+const DONO_TEXTO: Record<DonoCampo, string> = {
+  jogador: "você",
+  pai: "o seu pai",
+  mae: "a sua mãe",
+  conjuge: "o seu cônjuge",
+};
+
+export function textoDono(dono?: DonoCampo): string {
+  return dono ? DONO_TEXTO[dono] : "você";
+}
 
 export const MODELOS_FAMOSOS: Record<Tom, readonly string[]> = {
   normal: [
@@ -15,12 +27,6 @@ export const MODELOS_FAMOSOS: Record<Tom, readonly string[]> = {
     "Curioso, {dono} tem a mesma data de {nome}, {ocupacao} de {ano}. Vamos ver se faz jus.",
   ],
 };
-
-export function donoDoCampo(campoId: string): string {
-  if (campoId === "nascimento-pai") return "o seu pai";
-  if (campoId === "nascimento-mae") return "a sua mãe";
-  return "você";
-}
 
 export function montarFalaFamoso(pessoa: Pessoa, dono: string, tom: Tom, rng: Rng): string {
   const modelos = MODELOS_FAMOSOS[tom];
