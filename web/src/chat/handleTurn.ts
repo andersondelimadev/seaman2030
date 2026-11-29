@@ -7,7 +7,6 @@ import type { Brain } from "../brain/brain";
 import { ID_CAMPO } from "../brain/scenes/dia1-cadastro";
 import { montarFalaFamoso, textoDono } from "../brain/scenes/falas-famosos";
 import { montarFalaCasal, montarFalaRelacao, montarFalaTrio } from "../brain/scenes/falas-signos";
-import famososJson from "../data/famosos.json";
 import { lerCampo, podePerguntar, type Coletado } from "../domain/campos";
 import { idadeEm, type Hoje } from "../domain/data";
 import { escolherFamoso, type TabelaFamosos } from "../domain/famosos";
@@ -19,8 +18,6 @@ import { readAnswer } from "../domain/reader";
 import type { Rng } from "../domain/rng";
 import type { Scene } from "../domain/scene";
 import { lerTrio, relacaoEntre, signoDe, type Signo } from "../domain/signos";
-
-const TABELA_PADRAO: TabelaFamosos = famososJson;
 
 export type TurnInput = { apelido: string; mensagem: string }; // vem do cliente
 export type TurnState = {
@@ -131,14 +128,15 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
         }
       }
 
-      const tabela = deps.tabelaFamosos ?? TABELA_PADRAO;
-      const pessoa = escolherFamoso(leitura.valor.dia, leitura.valor.mes, rng, estado.famososUsados, tabela);
-      if (pessoa) {
-        const extra = montarFalaFamoso(pessoa, dono, tom, rng);
-        const combinada = `${fala} ${extra}`;
-        if (validarFala(combinada).ok) {
-          fala = combinada;
-          famosoUsado = pessoa.nome;
+      if (deps.tabelaFamosos) {
+        const pessoa = escolherFamoso(leitura.valor.dia, leitura.valor.mes, rng, estado.famososUsados, deps.tabelaFamosos);
+        if (pessoa) {
+          const extra = montarFalaFamoso(pessoa, dono, tom, rng);
+          const combinada = `${fala} ${extra}`;
+          if (validarFala(combinada).ok) {
+            fala = combinada;
+            famosoUsado = pessoa.nome;
+          }
         }
       }
     }

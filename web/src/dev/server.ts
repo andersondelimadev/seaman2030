@@ -9,6 +9,7 @@ import { dia1Cadastro } from "../brain/scenes/dia1-cadastro";
 import { exemploTrabalho } from "../brain/scenes/exemplo-trabalho";
 import { ScriptedBrain } from "../brain/scripted";
 import { handleTurn } from "../chat/handleTurn";
+import famososJson from "../data/famosos.json";
 import type { Coletado } from "../domain/campos";
 import type { Hoje } from "../domain/data";
 import { HUMOR_INICIAL, type Humor } from "../domain/humor";
@@ -234,6 +235,7 @@ export function criarApp(opcoes: AppOpcoes = {}) {
             scene: cenaAtual,
             rng,
             hoje: obterHoje(),
+            tabelaFamosos: famososJson,
           },
           { apelido: apelido || "Jogador", mensagem },
           {

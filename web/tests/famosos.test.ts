@@ -132,6 +132,17 @@ describe("integracao de famosos no handleTurn", () => {
     expect(r.famosoUsado).toBeUndefined();
   });
 
+  it("sem deps.tabelaFamosos nao anexa famoso (injecao obrigatoria)", async () => {
+    const { brain } = espiao();
+    const r = await handleTurn(
+      { brain, scene: cenaJogador, hoje: HOJE, rng: mulberry32(1) },
+      { apelido: "D", mensagem: "15/03/1995" },
+    );
+    expect(r.avancou).toBe(true);
+    expect(r.fala).toBe("Anotado.");
+    expect(r.famosoUsado).toBeUndefined();
+  });
+
   it("respeita famososUsados para nao repetir na mesma sessao", async () => {
     const { brain } = espiao();
     const r1 = await handleTurn(
