@@ -33,7 +33,7 @@ O jogo é um bicho que empurra o jogador por um roteiro de dilemas. Sem resposta
 - Risco principal: **falso negativo do leitor**. Mitigação futura: classificar com a LLM, que continua só *dizendo* o veredito para o motor validar, nunca decidindo o estado.
 
 ## Pendências
-- O que acontece no teto de raiva (3) e o jogador continua errando: o bicho vai embora? Final? Decidir com a árvore de roteiros.
+- **Decidido (2026-11-29):** no teto de raiva o jogador **fica travado** (sem avanço e sem final) **por ora**. Quem tenta forçar o sistema terá partes próprias do roteiro, a descrever depois. **Risco aceito:** um jogador de boa-fé, mal lido pelo leitor, também trava (ver ADR-0015, Pendências).
 - Persistir `humor` no banco (passo 2); por ora o chamador passa em `estado.humor`.
 - **Árvore de roteiros:** a versão por cena existe (ADR-0015). Falta a árvore entre cenas/dias e os finais.
 - Migrar as reações de `incerto`/`ofensivo` para variantes de `repete` por leitura.

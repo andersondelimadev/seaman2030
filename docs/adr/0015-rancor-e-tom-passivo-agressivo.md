@@ -35,6 +35,6 @@ No ADR-0014 a **raiva** (0 a 3) zera quando o jogador acerta. O dono quer que o 
 ## Pendências
 - **Perdão:** rancor desce 1 ao fim de cada dia/cena concluída. Depende do modelo de dias (Fatia 1).
 - Mais tons (ex.: "frio", "magoado") e limiares por cena.
-- O que acontece no teto (raiva 3 e rancor 9): final? (ADR-0014).
+- **No teto (raiva 3, rancor 9) o jogador trava, por decisão do dono (2026-11-29):** o roteiro futuro terá partes para quem força o sistema. Pendente: uma **saída para o jogador de boa-fé** que o leitor leu errado (ex.: o bicho diz o que espera, ou aceita uma palavra-chave de saída), senão o travamento é definitivo.
 - Persistir `humor.rancor` no banco (passo 2).
 - Árvore de **várias cenas** (dias): conectar as cenas e achar finais; esta versão é por cena.

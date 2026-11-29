@@ -68,7 +68,7 @@ Login Google, consentimento, apelido, chat com a imagem `ovo`, respostas do `Scr
 4. **Texto de consentimento** e **idade mínima** (ADR-0007).
 5. ADR-0010: pesos iniciais, teto de falas imprevisíveis por dia, tipos de leitura que o `ScriptedBrain` lê com segurança, formato de arquivo das cenas (JSON ou YAML).
 6. Ele quer **definir as conversas filosóficas** do bicho ao longo do jogo, não no começo.
-7. ADR-0014 aceito e implementado. Pendências dele: o que ocorre no teto de raiva (final?), persistir `humor` no banco, **árvore de várias cenas/dias** (a de uma cena já existe, ADR-0015), perdão do rancor (desce por dia), migrar reações de `incerto`/`ofensivo` para `repete`.
+7. ADR-0014 aceito e implementado. **No teto de raiva o jogador trava (decisão do dono, 2026-11-29); partes do roteiro para quem força o sistema serão descritas depois; falta uma saída para o jogador de boa-fé mal lido.** Pendências dele: persistir `humor` no banco, **árvore de várias cenas/dias** (a de uma cena já existe, ADR-0015), perdão do rancor (desce por dia), migrar reações de `incerto`/`ofensivo` para `repete`.
 8. Voz: medir contagem tolerante (opção B), decidir voz das falas da LLM (ADR-0012).
 9. Pergunta aberta que fiz a ele: o que o bicho faz quando não entende o jogador 3 vezes seguidas (sem quebrar o personagem).
 
