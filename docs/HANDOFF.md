@@ -47,6 +47,10 @@ Stack: Next.js (TypeScript estrito) em `web/`, Vercel, Supabase. Regra de depend
 - `docs/adr/0001` a `0016`: escritos. Árvore da cena de exemplo em `docs/roteiro/arvore-exemplo-trabalho.txt`.
 - `docs/fatia-0-plano.md`: plano da Fatia 0, atualizado (limite rígido, tetos aprovados, cão original).
 - `docs/roteiro/cena-exemplo-trabalho.md`: **exemplo** de cena para validar o formato; não é o Dia 1 final.
+- `docs/estudo-original/`: fichas de estudo estrutural do jogo original (`README.md`, `dia-01.md` a `dia-30.md`) com validador anti-cópia e agregador em `scripts/estudo-original.ts`:
+  - Validar: `cd web && npx tsx ../scripts/estudo-original.ts validar`
+  - Resumir (`RESUMO.md`): `cd web && npx tsx ../scripts/estudo-original.ts resumir`
+- `docs/dias/plano-21-dias.md`: rascunho dos 21 dias da campanha (assuntos e marcação de sensíveis 12, 13 e 14).
 - `web/public/stages/`: `ovo`, `larval`, `juvenil`, `quase-adulto` em SVG e PNG. Arte simples, original, feita para validar a interface; vale trocar por ilustração profissional antes de divulgar.
 - `docs/HANDOFF.md`: este arquivo.
 - **Nada foi commitado nem enviado** (`git commit`/`push` não foram feitos). Os arquivos acima estão como arquivos novos no clone.
