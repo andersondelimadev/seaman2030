@@ -52,10 +52,11 @@ Stack: Next.js (TypeScript estrito) em `web/`, Vercel, Supabase. Regra de depend
 - **Nada foi commitado nem enviado** (`git commit`/`push` não foram feitos). Os arquivos acima estão como arquivos novos no clone.
 - **Plano da Fatia 0 aprovado pelo Anderson em 2026-11-28 ("por ora").**
 - `web/` tem o **miolo puro** (passo 1 da Fatia 0), em TypeScript estrito:
-  - `src/domain/`: `arvore.ts` (árvore de roteiros), `campos.ts` (leitura determinística de campos e consentimento sensível, ADR-0016), `data.ts` (parser/validação de datas e idade mínima de 16 anos sem `Date`), `humor.ts` (raiva 0 a 3, rancor 0 a 9, tom, resposta apropriada, fala de repetição, opção `contaRancor`), `input.ts` (limite 10 palavras/120 caracteres), `reader.ts` (leitura por palavras inteiras), `rng.ts` (sorteio com semente e peso), `scene.ts` (`campo`, `confirmacoes`, `semDado`, `pulou`, `recusaIdade`), `payload.ts` (envelope `{apelido, mensagem, fatos}`; remove e-mail e link, escritos ou falados; nome do jogador NÃO é removido), `patterns.ts`, `guard.ts` (fala compatível com TTS).
-  - `src/brain/`: interface `Brain`, `ScriptedBrain`, `FallbackBrain` (reserva em erro/429/timeout/Guard; cancela a LLM no timeout), `scenes/exemplo-trabalho.ts`, `scenes/dia1-cadastro.ts` (5 cenas do cadastro do Dia 1).
-  - `src/chat/handleTurn.ts`: valida a entrada antes do `Brain`; trata cenas de campo (consentimento, leitura determinística, portão de idade `>= 16`, `semDado` honesto, `contaRancor: false` em falha de leitura) sem chamar o `Brain`.
-  - `tests/`: **314 testes** em 15 arquivos (propriedades com `fast-check`, simulação de 1000 turnos, teste de dependência, teste-armadilha de privacidade, cadastro Dia 1 ponta a ponta, servidor dev descartável). Mutação manual: **80 de 80** anteriores (`docs/mutacao-manual*.py`) + **42 de 42** do cadastro (`docs/mutacao-manual-cadastro.py`) + **4 de 4** do servidor dev. CI em `.github/workflows/ci.yml`. Rodar testes: `cd web && npm install && npm test`. Rodar protótipo local no navegador (ADR-0017): `cd web && npm install && npm run dev` → `http://127.0.0.1:3030`.
+  - `src/domain/`: `arvore.ts`, `campos.ts` (com `DonoCampo`), `data.ts`, `famosos.ts` (ADR-0018), `humor.ts` (ADR-0014/0015), `input.ts`, `reader.ts`, `rng.ts`, `scene.ts` (`condicao`, `validarRoteiro`, `proximaCena`), `signos.ts` (ADR-0019), `payload.ts`, `patterns.ts`, `guard.ts`.
+  - `src/brain/`: `Brain`, `ScriptedBrain`, `FallbackBrain`, `scenes/exemplo-trabalho.ts`, `scenes/dia1-cadastro.ts` (6 cenas com `ID_CAMPO` e `nascimento-conjuge` condicional), `scenes/falas-famosos.ts`, `scenes/falas-signos.ts`.
+  - `src/chat/`: `handleTurn.ts` (~113 linhas) e `complementos.ts` (signo, famoso por injeção, trio após `nascimento-mae`).
+  - `src/dev/`: servidor local descartável em `127.0.0.1:3030` (`server.ts` + `index.html`, ADR-0017).
+  - `tests/`: **355 testes** em 17 arquivos. Mutação manual: **80 de 80** anteriores + **42 de 42** do cadastro + mutantes de T7, T8 e T9. CI em `.github/workflows/ci.yml`. Rodar testes: `cd web && npm install && npm test`. Rodar protótipo local no navegador (ADR-0017): `cd web && npm install && npm run dev` → `http://127.0.0.1:3030`.
 - **Ainda não existe:** Next.js, login, consentimento, Supabase/RLS (passo 2; testes 1 e 2 do plano dependem disso), interface, LLM real.
 - Regra de ouro dos testes: todo teste de proteção só vale depois de ser validado quebrando a proteção (mutação).
 
@@ -78,6 +79,8 @@ Login Google, consentimento, apelido, chat com a imagem `ovo`, respostas do `Scr
     - Fala de falha de leitura para quem trava no teto de raiva.
     - Persistência da ficha do jogador no banco (RLS e eventual criptografia em repouso no passo 2).
     - Evitar repetir `abertura` inteira quando a dica de formato já está em `repete` (decisão pendente de aprovação).
+    - `web/src/data/famosos.json`: tabela com 20 dias, fatos a conferir pelo dono; 346 dias sem dado.
+    - Fronteiras dos módulos formalizadas no ADR-0020 (T7, T8 e T9 concluídos em 2026-11-29).
 
 ## 7. Bugs conhecidos do protótipo antigo (`prototype-fase1`, não corrigidos)
 - Clone novo quebra com `ENOENT` em `data/game-state.json` (falta criar a pasta `data`).

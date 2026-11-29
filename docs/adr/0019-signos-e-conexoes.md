@@ -31,3 +31,8 @@ Depois da coleta de datas no Dia 1 (jogador, pai, mãe e, condicionalmente, côn
 ## Pendências
 - Persistir `ficha` e `nascimento-conjuge` no banco na Fatia 0 (passo 2).
 - Atualizar `arvore.ts` (`lacunas`/`mapearCena`) para cenas com `campo` e `condicao` (T6).
+
+## Modularidade
+- **Fronteiras:** `domain/signos.ts` é puro; `brain/scenes/falas-signos.ts` guarda os modelos tipados por relação/casal/trio; `chat/complementos.ts` monta o complemento sem poluir `handleTurn.ts`.
+- **Conascência aceita:** `ID_CAMPO` compartilhado entre `dia1-cadastro.ts` e `chat/complementos.ts` para ler jogador/pai na `ficha` (conascência de nome explícita por constantes, em vez de strings soltas).
+- **Conascência removida:** strings soltas de ID substituídas por `ID_CAMPO`, `Campo.dono` fechado (`"jogador" | "pai" | "mae" | "conjuge"`), `condicao.igual` tipada como `Valor` e validada em `validarRoteiro`, e marcadores `{signo}`/`{outro}`/`{dono}` substituídos por funções tipadas.

@@ -28,3 +28,8 @@ Quando o jogador informa uma data de nascimento (dele, do pai ou da mãe) nas ce
 ## Pendências
 - Revisar/enriquecer `famosos.json` com mais personalidades brasileiras (`brasil: true`) se necessário.
 - Decidir se o nome do famoso citado entra ou não no caderninho de fatos no futuro (por ora, não entra).
+
+## Modularidade
+- **Fronteiras:** `domain/famosos.ts` é puro (não importa `data/`, `brain/`, `chat/` ou `infra/`); `brain/scenes/falas-famosos.ts` guarda os modelos de fala tipados; `chat/complementos.ts` orquestra e recebe `tabelaFamosos` por injeção.
+- **Conascência aceita:** formato da chave `"MM-DD"` entre `famosos.json` e `chaveDiaMes` (conascência de algoritmo/significado; distância média, validada por testes de fronteira incluindo `"02-29"`).
+- **Conascência removida:** removido `import famosos.json` de `chat/handleTurn.ts` (agora injetado pela raiz de composição); marcadores de string (`{nome}`, `{dono}`) substituídos por funções tipadas (`ModeloFamoso`).

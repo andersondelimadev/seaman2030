@@ -33,3 +33,8 @@ Regras preservadas:
 
 ## Pendências
 - Substituir `web/src/dev/` pelas rotas App Router do Next.js, login Google e persistência no Supabase com RLS na Fatia 0 (passo 2).
+
+## Modularidade
+- **Fronteiras:** `dev/` é a raiz de composição descartável; pode importar `domain/`, `brain/`, `chat/` e `data/`, mas nenhum módulo abaixo importa `dev/`.
+- **Conascência aceita:** nome/formato das rotas HTTP (`/abertura`, `/turn`, `/reset`) entre `server.ts` e `index.html` (conascência de nome e algoritmo; distância curta dentro de `web/src/dev/`, aceita por ser protótipo descartável).
+- **Conascência removida:** avanço condicional do roteiro (`avancarCondicionais`) movido para `proximaCena` em `domain/scene.ts`; tabela de famosos injetada pelo `server.ts` em vez de importada em `chat/`.
