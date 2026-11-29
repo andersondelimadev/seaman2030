@@ -102,6 +102,17 @@ describe("parseDiaMes", () => {
     expect(r).toEqual({ dia: 15, mes: 3 });
     expect(r && "ano" in r).toBe(false);
   });
+
+  it("rejeita lixo depois do ano e ano de 2 digitos", () => {
+    expect(parseDiaMes("15 de março de 1960 e mais coisa")).toBeNull();
+    expect(parseDiaMes("15/03/60")).toBeNull();
+  });
+
+  it("normaliza caracteres invisiveis e NFKC em datas", () => {
+    expect(parseDataCompleta("15\u200B/03/1995", HOJE)).toEqual({ dia: 15, mes: 3, ano: 1995 });
+    expect(parseDataCompleta("１５/０３/１９９５", HOJE)).toEqual({ dia: 15, mes: 3, ano: 1995 });
+    expect(parseDiaMes("15\u200Bde\u200Bmarço")).toEqual({ dia: 15, mes: 3 });
+  });
 });
 
 describe("idadeEm e podeJogar", () => {
