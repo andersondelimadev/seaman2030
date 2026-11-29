@@ -156,7 +156,7 @@ describe("integracao de signos no handleTurn", () => {
     const r = await handleTurn(
       { brain, scene: cenaPai, hoje: HOJE, rng: mulberry32(1), tabelaFamosos: {} },
       { apelido: "D", mensagem: "21/03/1960" },
-      { ficha: { "nascimento-jogador": { campo: "nascimento-jogador", valor: { dia: 15, mes: 3, ano: 1995 } } } },
+      { ficha: { "nascimento-jogador": { campo: "nascimento-jogador", dono: "jogador", valor: { dia: 15, mes: 3, ano: 1995 } } } },
     );
     expect(r.avancou).toBe(true);
     expect(r.fala).toContain("Áries");
@@ -172,7 +172,7 @@ describe("integracao de signos no handleTurn", () => {
       { apelido: "D", mensagem: "25/09" },
       {
         ficha: {
-          "nascimento-jogador": { campo: "nascimento-jogador", valor: { dia: 25, mes: 3, ano: 1995 } },
+          "nascimento-jogador": { campo: "nascimento-jogador", dono: "jogador", valor: { dia: 25, mes: 3, ano: 1995 } },
           conjuge: { campo: "conjuge", valor: "sim" },
         },
       },
@@ -187,7 +187,7 @@ describe("integracao de signos no handleTurn", () => {
     const desc = await handleTurn(
       { brain, scene: cenaPai, hoje: HOJE, rng: mulberry32(1), tabelaFamosos: {} },
       { apelido: "D", mensagem: "não sei" },
-      { ficha: { "nascimento-jogador": { campo: "nascimento-jogador", valor: { dia: 15, mes: 3, ano: 1995 } } } },
+      { ficha: { "nascimento-jogador": { campo: "nascimento-jogador", dono: "jogador", valor: { dia: 15, mes: 3, ano: 1995 } } } },
     );
     expect(desc.fala).toBe("Sem problema.");
   });
@@ -221,8 +221,8 @@ describe("integracao de signos no handleTurn", () => {
       { apelido: "D", mensagem: "10/03" },
       {
         ficha: {
-          "nascimento-jogador": { campo: "nascimento-jogador", valor: { dia: 15, mes: 3, ano: 1995 } },
-          "nascimento-pai": { campo: "nascimento-pai", valor: { dia: 20, mes: 2 } },
+          "nascimento-jogador": { campo: "nascimento-jogador", dono: "jogador", valor: { dia: 15, mes: 3, ano: 1995 } },
+          "nascimento-pai": { campo: "nascimento-pai", dono: "pai", valor: { dia: 20, mes: 2 } },
         },
       },
     );
@@ -234,8 +234,8 @@ describe("integracao de signos no handleTurn", () => {
       { apelido: "D", mensagem: "25/03" },
       {
         ficha: {
-          "nascimento-jogador": { campo: "nascimento-jogador", valor: { dia: 15, mes: 3, ano: 1995 } },
-          "nascimento-pai": { campo: "nascimento-pai", valor: { dia: 20, mes: 2 } },
+          "nascimento-jogador": { campo: "nascimento-jogador", dono: "jogador", valor: { dia: 15, mes: 3, ano: 1995 } },
+          "nascimento-pai": { campo: "nascimento-pai", dono: "pai", valor: { dia: 20, mes: 2 } },
         },
       },
     );
@@ -247,8 +247,8 @@ describe("integracao de signos no handleTurn", () => {
       { apelido: "D", mensagem: "01/08" },
       {
         ficha: {
-          "nascimento-jogador": { campo: "nascimento-jogador", valor: { dia: 15, mes: 3, ano: 1995 } },
-          "nascimento-pai": { campo: "nascimento-pai", valor: { dia: 25, mes: 4 } },
+          "nascimento-jogador": { campo: "nascimento-jogador", dono: "jogador", valor: { dia: 15, mes: 3, ano: 1995 } },
+          "nascimento-pai": { campo: "nascimento-pai", dono: "pai", valor: { dia: 25, mes: 4 } },
         },
       },
     );
@@ -260,9 +260,9 @@ describe("integracao de signos no handleTurn", () => {
       { apelido: "D", mensagem: "01/08" },
       {
         ficha: {
-          "nascimento-jogador": { campo: "nascimento-jogador", valor: { dia: 15, mes: 3, ano: 1995 } },
-          "nascimento-pai": { campo: "nascimento-pai", valor: null, motivo: "desconhecido" },
-          "nascimento-conjuge": { campo: "nascimento-conjuge", valor: { dia: 15, mes: 3 } },
+          "nascimento-jogador": { campo: "nascimento-jogador", dono: "jogador", valor: { dia: 15, mes: 3, ano: 1995 } },
+          "nascimento-pai": { campo: "nascimento-pai", dono: "pai", valor: null, motivo: "desconhecido" },
+          "nascimento-conjuge": { campo: "nascimento-conjuge", dono: "conjuge", valor: { dia: 15, mes: 3 } },
         },
       },
     );
@@ -274,8 +274,8 @@ describe("integracao de signos no handleTurn", () => {
       { apelido: "D", mensagem: "prefiro não dizer" },
       {
         ficha: {
-          "nascimento-jogador": { campo: "nascimento-jogador", valor: { dia: 15, mes: 3, ano: 1995 } },
-          "nascimento-pai": { campo: "nascimento-pai", valor: { dia: 25, mes: 4 } },
+          "nascimento-jogador": { campo: "nascimento-jogador", dono: "jogador", valor: { dia: 15, mes: 3, ano: 1995 } },
+          "nascimento-pai": { campo: "nascimento-pai", dono: "pai", valor: { dia: 25, mes: 4 } },
         },
       },
     );

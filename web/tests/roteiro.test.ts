@@ -189,12 +189,12 @@ describe("dia 1 cadastro de ponta a ponta com handleTurn", () => {
 
     const ok = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "12 de março de 2000" });
     expect(ok.avancou).toBe(true);
-    expect(ok.coletado).toEqual({ campo: "nascimento-jogador", valor: { dia: 12, mes: 3, ano: 2000 } });
+    expect(ok.coletado).toEqual({ campo: "nascimento-jogador", dono: "jogador", valor: { dia: 12, mes: 3, ano: 2000 } });
 
     const menor = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "3 de maio de 2015" });
     expect(menor.avancou).toBe(false);
     expect(menor.bloqueado).toBe(true);
-    expect(menor.coletado).toEqual({ campo: "nascimento-jogador", valor: null, motivo: "idade-minima" });
+    expect(menor.coletado).toEqual({ campo: "nascimento-jogador", dono: "jogador", valor: null, motivo: "idade-minima" });
 
     const recusa = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "prefiro não dizer" });
     expect(recusa.avancou).toBe(false);
@@ -204,24 +204,25 @@ describe("dia 1 cadastro de ponta a ponta com handleTurn", () => {
   it.each(["nascimento-pai", "nascimento-mae"])("%s: guarda dia/mes sem ano e usa semDado em desconhecido/recusou", async (id) => {
     const { brain, reply } = espiao();
     const s = cena(id);
+    const dono = s.campo!.dono!;
 
     const dm = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "12 de março" });
     expect(dm.avancou).toBe(true);
-    expect(dm.coletado).toEqual({ campo: id, valor: { dia: 12, mes: 3 } });
+    expect(dm.coletado).toEqual({ campo: id, dono, valor: { dia: 12, mes: 3 } });
 
     const comAno = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "12/03/1960" });
     expect(comAno.avancou).toBe(true);
-    expect(comAno.coletado).toEqual({ campo: id, valor: { dia: 12, mes: 3 } });
+    expect(comAno.coletado).toEqual({ campo: id, dono, valor: { dia: 12, mes: 3 } });
     expect("ano" in (comAno.coletado?.valor as object)).toBe(false);
 
     const desc = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "não sei" });
     expect(desc.avancou).toBe(true);
-    expect(desc.coletado).toEqual({ campo: id, valor: null, motivo: "desconhecido" });
+    expect(desc.coletado).toEqual({ campo: id, dono, valor: null, motivo: "desconhecido" });
     expect(s.semDado?.some((p) => desc.fala.startsWith(p))).toBe(true);
 
     const rec = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "prefiro não dizer" });
     expect(rec.avancou).toBe(true);
-    expect(rec.coletado).toEqual({ campo: id, valor: null, motivo: "recusou" });
+    expect(rec.coletado).toEqual({ campo: id, dono, valor: null, motivo: "recusou" });
     expect(s.semDado?.some((p) => rec.fala.startsWith(p))).toBe(true);
 
     expect(reply).not.toHaveBeenCalled();

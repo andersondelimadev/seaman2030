@@ -1,8 +1,7 @@
 // Montagem de complementos deterministicos (signo, famoso, trio) para cenas de campo (ADR-0018, ADR-0019).
-import { ID_CAMPO } from "../brain/scenes/dia1-cadastro";
 import { montarFalaFamoso, textoDono } from "../brain/scenes/falas-famosos";
 import { montarFalaCasal, montarFalaRelacao, montarFalaTrio } from "../brain/scenes/falas-signos";
-import type { Campo, Coletado, Valor } from "../domain/campos";
+import { valorPorDono, type Campo, type Coletado, type Valor } from "../domain/campos";
 import { escolherFamoso, type TabelaFamosos } from "../domain/famosos";
 import { validarFala } from "../domain/guard";
 import type { Rng } from "../domain/rng";
@@ -42,7 +41,7 @@ export function montarComplemento(input: ComplementoInput): { fala: string; famo
     const dono = textoDono(campo.dono);
 
     if (campo.tipo === "dia-mes") {
-      const outro = signoDeValor(ficha?.[ID_CAMPO.jogador]?.valor);
+      const outro = signoDeValor(valorPorDono(ficha, "jogador"));
       if (outro) {
         const signo = signoDe(valor.dia, valor.mes);
         const rel = relacaoEntre(signo, outro);
@@ -69,8 +68,8 @@ export function montarComplemento(input: ComplementoInput): { fala: string; famo
   }
 
   if (campo.dono === "mae") {
-    const sJog = signoDeValor(ficha?.[ID_CAMPO.jogador]?.valor);
-    const sPai = signoDeValor(ficha?.[ID_CAMPO.pai]?.valor);
+    const sJog = signoDeValor(valorPorDono(ficha, "jogador"));
+    const sPai = signoDeValor(valorPorDono(ficha, "pai"));
     const sMae = signoDeValor(valor);
     const trio = lerTrio([sJog, sPai, sMae]);
     const combTrio = `${fala} ${montarFalaTrio(trio, tom, rng)}`;

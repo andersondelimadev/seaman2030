@@ -1,6 +1,6 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { lerCampo, podePerguntar, type Campo } from "../src/domain/campos";
+import { lerCampo, podePerguntar, valorPorDono, type Campo } from "../src/domain/campos";
 import type { Hoje } from "../src/domain/data";
 
 const HOJE: Hoje = { ano: 2026, mes: 11, dia: 29 };
@@ -123,6 +123,17 @@ describe("podePerguntar", () => {
     expect(podePerguntar(CAMPO_DATA, false)).toBe(true);
     expect(podePerguntar(CAMPO_DIA_MES, false)).toBe(true);
     expect(podePerguntar(CAMPO_CONJUGE, false)).toBe(true);
+  });
+});
+
+describe("valorPorDono", () => {
+  it("busca valor pela chave dono independente do id do campo", () => {
+    const ficha = {
+      "id-customizado": { campo: "id-customizado", dono: "pai" as const, valor: { dia: 10, mes: 5 } },
+    };
+    expect(valorPorDono(ficha, "pai")).toEqual({ dia: 10, mes: 5 });
+    expect(valorPorDono(ficha, "mae")).toBeNull();
+    expect(valorPorDono(undefined, "jogador")).toBeNull();
   });
 });
 

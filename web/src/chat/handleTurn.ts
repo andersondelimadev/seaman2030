@@ -83,7 +83,7 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
         bloqueado: true,
         fala: sortearFala(deps.scene.recusaIdade, deps.scene.neutra, rng),
         humor: humorAtual,
-        coletado: { campo: campo.id, valor: null, motivo: "idade-minima" },
+        coletado: { campo: campo.id, valor: null, ...(campo.dono ? { dono: campo.dono } : {}), motivo: "idade-minima" },
       };
     }
 
@@ -104,9 +104,12 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
       avancou: true,
       fala: comp.fala,
       humor: proximoHumor(humorAtual, true),
-      coletado: leitura.motivo
-        ? { campo: campo.id, valor: leitura.valor, motivo: leitura.motivo }
-        : { campo: campo.id, valor: leitura.valor },
+      coletado: {
+        campo: campo.id,
+        valor: leitura.valor,
+        ...(campo.dono ? { dono: campo.dono } : {}),
+        ...(leitura.motivo ? { motivo: leitura.motivo } : {}),
+      },
       ...(comp.famosoUsado ? { famosoUsado: comp.famosoUsado } : {}),
     };
   }

@@ -29,8 +29,18 @@ export type Valor =
 export type Coletado = {
   campo: string;
   valor: Valor | null;
+  dono?: DonoCampo;
   motivo?: "recusou" | "desconhecido" | "sem-consentimento" | "idade-minima";
 };
+
+export function valorPorDono(
+  ficha: Readonly<Record<string, Coletado>> | undefined,
+  dono: DonoCampo,
+): Valor | null {
+  if (!ficha) return null;
+  const achado = Object.values(ficha).find((c) => c.dono === dono);
+  return achado ? achado.valor : null;
+}
 
 export type LeituraCampo =
   | { ok: true; valor: Valor | null; motivo?: "recusou" | "desconhecido" }
