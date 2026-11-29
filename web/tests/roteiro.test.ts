@@ -126,7 +126,7 @@ describe("dia 1 cadastro: estrutura, dicas de formato e Guard (T4)", () => {
         expect(nivel.some((f) => /quatro d[ií]gitos/i.test(f))).toBe(true);
       }
     }
-    const niveis2e3 = [...(jog.repete?.slice(1) ?? []).flat(), ...(jog.repetePassivo?.slice(1) ?? []).flat()];
+    const niveis2e3 = (jog.repete?.slice(1) ?? []).flat();
     expect(niveis2e3.some((f) => /sem isso eu n[aã]o continuo/i.test(f))).toBe(true);
   });
 
@@ -134,6 +134,10 @@ describe("dia 1 cadastro: estrutura, dicas de formato e Guard (T4)", () => {
     for (const id of ["nascimento-pai", "nascimento-mae", "conjuge", "preferencia"]) {
       const s = dia1Cadastro.find((x) => x.id === id)!;
       expect((s.semDado ?? []).length).toBeGreaterThanOrEqual(2);
+      for (const f of s.semDado ?? []) {
+        const semNegacao = f.replace(/\b(?:n[aã]o)\s+\w+/gi, "");
+        expect(semNegacao).not.toMatch(/\b(anotad[oa]?|anotei|guardad[oa]?|guardei|salv[oa]?|salvei)/i);
+      }
     }
   });
 
