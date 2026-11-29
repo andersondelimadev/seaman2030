@@ -110,8 +110,12 @@ describe("falas de signos e Guard", () => {
         expect(MODELOS_CASAL[tom][rel]).toHaveLength(3);
         for (let i = 0; i < 3; i++) {
           const r = () => i / 3;
-          expect(validarFala(montarFalaRelacao("Peixes", "Áries", "o seu pai", rel, tom, r)).ok).toBe(true);
-          expect(validarFala(montarFalaCasal("Peixes", "Libra", rel, tom, r)).ok).toBe(true);
+          const relacaoFala = montarFalaRelacao("Peixes", "Áries", "o seu pai", rel, tom, r);
+          const casalFala = montarFalaCasal("Peixes", "Libra", rel, tom, r);
+          expect(relacaoFala).not.toMatch(/[{}]/);
+          expect(casalFala).not.toMatch(/[{}]/);
+          expect(validarFala(relacaoFala).ok).toBe(true);
+          expect(validarFala(casalFala).ok).toBe(true);
         }
       }
       for (const t of trios) {

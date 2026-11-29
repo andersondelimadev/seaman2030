@@ -66,6 +66,7 @@ describe("modelos de fala de famosos e Guard", () => {
             const fala = montarFalaFamoso(p, dono, tom, rngFixo);
             expect(fala).toContain(dono);
             expect(fala).toContain(p.nome);
+            expect(fala).not.toMatch(/[{}]/);
             expect(validarFala(fala).ok).toBe(true);
           }
         }
