@@ -13,7 +13,8 @@ O bicho vai perguntar dados simples sobre o jogador, como o original. Até aqui 
 4. **Orientação é campo sensível:** só é perguntado com **consentimento específico**; sem ele a cena é pulada e a resposta nem é lida. As opções são `homens`, `mulheres`, `ambos`, `nenhum` e **recusar vale**. Duas opções só excluiriam gente, e o jogo não precisa dessa exclusão.
 5. **Recusa:** nos campos não obrigatórios, "prefiro não dizer" é resposta válida (valor vazio, motivo `recusou`). Nos pais, "não sei" também (`desconhecido`). Na data do jogador, **recusar não vale** (precisa para a idade).
 6. **Voz:** o leitor aceita dígitos e meses por nome ("15 de março de 1995", "15/03/1995"), dia por extenso ("vinte e três", "primeiro") e rejeita ano por extenso. A dica de repetição ensina o formato.
-7. Datas são validadas de verdade: dia que existe no mês, ano bissexto (29/02), não futura, no máximo 120 anos atrás. O relógio entra por parâmetro (`hoje`), nunca por `Date` dentro do domínio.
+7. **Portão de idade: 16 anos completos** (ADR-0007). Se a idade calculada for menor que 16, a data **não é guardada**, o bicho recusa com fala própria e o turno volta marcado `bloqueado`: quem chama deve encerrar o jogo.
+8. Datas são validadas de verdade: dia que existe no mês, ano bissexto (29/02), não futura, no máximo 120 anos atrás. O relógio entra por parâmetro (`hoje`), nunca por `Date` dentro do domínio.
 
 ## Alternativas descartadas
 - **LLM interpreta as respostas:** custo, não determinismo e os dados sairiam para terceiro.
@@ -29,6 +30,7 @@ O bicho vai perguntar dados simples sobre o jogador, como o original. Até aqui 
 | Campo sensível só com consentimento; sem ele nem é lido | Mais um consentimento para pedir e guardar |
 | Falha de leitura não gera rancor | O bicho "perdoa" o que talvez fosse má vontade real |
 | Dica do formato na repetição: saída para o jogador de boa-fé | Menos "ranzinza" nessas cenas |
+| Portão de 16 anos pela data dita, sem guardar a data do menor | Quem mente a data passa; é declaração, não verificação |
 
 ## Consequências
 - Nasce uma **ficha** do jogador (dados coletados), separada do envelope e do caderninho de fatos (ADR-0003).
@@ -36,7 +38,7 @@ O bicho vai perguntar dados simples sobre o jogador, como o original. Até aqui 
 - A árvore de roteiros ainda não cobre cenas de campo.
 
 ## Pendências
-- **Idade mínima** (ADR-0007): a função de idade existe, o número não foi decidido.
+- **Portão de idade** é autodeclarado: um menor pode mentir a data. Avaliar, no futuro, outra camada (ex.: consentimento do responsável) se o produto crescer.
 - Texto do **consentimento específico** (orientação) e do consentimento geral citando a ficha; validar com pessoa qualificada.
 - Persistência da ficha: RLS, e se precisa de criptografia em repouso (passo 2).
 - Cônjuge: hoje `sim`, `nao`, `complicado`; avaliar "união estável"/"namorando".

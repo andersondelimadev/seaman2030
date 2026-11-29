@@ -15,6 +15,7 @@ Cinco cenas de campo, nesta ordem:
 | `preferencia` | `preferencia` | `preferencia` | não | **sim** |
 
 Regra de ouro: **nenhum valor coletado chega ao `Brain`** (e o `Brain` nem é chamado nas cenas de campo).
+**Regra de idade (decidida pelo dono): só joga quem tem 16 anos completos ou mais** (`idadeEm >= 16`). Quem tem 15 anos e 364 dias é bloqueado; quem faz 16 hoje, passa.
 
 ## Ordem das tarefas (cada uma: testes vermelhos, código, verde, mutação, commit)
 
@@ -27,6 +28,8 @@ export function ehBissexto(ano: number): boolean;            // 1900 não, 2000 
 export function parseDataCompleta(texto: string, hoje: Hoje): DataCompleta | null;
 export function parseDiaMes(texto: string): DiaMes | null;   // aceita ano e DESCARTA (o retorno não tem chave `ano`)
 export function idadeEm(nasc: DataCompleta, hoje: Hoje): number;
+export const IDADE_MINIMA = 16;
+export function podeJogar(nasc: DataCompleta, hoje: Hoje): boolean; // idadeEm(nasc, hoje) >= IDADE_MINIMA
 ```
 **Normalização do texto** (use `normalizar` de `input.ts` primeiro): minúsculas, tirar acentos (`NFD` e remover `\p{M}`), remover `º` `°` `ª`, trocar `/ . - ,` por espaço, descartar as palavras `dia de do da em no na nasci`. Se sobrar **um** token de 8 dígitos, separar em `dd mm aaaa`.
 **Números:** dígitos, ou por extenso de 1 a 31 (`um/uma dois/duas tres quatro cinco seis sete oito nove dez onze doze treze catorze/quatorze quinze dezesseis dezessete dezoito dezenove vinte trinta`, composição `vinte e tres`, `trinta e um`) e `primeiro` = 1. **Ano só em 4 dígitos.**
@@ -40,17 +43,18 @@ Casos de teste obrigatórios (`tests/data.test.ts`):
 - inválidos (`null`): `31/04/1995`, `30/02/2000`, `29/02/1995`, `00/01/2000`, `32/01/2000`, `15/13/2000`, `15/03/95`, `15/03/1905` (antigo demais), `01/01/2027` e `30/11/2026` (futuras), `15 de março` (sem ano), `` , `banana`, `15 03 1995 e mais coisa`, `mil novecentos e noventa e cinco`.
 - fronteiras: `29/02/2000` válido; `15/03/1906` válido; `15/03/1905` inválido; `29/11/2026` (hoje) válido; `30/11/2026` inválido.
 - `parseDiaMes`: `15/03`, `15 de março`, `quinze de março`, `29/02` válidos; `30/02`, `31/04` inválidos; `15 de março de 1960` → `{dia:15, mes:3}` **sem** chave `ano` (use `expect(r).toEqual({dia:15,mes:3})`).
+- `podeJogar` (fronteiras): nasc `2010-11-29` em `2026-11-29` → **true** (faz 16 hoje); nasc `2010-11-30` em `2026-11-29` → **false** (15 anos e 364 dias); nasc `2010-12-01` → false; nasc `2000-02-29` em `2026-11-29` → true; nasc `2010-02-28` em `2026-02-27` → false. `IDADE_MINIMA` é exatamente 16.
 - `idadeEm`: nasc `1995-03-15`: em `2026-03-14` → 30; `2026-03-15` → 31; `2026-11-29` → 31. Nasc `2000-02-29`: em `2026-02-28` → 25; `2026-03-01` → 26.
 - propriedade (`fast-check`, semente fixa): para qualquer texto binário, `parseDataCompleta` e `parseDiaMes` **nunca lançam erro**; resultado, quando não nulo, tem campos inteiros em faixa. Propriedade de `idadeEm` contra oráculo por comparação de tuplas.
 
-**Mutantes a plantar (todos devem falhar):** `<` virar `<=` em `idadeEm`; esquecer o limite futuro; limite de 120 anos virar 121; `ehBissexto` ignorar a regra do século; aceitar ano de 2 dígitos; não consumir todos os tokens; `parseDiaMes` devolver o ano; aceitar 31 em abril.
+**Mutantes a plantar (todos devem falhar):** `>=` virar `>` em `podeJogar`; `IDADE_MINIMA` virar 15 ou 17; `<` virar `<=` em `idadeEm`; esquecer o limite futuro; limite de 120 anos virar 121; `ehBissexto` ignorar a regra do século; aceitar ano de 2 dígitos; não consumir todos os tokens; `parseDiaMes` devolver o ano; aceitar 31 em abril.
 
 ### T2 — `web/src/domain/campos.ts` (puro)
 ```ts
 export type TipoCampo = "data-completa" | "dia-mes" | "sim-nao" | "preferencia";
-export type Campo = { id: string; tipo: TipoCampo; obrigatorio?: boolean; sensivel?: boolean };
+export type Campo = { id: string; tipo: TipoCampo; obrigatorio?: boolean; sensivel?: boolean; /** só em data-completa: idade mínima para jogar */ idadeMinima?: number };
 export type Valor = DataCompleta | DiaMes | "sim" | "nao" | "complicado" | "homens" | "mulheres" | "ambos" | "nenhum";
-export type Coletado = { campo: string; valor: Valor | null; motivo?: "recusou" | "desconhecido" | "sem-consentimento" };
+export type Coletado = { campo: string; valor: Valor | null; motivo?: "recusou" | "desconhecido" | "sem-consentimento" | "idade-minima" };
 export type LeituraCampo = { ok: true; valor: Valor | null; motivo?: "recusou" | "desconhecido" } | { ok: false };
 export function lerCampo(campo: Campo, texto: string, hoje: Hoje): LeituraCampo;
 export function podePerguntar(campo: Campo, consentimentoSensivel: boolean): boolean; // sensível exige consentimento
@@ -62,33 +66,34 @@ Casos obrigatórios (`tests/campos.test.ts`): `sim`, `tenho`, `sou casado`, `cas
 **Mutantes:** esquecer a regra "não sou solteiro"; recusa em campo obrigatório virar válida; `podePerguntar` ignorar o consentimento; `desconhecido` valer fora de `dia-mes`; "homens e mulheres" virar só homens.
 
 ### T3 — estender `Scene`, `humor` e `handleTurn`
-- `scene.ts`: `Scene` ganha `campo?: Campo`, `confirmacoes?: readonly string[]`, `pulou?: readonly string[]`.
+- `scene.ts`: `Scene` ganha `campo?: Campo`, `confirmacoes?: readonly string[]`, `pulou?: readonly string[]`, `recusaIdade?: readonly string[]`.
 - `humor.ts`: `proximoHumor(humor, apropriada, opcoes?: { contaRancor?: boolean })`. Com `contaRancor:false` e inapropriada, **sobe a raiva e mantém o rancor**. Padrão continua `true` (nenhum teste existente muda).
-- `TurnState` ganha `consentimentoSensivel?: boolean`; `TurnDeps` ganha `hoje?: Hoje`; `TurnResult` ganha `coletado?: Coletado` (**só presente** nas cenas de campo; os `toEqual` existentes não podem quebrar).
+- `TurnState` ganha `consentimentoSensivel?: boolean`; `TurnDeps` ganha `hoje?: Hoje`; `TurnResult` ganha `coletado?: Coletado` e `bloqueado?: boolean` (**só presentes** nas cenas de campo; os `toEqual` existentes não podem quebrar).
 - `handleTurn`, ramo novo **depois** da validação de entrada (ADR-0009) e **antes** do ramo de `espera`, quando `deps.scene?.campo` existe:
   1. Campo `sensivel` sem `estado.consentimentoSensivel` → **não lê a resposta**; `avancou:true`, `fala` sorteada de `scene.pulou` (ou `scene.neutra`), `coletado:{campo:id, valor:null, motivo:"sem-consentimento"}`, humor via `proximoHumor(humorAtual, true)`.
   2. `lerCampo(...)` com `deps.hoje`; se o tipo é `data-completa` e `deps.hoje` falta → **lançar `Error`** com mensagem clara (erro de configuração, não de jogador).
-  3. `ok:true` → `avancou:true`, `fala` sorteada de `scene.confirmacoes` (ou `neutra`), `coletado:{campo:id, valor, motivo?}`, humor com `proximoHumor(humorAtual, true)`. **`Brain` não é chamado.**
-  4. `ok:false` → como a resposta inapropriada do ADR-0014 (`falaDeRepeticao` com o tom do rancor), mas `proximoHumor(humorAtual, false, { contaRancor: false })`; sem `coletado`; **`Brain` não é chamado**.
-- Testes (`tests/handleTurn.test.ts`, `tests/humor.test.ts`): cada ramo acima; **teste-armadilha**: com espião no `Brain`, uma cena de campo com a resposta `15 de março de 1995` deixa `reply` com **0 chamadas** e `JSON.stringify` de qualquer chamada nunca contém a data; sensível sem consentimento: resposta `homens` **não aparece** no `coletado`; entrada longa demais continua recusada antes de tudo; humor nunca muda o rancor num `ok:false`; `humor` do cliente continua ignorado.
-**Mutantes:** `Brain` chamado numa cena de campo; sensível lida mesmo sem consentimento; `ok:false` subindo o rancor; falha em `ok:true` não zerando a raiva; `hoje` ausente sem lançar erro; `coletado` presente em cena sem campo.
+  3. **Portão de idade:** se `campo.idadeMinima` existe e a leitura é uma data válida com `idadeEm < idadeMinima` → `avancou:false`, `bloqueado:true`, `fala` sorteada de `scene.recusaIdade` (ou `neutra`), `coletado:{campo:id, valor:null, motivo:"idade-minima"}` (**a data NÃO é devolvida nem guardada**), humor inalterado. Não chama o `Brain`.
+  4. `ok:true` (e idade permitida) → `avancou:true`, `fala` sorteada de `scene.confirmacoes` (ou `neutra`), `coletado:{campo:id, valor, motivo?}`, humor com `proximoHumor(humorAtual, true)`. **`Brain` não é chamado.**
+  5. `ok:false` → como a resposta inapropriada do ADR-0014 (`falaDeRepeticao` com o tom do rancor), mas `proximoHumor(humorAtual, false, { contaRancor: false })`; sem `coletado`; **`Brain` não é chamado**.
+- Testes (`tests/handleTurn.test.ts`, `tests/humor.test.ts`): cada ramo acima; **teste-armadilha**: com espião no `Brain`, uma cena de campo com a resposta `15 de março de 1995` deixa `reply` com **0 chamadas** e `JSON.stringify` de qualquer chamada nunca contém a data; sensível sem consentimento: resposta `homens` **não aparece** no `coletado`; entrada longa demais continua recusada antes de tudo; humor nunca muda o rancor num `ok:false`; **menor de 16** (ex.: nascido em `2012-05-10`): `bloqueado:true`, `avancou:false`, `coletado.valor` é `null` e `JSON.stringify(resultado)` **não contém** `2012`; nascido em `2010-11-29` (16 hoje): passa; nascido em `2010-11-30`: bloqueado; cena sem `idadeMinima`: nenhuma checagem de idade; `humor` do cliente continua ignorado.
+**Mutantes:** a data do menor aparecendo em `coletado`; `bloqueado` ausente; checagem de idade usando `>` no lugar de `>=`; checagem de idade ignorada; `Brain` chamado numa cena de campo; sensível lida mesmo sem consentimento; `ok:false` subindo o rancor; falha em `ok:true` não zerando a raiva; `hoje` ausente sem lançar erro; `coletado` presente em cena sem campo.
 
 ### T4 — conteúdo: `web/src/brain/scenes/dia1-cadastro.ts`
-Exportar `dia1Cadastro: Scene[]` com as 5 cenas da tabela. Cada cena: `id`, `abertura` (a pergunta), `neutra`, `campo`, `confirmacoes` (2 variantes), `repete` e `repetePassivo` com **3 níveis × 2 variantes**, e `pulou` na cena `preferencia`. **Cada frase de repetição traz a dica do formato** (é a saída do jogador de boa-fé; ADR-0016). Texto sugerido (o Anderson reescreve depois com a voz dele):
+Exportar `dia1Cadastro: Scene[]` com as 5 cenas da tabela. Cada cena: `id`, `abertura` (a pergunta), `neutra`, `campo`, `confirmacoes` (2 variantes), e em `nascimento-jogador` também `campo.idadeMinima: IDADE_MINIMA` e `recusaIdade` (2 variantes, ex.: "Novo demais para isso. Volte quando crescer."), `repete` e `repetePassivo` com **3 níveis × 2 variantes**, e `pulou` na cena `preferencia`. **Cada frase de repetição traz a dica do formato** (é a saída do jogador de boa-fé; ADR-0016). Texto sugerido (o Anderson reescreve depois com a voz dele):
 - `nascimento-jogador`: abertura "Quando você nasceu? Diga dia, mês e ano." Dica: "Diga o dia, o mês e o ano."
 - `nascimento-pai`: "E o seu pai? Quando ele nasceu? Só o dia e o mês." Dica: "Só o dia e o mês. Se não sabe, diga que não sabe."
 - `nascimento-mae`: "E a sua mãe? Dia e mês." (mesma dica)
 - `conjuge`: "Tem alguém? Um cônjuge, digo." Dica: "Responda sim ou não."
 - `preferencia`: "E você prefere homens ou mulheres?" Dica: "Diga homens, mulheres, ambos, nenhum, ou que prefere não dizer."
 Escrita: frases curtas, voz de bicho ranzinza, **nada do Seaman original**, sem `/ * _ # =` nem emoji (o Guard recusa), cada fala ≤ 280 caracteres **já com a abertura colada**.
-Testes (`tests/roteiro.test.ts`): toda fala possível (confirmações, `pulou`, `falaDeRepeticao` nos 3 níveis × 2 tons × 100 sementes) passa no `Guard`; ids de cena e de campo únicos; `preferencia` é a única com `sensivel:true`; `nascimento-jogador` é a única `obrigatorio:true`; toda cena de campo tem `confirmacoes` e os 3 níveis de `repete` e `repetePassivo`.
+Testes (`tests/roteiro.test.ts`): toda fala possível (confirmações, `pulou`, `falaDeRepeticao` nos 3 níveis × 2 tons × 100 sementes) passa no `Guard`; ids de cena e de campo únicos; `preferencia` é a única com `sensivel:true`; `nascimento-jogador` é a única `obrigatorio:true` e a única com `idadeMinima` (igual a 16) e `recusaIdade`; toda fala de `recusaIdade` passa no `Guard`; toda cena de campo tem `confirmacoes` e os 3 níveis de `repete` e `repetePassivo`.
 **Mutante:** uma frase de repetição com `/` ou emoji (o Guard deve pegar).
 
 ### T5 — documentação e fechamento
 Atualizar `docs/HANDOFF.md` (ADR-0016, nova contagem de testes e mutantes, esta tarefa como feita), preencher `## Resultado` abaixo, guardar o script de mutação em `docs/mutacao-manual-cadastro.py` no mesmo formato dos outros.
 
 ## Fora do escopo (não faça)
-Tela/UI, Next.js, voz (STT/TTS), banco, Supabase, consentimento na interface, persistir a ficha, árvore de roteiros para cenas de campo, LLM. Cada um tem tarefa própria depois.
+**Construtor de áudios** (será uma tarefa própria depois: gravar e gerenciar as falas na voz do dono), tela/UI, Next.js, voz (STT/TTS), banco, Supabase, consentimento na interface, persistir a ficha, árvore de roteiros para cenas de campo, LLM. Cada um tem tarefa própria depois.
 
 ## Critério de pronto
 `cd web && npm ci && npm run typecheck && npm test` verdes; todos os mutantes listados pegos; nenhum teste existente alterado além de adaptação mecânica; `git diff` sem arquivo fora do escopo; seção `## Resultado` preenchida.
