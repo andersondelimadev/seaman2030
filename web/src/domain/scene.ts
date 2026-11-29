@@ -35,6 +35,18 @@ export function cenaAtendeCondicao(scene: Scene, ficha: Readonly<Record<string, 
   return ficha[scene.condicao.campo]?.valor === scene.condicao.igual;
 }
 
+export function proximaCena(
+  roteiro: readonly Scene[],
+  indice: number,
+  ficha: Readonly<Record<string, Coletado>>,
+): number {
+  let i = Math.max(0, indice);
+  while (i < roteiro.length && !cenaAtendeCondicao(roteiro[i]!, ficha)) {
+    i += 1;
+  }
+  return i;
+}
+
 function valorCompativel(tipo: TipoCampo, v: Valor): boolean {
   if (tipo === "sim-nao") return v === "sim" || v === "nao" || v === "complicado";
   if (tipo === "preferencia") return v === "homens" || v === "mulheres" || v === "ambos" || v === "nenhum";

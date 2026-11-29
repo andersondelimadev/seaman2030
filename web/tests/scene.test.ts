@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../src/domain/rng";
-import { chooseReaction, linhasDoTom, validarRoteiro, type Scene } from "../src/domain/scene";
+import { chooseReaction, linhasDoTom, proximaCena, validarRoteiro, type Scene } from "../src/domain/scene";
 import { exemploTrabalho as scene } from "../src/brain/scenes/exemplo-trabalho";
 
 describe("escolha de fala (ADR-0010)", () => {
@@ -96,5 +96,16 @@ describe("validarRoteiro (T9)", () => {
         base("c2", { condicao: { campo: "c1", igual: "homens" } }),
       ]),
     ).toThrow(/valor impossivel/);
+  });
+
+  it("proximaCena pula condicional nao atendida, entra quando atende e para no fim", () => {
+    const r: Scene[] = [
+      base("c1", { campo: { id: "c1", tipo: "sim-nao" } }),
+      base("c2", { condicao: { campo: "c1", igual: "sim" }, campo: { id: "c2", tipo: "dia-mes" } }),
+      base("c3"),
+    ];
+    expect(proximaCena(r, 1, { c1: { campo: "c1", valor: "nao" } })).toBe(2);
+    expect(proximaCena(r, 1, { c1: { campo: "c1", valor: "sim" } })).toBe(1);
+    expect(proximaCena(r, 3, {})).toBe(3);
   });
 });

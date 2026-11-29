@@ -14,7 +14,7 @@ import type { Coletado } from "../domain/campos";
 import type { Hoje } from "../domain/data";
 import { HUMOR_INICIAL, type Humor } from "../domain/humor";
 import type { Rng } from "../domain/rng";
-import { cenaAtendeCondicao, validarRoteiro, type Scene } from "../domain/scene";
+import { proximaCena, validarRoteiro, type Scene } from "../domain/scene";
 
 const ROTEIRO: readonly Scene[] = [...dia1Cadastro, exemploTrabalho];
 const FALA_FIM = exemploTrabalho.neutra;
@@ -89,12 +89,6 @@ export function criarApp(opcoes: AppOpcoes = {}) {
   const obterHoje = opcoes.hoje ?? hojeDoServidor;
   const rng: Rng = opcoes.rng ?? (() => Math.random());
   const criarBrain = opcoes.criarBrain ?? brainPadrao;
-
-  function avancarCondicionais(st: SessaoEstado): void {
-    while (st.indice < ROTEIRO.length && !cenaAtendeCondicao(ROTEIRO[st.indice]!, st.ficha)) {
-      st.indice += 1;
-    }
-  }
 
   function obterOuCriar(id: string): SessaoEstado {
     let st = sessoes.get(id);
@@ -259,8 +253,7 @@ export function criarApp(opcoes: AppOpcoes = {}) {
           if (result.coletado && (result.coletado.valor !== null || result.coletado.motivo)) {
             st.ficha[result.coletado.campo] = result.coletado;
           }
-          st.indice += 1;
-          avancarCondicionais(st);
+          st.indice = proximaCena(ROTEIRO, st.indice + 1, st.ficha);
         }
 
         const fim = st.indice >= ROTEIRO.length;
