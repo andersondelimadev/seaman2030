@@ -1,0 +1,33 @@
+# ADR-0017 — Servidor de desenvolvimento local descartável
+
+- **Status:** Aceito (2026-11-29)
+- **Decidido por:** Anderson (dono do produto)
+
+## Contexto
+Antes de montar Next.js, login Google e Supabase (passo 2 da Fatia 0), o dono precisa testar no navegador o fluxo completo do cadastro do Dia 1 (`dia1-cadastro.ts`) ligado à cena `exemplo-trabalho`, incluindo reconhecimento de voz (`SpeechRecognition`) e síntese de voz (`speechSynthesis`), medidor de raiva/rancor e portão de idade.
+
+## Decisão
+Criar um servidor HTTP local em `web/src/dev/server.ts` (`node:http`, escutando apenas em `127.0.0.1:3000`) servindo uma página única `web/src/dev/index.html` e expondo `GET /abertura`, `POST /turn` e `POST /reset` sobre uma função pura `criarApp({ hoje, rng, criarBrain })` testável sem abrir porta.
+
+**Protótipo descartável, sem login nem banco; será substituído pelo Next.js da Fatia 0.**
+
+Regras preservadas:
+- Estado por sessão fica apenas em memória (`Map`); a ficha coletada nunca vai para o `Brain` nem para disco.
+- O relógio (`new Date()`) é lido em `server.ts` e passado por parâmetro (`hoje`) ao domínio, nunca dentro de `domain/`.
+- Nenhuma mensagem do jogador é registrada em logs de console.
+- Sem LLM: usa `ScriptedBrain` / `FallbackBrain`.
+
+## Concessões
+
+| Ganhamos | Pagamos |
+|---|---|
+| Teste interativo imediato no navegador (texto e voz) sem esperar Next.js/Supabase | Código descartável fora da arquitetura final de rotas da Fatia 0 |
+| Zero dependências de produção (apenas `tsx` em `devDependencies`) | Estado perdido ao reiniciar o processo Node |
+| Testabilidade rápida com `criarApp` puro no Vitest | UI simples em HTML único, sem componentes reutilizáveis |
+
+## Consequências
+- Adicionado `tsx` em `devDependencies` de `web/package.json` e script `"dev": "tsx src/dev/server.ts"`.
+- O fluxo do navegador pode ser validado manualmente em `http://127.0.0.1:3000`.
+
+## Pendências
+- Substituir `web/src/dev/` pelas rotas App Router do Next.js, login Google e persistência no Supabase com RLS na Fatia 0 (passo 2).
