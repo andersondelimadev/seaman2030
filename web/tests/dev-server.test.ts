@@ -89,7 +89,15 @@ describe("servidor dev descartavel (ADR-0017)", () => {
       mensagem: "não sou solteiro",
     });
     expect(t4.json.avancou).toBe(true);
-    expect(t4.json.cena).toBe("preferencia");
+    expect(t4.json.cena).toBe("nascimento-conjuge");
+
+    const t4b = await reqJson(app.handler, "POST", "/turn", {
+      sessao: "s1",
+      apelido: "Anderson",
+      mensagem: "20/08",
+    });
+    expect(t4b.json.avancou).toBe(true);
+    expect(t4b.json.cena).toBe("preferencia");
 
     const t5 = await reqJson(app.handler, "POST", "/turn", {
       sessao: "s1",
@@ -197,6 +205,7 @@ describe("servidor dev descartavel (ADR-0017)", () => {
     await reqJson(app.handler, "POST", "/turn", { sessao: "priv", apelido: "A", mensagem: "01/02" });
     await reqJson(app.handler, "POST", "/turn", { sessao: "priv", apelido: "A", mensagem: "03/04" });
     await reqJson(app.handler, "POST", "/turn", { sessao: "priv", apelido: "A", mensagem: "sim" });
+    await reqJson(app.handler, "POST", "/turn", { sessao: "priv", apelido: "A", mensagem: "25/09" });
     await reqJson(app.handler, "POST", "/turn", { sessao: "priv", apelido: "A", mensagem: "ambos", consentimentoSensivel: true });
     await reqJson(app.handler, "POST", "/turn", {
       sessao: "priv",
@@ -235,7 +244,7 @@ describe("servidor dev descartavel (ADR-0017)", () => {
     await reqJson(app.handler, "POST", "/turn", { sessao: "sens", apelido: "A", mensagem: "15/03/1995" });
     await reqJson(app.handler, "POST", "/turn", { sessao: "sens", apelido: "A", mensagem: "nao sei" });
     await reqJson(app.handler, "POST", "/turn", { sessao: "sens", apelido: "A", mensagem: "nao sei" });
-    const c = await reqJson(app.handler, "POST", "/turn", { sessao: "sens", apelido: "A", mensagem: "sim" });
+    const c = await reqJson(app.handler, "POST", "/turn", { sessao: "sens", apelido: "A", mensagem: "nao" });
     expect(c.json.cena).toBe("preferencia");
     expect(c.json.sensivel).toBe(true);
 

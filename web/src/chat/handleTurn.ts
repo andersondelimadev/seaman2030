@@ -5,6 +5,7 @@
 //  4) só aceita do cliente apelido e mensagem (item 4, opção B): ultimaFala, fatos e humor vêm do SERVIDOR.
 import type { Brain } from "../brain/brain";
 import { donoDoCampo, montarFalaFamoso } from "../brain/scenes/falas-famosos";
+import { montarFalaCasal, montarFalaRelacao } from "../brain/scenes/falas-signos";
 import famososJson from "../data/famosos.json";
 import { lerCampo, podePerguntar, type Coletado } from "../domain/campos";
 import { idadeEm, type Hoje } from "../domain/data";
@@ -16,6 +17,7 @@ import { buildLlmPayload } from "../domain/payload";
 import { readAnswer } from "../domain/reader";
 import type { Rng } from "../domain/rng";
 import type { Scene } from "../domain/scene";
+import { relacaoEntre, signoDe } from "../domain/signos";
 
 const TABELA_PADRAO: TabelaFamosos = famososJson;
 
@@ -26,6 +28,7 @@ export type TurnState = {
   humor?: Humor;
   consentimentoSensivel?: boolean;
   famososUsados?: readonly string[];
+  ficha?: Readonly<Record<string, Coletado>>;
 }; // vem do servidor
 /** `avancou` = o passo do roteiro avançou (a resposta foi apropriada). */
 export type TurnResult = {
@@ -108,10 +111,28 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
       typeof leitura.valor === "object" &&
       "dia" in leitura.valor
     ) {
+      const tom = tomDoBicho(humorAtual.rancor);
+      const dono = donoDoCampo(campo.id);
+
+      if (campo.tipo === "dia-mes") {
+        const jogVal = estado.ficha?.["nascimento-jogador"]?.valor;
+        if (jogVal !== null && jogVal !== undefined && typeof jogVal === "object" && "dia" in jogVal) {
+          const signo = signoDe(leitura.valor.dia, leitura.valor.mes);
+          const outro = signoDe(jogVal.dia, jogVal.mes);
+          const rel = relacaoEntre(signo, outro);
+          const falaSigno =
+            campo.id === "nascimento-conjuge"
+              ? montarFalaCasal(signo, outro, rel, tom, rng)
+              : montarFalaRelacao(signo, outro, dono, rel, tom, rng);
+          const combSigno = `${fala} ${falaSigno}`;
+          if (validarFala(combSigno).ok) fala = combSigno;
+        }
+      }
+
       const tabela = deps.tabelaFamosos ?? TABELA_PADRAO;
       const pessoa = escolherFamoso(leitura.valor.dia, leitura.valor.mes, rng, estado.famososUsados, tabela);
       if (pessoa) {
-        const extra = montarFalaFamoso(pessoa, donoDoCampo(campo.id), tomDoBicho(humorAtual.rancor), rng);
+        const extra = montarFalaFamoso(pessoa, dono, tom, rng);
         const combinada = `${fala} ${extra}`;
         if (validarFala(combinada).ok) {
           fala = combinada;

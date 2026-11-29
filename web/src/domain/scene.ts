@@ -1,5 +1,5 @@
 // ADR-0010: cena = abertura + leitura + reação (dados, não código).
-import type { Campo } from "./campos";
+import type { Campo, Coletado } from "./campos";
 import { pickWeighted, type Rng, type Weighted } from "./rng";
 
 export type Reading = "concorda" | "discorda" | "pergunta" | "incerto" | "vago" | "ofensivo";
@@ -22,11 +22,18 @@ export type Scene = {
   repetePassivo?: readonly (readonly string[])[];
   /** ADR-0016: coleta deterministica de dado pessoal em cena. */
   campo?: Campo;
+  /** ADR-0019: cena so entra se a ficha tiver este campo com este valor. */
+  condicao?: { campo: string; valor: string };
   confirmacoes?: readonly string[];
   semDado?: readonly string[];
   pulou?: readonly string[];
   recusaIdade?: readonly string[];
 };
+
+export function cenaAtendeCondicao(scene: Scene, ficha: Readonly<Record<string, Coletado>>): boolean {
+  if (!scene.condicao) return true;
+  return ficha[scene.condicao.campo]?.valor === scene.condicao.valor;
+}
 
 /** Falas do tom pedido; se a cena não tem nenhuma desse tom, cai nas normais. */
 export function linhasDoTom(lines: readonly SceneLine[], tom: Tom): SceneLine[] {

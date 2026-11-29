@@ -56,18 +56,19 @@ describe("cena com espera e repetição (ADR-0014)", () => {
 });
 
 describe("dia 1 cadastro: estrutura, dicas de formato e Guard (T4)", () => {
-  it("tem as 5 cenas na ordem certa com ids unicos", () => {
+  it("tem as 6 cenas na ordem certa com ids unicos", () => {
     expect(dia1Cadastro.map((s) => s.id)).toEqual([
       "nascimento-jogador",
       "nascimento-pai",
       "nascimento-mae",
       "conjuge",
+      "nascimento-conjuge",
       "preferencia",
     ]);
     const ids = new Set(dia1Cadastro.map((s) => s.id));
     const campoIds = new Set(dia1Cadastro.map((s) => s.campo?.id));
-    expect(ids.size).toBe(5);
-    expect(campoIds.size).toBe(5);
+    expect(ids.size).toBe(6);
+    expect(campoIds.size).toBe(6);
     for (const s of dia1Cadastro) expect(s.campo?.id).toBe(s.id);
   });
 
@@ -102,6 +103,7 @@ describe("dia 1 cadastro: estrutura, dicas de formato e Guard (T4)", () => {
       "nascimento-pai": [/dia/i, /m[eê]s/i, /n[aã]o sabe/i, /pai/i],
       "nascimento-mae": [/dia/i, /m[eê]s/i, /n[aã]o sabe/i, /m[aã]e/i],
       conjuge: [/sim/i, /n[aã]o/i],
+      "nascimento-conjuge": [/dia/i, /m[eê]s/i, /n[aã]o sabe/i, /c[oô]njuge/i],
       preferencia: [/homens/i, /mulheres/i, /nenhum/i],
     };
     for (const s of dia1Cadastro) {
@@ -130,8 +132,8 @@ describe("dia 1 cadastro: estrutura, dicas de formato e Guard (T4)", () => {
     expect(niveis2e3.some((f) => /sem isso eu n[aã]o continuo/i.test(f))).toBe(true);
   });
 
-  it("pai, mae, conjuge e preferencia tem semDado com pelo menos 2 falas honestas", () => {
-    for (const id of ["nascimento-pai", "nascimento-mae", "conjuge", "preferencia"]) {
+  it("pai, mae, conjuge, nascimento-conjuge e preferencia tem semDado com pelo menos 2 falas honestas", () => {
+    for (const id of ["nascimento-pai", "nascimento-mae", "conjuge", "nascimento-conjuge", "preferencia"]) {
       const s = dia1Cadastro.find((x) => x.id === id)!;
       expect((s.semDado ?? []).length).toBeGreaterThanOrEqual(2);
       for (const f of s.semDado ?? []) {

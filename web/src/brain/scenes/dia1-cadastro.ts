@@ -160,6 +160,44 @@ export const dia1Cadastro: Scene[] = [
     ],
   },
   {
+    id: "nascimento-conjuge",
+    abertura: "E o seu cônjuge? Quando nasceu? Só o dia e o mês.",
+    neutra: "Certo.",
+    reacoes: {},
+    condicao: { campo: "conjuge", valor: "sim" },
+    campo: { id: "nascimento-conjuge", tipo: "dia-mes" },
+    confirmacoes: ["Anotado. Só dia e mês do seu cônjuge.", "Certo. Guardei."],
+    semDado: ["Tudo bem, fica sem a data do seu cônjuge.", "Certo. Seguimos sem essa data."],
+    repete: [
+      [
+        "Não peguei a data do seu cônjuge. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Sem enrolar sobre o seu cônjuge. Só o dia e o mês. Se não sabe, diga que não sabe.",
+      ],
+      [
+        "De novo, sobre o seu cônjuge. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Não preciso do ano do seu cônjuge. Só o dia e o mês. Se não sabe, diga que não sabe.",
+      ],
+      [
+        "Difícil lembrar do seu cônjuge assim? Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Para de chutar a data do seu cônjuge. Só o dia e o mês. Se não sabe, diga que não sabe.",
+      ],
+    ],
+    repetePassivo: [
+      [
+        "Se lembrar do seu cônjuge, me ajuda. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Sem pressão sobre o seu cônjuge. Só o dia e o mês. Se não sabe, diga que não sabe.",
+      ],
+      [
+        "Não precisa inventar a data do seu cônjuge. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Ainda estamos na data do seu cônjuge. Só o dia e o mês. Se não sabe, diga que não sabe.",
+      ],
+      [
+        "Pode admitir se esqueceu a do seu cônjuge. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Quando quiser seguir sem a do seu cônjuge, só o dia e o mês. Se não sabe, diga que não sabe.",
+      ],
+    ],
+  },
+  {
     id: "preferencia",
     abertura: "E você prefere homens ou mulheres?",
     neutra: "Certo.",
