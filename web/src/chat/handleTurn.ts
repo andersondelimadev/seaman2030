@@ -26,8 +26,6 @@ export type TurnDeps = {
   hoje?: Hoje;
 };
 
-const HOJE_PADRAO: Hoje = { ano: 2000, mes: 1, dia: 1 };
-
 function sortearFala(opcoes: readonly string[] | undefined, fallback: string, rng: Rng): string {
   if (!opcoes || opcoes.length === 0) return fallback;
   return opcoes[Math.floor(rng() * opcoes.length)] ?? fallback;
@@ -52,12 +50,7 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
       };
     }
 
-    if (campo.tipo === "data-completa" && !deps.hoje) {
-      throw new Error("deps.hoje e obrigatorio para cena com campo data-completa");
-    }
-
-    const hoje = deps.hoje ?? HOJE_PADRAO;
-    const leitura = lerCampo(campo, check.text, hoje);
+    const leitura = lerCampo(campo, check.text, deps.hoje);
 
     if (!leitura.ok) {
       const humor = proximoHumor(humorAtual, false, { contaRancor: false });
@@ -70,10 +63,11 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
 
     if (
       campo.idadeMinima !== undefined &&
+      deps.hoje &&
       leitura.valor !== null &&
       typeof leitura.valor === "object" &&
       "ano" in leitura.valor &&
-      idadeEm(leitura.valor, hoje) < campo.idadeMinima
+      idadeEm(leitura.valor, deps.hoje) < campo.idadeMinima
     ) {
       return {
         avancou: false,

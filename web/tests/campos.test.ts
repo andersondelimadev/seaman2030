@@ -56,6 +56,19 @@ describe("lerCampo — preferencia", () => {
     expect(lerCampo(CAMPO_PREF, texto, HOJE)).toEqual({ ok: true, valor: "nenhum" });
   });
 
+  it("aceita 'so mulheres'", () => {
+    expect(lerCampo(CAMPO_PREF, "só mulheres", HOJE)).toEqual({ ok: true, valor: "mulheres" });
+  });
+
+  it.each([
+    "não gosto de homens",
+    "nao gosto de mulheres",
+    "não gosto de homens nem de mulheres",
+    "nunca gostei de homens",
+  ])("rejeita negacao %j em preferencia", (texto) => {
+    expect(lerCampo(CAMPO_PREF, texto, HOJE)).toEqual({ ok: false });
+  });
+
   it("rejeita texto sem preferencia reconhecida", () => {
     expect(lerCampo(CAMPO_PREF, "banana", HOJE)).toEqual({ ok: false });
   });

@@ -334,4 +334,44 @@ describe("cenas de campo e portao de idade (ADR-0016)", () => {
     expect("coletado" in r).toBe(false);
     expect("bloqueado" in r).toBe(false);
   });
+
+  it("recusa em campo opcional devolve coletado.motivo === 'recusou'", async () => {
+    const { brain, reply } = espiao();
+    const r = await handleTurn(
+      { brain, scene: cenaPref, rng: mulberry32(1) },
+      { apelido: "D", mensagem: "prefiro não dizer" },
+      { consentimentoSensivel: true },
+    );
+    expect(reply).not.toHaveBeenCalled();
+    expect(r).toEqual({
+      avancou: true,
+      fala: "Entendi.",
+      humor: { raiva: 0, rancor: 0 },
+      coletado: { campo: "preferencia", valor: null, motivo: "recusou" },
+    });
+  });
+
+  it("'nao sei' em dia-mes devolve coletado.motivo === 'desconhecido'", async () => {
+    const { brain, reply } = espiao();
+    const cenaDiaMes = {
+      id: "nascimento-pai",
+      abertura: "Quando seu pai nasceu?",
+      neutra: "Certo.",
+      reacoes: {},
+      campo: { id: "nascimento-pai", tipo: "dia-mes" as const },
+      confirmacoes: ["Anotado."],
+      repete: [["Diga dia e mes."]],
+    };
+    const r = await handleTurn(
+      { brain, scene: cenaDiaMes, rng: mulberry32(1) },
+      { apelido: "D", mensagem: "não sei" },
+    );
+    expect(reply).not.toHaveBeenCalled();
+    expect(r).toEqual({
+      avancou: true,
+      fala: "Anotado.",
+      humor: { raiva: 0, rancor: 0 },
+      coletado: { campo: "nascimento-pai", valor: null, motivo: "desconhecido" },
+    });
+  });
 });

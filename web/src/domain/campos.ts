@@ -116,6 +116,8 @@ function lerSimNao(tokens: string[]): LeituraCampo {
 }
 
 function lerPreferencia(tokens: string[], frase: string): LeituraCampo {
+  if (tokens.some((w) => w === "nao" || w === "nunca")) return { ok: false };
+
   const temHomens = tokens.some((w) => HOMENS_PALAVRAS.has(w));
   const temMulheres = tokens.some((w) => MULHERES_PALAVRAS.has(w));
   const temAmbos = tokens.some((w) => AMBOS_TOKENS.has(w)) || contemFrase(frase, AMBOS_FRASES) || (temHomens && temMulheres);
@@ -132,7 +134,7 @@ export function podePerguntar(campo: Campo, consentimentoSensivel: boolean): boo
   return campo.sensivel ? consentimentoSensivel : true;
 }
 
-export function lerCampo(campo: Campo, texto: string, hoje: Hoje): LeituraCampo {
+export function lerCampo(campo: Campo, texto: string, hoje?: Hoje): LeituraCampo {
   const tokens = tokenizar(texto);
   const frase = ` ${tokens.join(" ")} `;
 
@@ -146,6 +148,7 @@ export function lerCampo(campo: Campo, texto: string, hoje: Hoje): LeituraCampo 
 
   switch (campo.tipo) {
     case "data-completa": {
+      if (!hoje) throw new Error("deps.hoje e obrigatorio para cena com campo data-completa");
       const valor = parseDataCompleta(texto, hoje);
       return valor ? { ok: true, valor } : { ok: false };
     }
