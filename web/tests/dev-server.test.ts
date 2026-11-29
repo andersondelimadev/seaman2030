@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import vm from "node:vm";
 import { describe, expect, it, vi } from "vitest";
 import type { Brain, BrainInput } from "../src/brain/brain";
 import { ScriptedBrain } from "../src/brain/scripted";
@@ -262,5 +263,138 @@ describe("servidor dev descartavel (ADR-0017)", () => {
       logSpy.mockRestore();
       infoSpy.mockRestore();
     }
+  });
+
+  it("index.html avisa sobre servico externo e aborta SpeechRecognition em cena sensivel sem consentimento", async () => {
+    const html = readFileSync(new URL("../src/dev/index.html", import.meta.url), "utf8");
+    expect(html).toMatch(/servi[cç]o externo/i);
+
+    const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
+    expect(scriptMatch).not.toBeNull();
+    const script = scriptMatch![1]!;
+
+    const makeEl = (id: string) => {
+      const listeners: Record<string, Array<(e?: unknown) => void>> = {};
+      return {
+        id,
+        value: id === "apelido" ? "D" : "",
+        checked: false,
+        disabled: false,
+        textContent: "",
+        innerHTML: "",
+        scrollTop: 0,
+        scrollHeight: 0,
+        style: {} as Record<string, string>,
+        className: "",
+        appendChild() {},
+        addEventListener(ev: string, fn: (e?: unknown) => void) {
+          listeners[ev] ??= [];
+          listeners[ev]!.push(fn);
+        },
+        trigger(ev: string, payload?: unknown) {
+          for (const fn of listeners[ev] ?? []) fn(payload);
+        },
+      };
+    };
+
+    const els: Record<string, ReturnType<typeof makeEl>> = {
+      chat: makeEl("chat"),
+      msg: makeEl("msg"),
+      apelido: makeEl("apelido"),
+      consent: makeEl("consent"),
+      erro: makeEl("erro"),
+      avisoSensivel: makeEl("avisoSensivel"),
+      cenaId: makeEl("cenaId"),
+      raiva: makeEl("raiva"),
+      rancor: makeEl("rancor"),
+      tom: makeEl("tom"),
+      btnEnviar: makeEl("btnEnviar"),
+      btnMic: makeEl("btnMic"),
+      btnReset: makeEl("btnReset"),
+      form: makeEl("form"),
+    };
+
+    const abortSpy = vi.fn();
+    const startSpy = vi.fn();
+    class MockSpeechRecognition {
+      lang = "";
+      interimResults = false;
+      start = startSpy;
+      abort = abortSpy;
+    }
+
+    let proximaCenaSensivel = false;
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url.startsWith("/abertura")) {
+        return {
+          ok: true,
+          json: async () => ({
+            cena: proximaCenaSensivel ? "preferencia" : "conjuge",
+            abertura: "Pergunta?",
+            fim: false,
+            bloqueado: false,
+            sensivel: proximaCenaSensivel,
+            humor: { raiva: 0, rancor: 0 },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          fala: "Certo.",
+          humor: { raiva: 0, rancor: 0 },
+          avancou: true,
+          bloqueado: false,
+          cena: "preferencia",
+          sensivel: true,
+          fim: false,
+        }),
+      };
+    });
+
+    const ctx = vm.createContext({
+      document: {
+        getElementById: (id: string) => els[id] ?? makeEl(id),
+        createElement: () => makeEl("div"),
+      },
+      window: {
+        SpeechRecognition: MockSpeechRecognition,
+      },
+      sessionStorage: {
+        getItem: () => "sessao-teste",
+        setItem: () => {},
+      },
+      fetch: fetchMock,
+      encodeURIComponent,
+      Math,
+    });
+    (ctx as Record<string, unknown>).window = {
+      ...(ctx.window as object),
+      SpeechRecognition: MockSpeechRecognition,
+    };
+
+    vm.runInContext(script, ctx);
+    await new Promise((r) => setTimeout(r, 10));
+
+    // 1) Inicia mic em cena nao sensivel e entra em cena sensivel sem consentimento -> aborta
+    els.btnMic!.trigger("click");
+    expect(startSpy).toHaveBeenCalledTimes(1);
+    proximaCenaSensivel = true;
+    els.msg!.value = "sim";
+    els.form!.trigger("submit", { preventDefault() {} });
+    await new Promise((r) => setTimeout(r, 10));
+    expect(abortSpy).toHaveBeenCalledTimes(1);
+    expect(els.btnMic!.disabled).toBe(true);
+
+    // 2) Marca consentimento, inicia mic na cena sensivel e depois desmarca -> aborta
+    els.consent!.checked = true;
+    els.consent!.trigger("change");
+    expect(els.btnMic!.disabled).toBe(false);
+    els.btnMic!.trigger("click");
+    expect(startSpy).toHaveBeenCalledTimes(2);
+    els.consent!.checked = false;
+    els.consent!.trigger("change");
+    expect(abortSpy).toHaveBeenCalledTimes(2);
+    expect(els.btnMic!.disabled).toBe(true);
   });
 });

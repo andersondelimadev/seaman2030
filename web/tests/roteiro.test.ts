@@ -98,9 +98,9 @@ describe("dia 1 cadastro: estrutura, dicas de formato e Guard (T4)", () => {
 
   it("toda fala de repeticao traz a dica de formato da cena", () => {
     const dicasPorCena: Record<string, RegExp[]> = {
-      "nascimento-jogador": [/dia/i, /m[eê]s/i, /ano/i],
-      "nascimento-pai": [/dia/i, /m[eê]s/i, /n[aã]o sabe/i],
-      "nascimento-mae": [/dia/i, /m[eê]s/i, /n[aã]o sabe/i],
+      "nascimento-jogador": [/dia/i, /m[eê]s/i, /ano/i, /seu nascimento|quando voc[eê] nasceu|sua data/i],
+      "nascimento-pai": [/dia/i, /m[eê]s/i, /n[aã]o sabe/i, /pai/i],
+      "nascimento-mae": [/dia/i, /m[eê]s/i, /n[aã]o sabe/i, /m[aã]e/i],
       conjuge: [/sim/i, /n[aã]o/i],
       preferencia: [/homens/i, /mulheres/i, /nenhum/i],
     };

@@ -21,30 +21,30 @@ export const dia1Cadastro: Scene[] = [
     ],
     repete: [
       [
-        "Não entendi. Diga o dia, o mês e o ano com quatro dígitos.",
-        "Isso não parece uma data. Diga o dia, o mês e o ano.",
+        "Não entendi quando você nasceu. Diga o dia, o mês e o ano com quatro dígitos.",
+        "Isso não parece a data do seu nascimento. Diga o dia, o mês e o ano.",
       ],
       [
-        "Fala direito. Preciso do dia, do mês e do ano com quatro dígitos.",
-        "Ainda não deu. Sem isso eu não continuo. Diga o dia, o mês e o ano.",
+        "Fala direito quando você nasceu. Preciso do dia, do mês e do ano com quatro dígitos.",
+        "Ainda não deu seu nascimento. Sem isso eu não continuo. Diga o dia, o mês e o ano.",
       ],
       [
-        "Última chance. Sem isso eu não continuo. Diga o dia, o mês e o ano com quatro dígitos.",
-        "Não complica. Só o dia, o mês e o ano.",
+        "Última chance para o seu nascimento. Sem isso eu não continuo. Diga o dia, o mês e o ano com quatro dígitos.",
+        "Não complica. Só o dia, o mês e o ano do seu nascimento.",
       ],
     ],
     repetePassivo: [
       [
-        "Tudo bem, devagar. Diga o dia, o mês e o ano com quatro dígitos.",
-        "Sem pressa, eu espero. Diga o dia, o mês e o ano.",
+        "Tudo bem, devagar sobre quando você nasceu. Diga o dia, o mês e o ano com quatro dígitos.",
+        "Sem pressa, eu espero seu nascimento. Diga o dia, o mês e o ano.",
       ],
       [
-        "A gente continua aqui, claro. Diga o dia, o mês e o ano com quatro dígitos.",
-        "Que difícil, né. Sem isso eu não continuo. Diga o dia, o mês e o ano.",
+        "A gente continua aqui esperando seu nascimento, claro. Diga o dia, o mês e o ano com quatro dígitos.",
+        "Que difícil lembrar seu nascimento, né. Sem isso eu não continuo. Diga o dia, o mês e o ano.",
       ],
       [
-        "Eu tenho o dia todo, pelo visto. Diga o dia, o mês e o ano com quatro dígitos.",
-        "Quando quiser colaborar, diga o dia, o mês e o ano.",
+        "Eu tenho o dia todo pelo seu nascimento, pelo visto. Diga o dia, o mês e o ano com quatro dígitos.",
+        "Quando quiser dizer quando você nasceu, diga o dia, o mês e o ano.",
       ],
     ],
   },
@@ -58,30 +58,30 @@ export const dia1Cadastro: Scene[] = [
     semDado: ["Tudo bem, fica sem a data dele.", "Certo. Vamos pular essa."],
     repete: [
       [
-        "Não peguei. Só o dia e o mês. Se não sabe, diga que não sabe.",
-        "Sem enrolar. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Não peguei a data do seu pai. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Sem enrolar sobre o seu pai. Só o dia e o mês. Se não sabe, diga que não sabe.",
       ],
       [
-        "De novo. Só o dia e o mês. Se não sabe, diga que não sabe.",
-        "Não preciso do ano. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "De novo, sobre o seu pai. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Não preciso do ano do seu pai. Só o dia e o mês. Se não sabe, diga que não sabe.",
       ],
       [
-        "Difícil assim? Só o dia e o mês. Se não sabe, diga que não sabe.",
-        "Para de chutar. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Difícil lembrar do seu pai assim? Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Para de chutar a data do seu pai. Só o dia e o mês. Se não sabe, diga que não sabe.",
       ],
     ],
     repetePassivo: [
       [
-        "Se lembrar, me ajuda. Só o dia e o mês. Se não sabe, diga que não sabe.",
-        "Sem pressão. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Se lembrar do seu pai, me ajuda. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Sem pressão sobre o seu pai. Só o dia e o mês. Se não sabe, diga que não sabe.",
       ],
       [
-        "Não precisa inventar. Só o dia e o mês. Se não sabe, diga que não sabe.",
-        "Ainda estamos nessa. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Não precisa inventar a data do seu pai. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Ainda estamos na data do seu pai. Só o dia e o mês. Se não sabe, diga que não sabe.",
       ],
       [
-        "Pode admitir se esqueceu. Só o dia e o mês. Se não sabe, diga que não sabe.",
-        "Quando quiser seguir, só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Pode admitir se esqueceu a do seu pai. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Quando quiser seguir sem a do seu pai, só o dia e o mês. Se não sabe, diga que não sabe.",
       ],
     ],
   },
@@ -95,30 +95,30 @@ export const dia1Cadastro: Scene[] = [
     semDado: ["Certo, seguimos sem essa data.", "Sem problema. Pulando."],
     repete: [
       [
-        "Não entendi. Só o dia e o mês. Se não sabe, diga que não sabe.",
-        "Direto ao ponto. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Não entendi a data da sua mãe. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Direto ao ponto sobre a sua mãe. Só o dia e o mês. Se não sabe, diga que não sabe.",
       ],
       [
-        "Tenta de novo. Só o dia e o mês. Se não sabe, diga que não sabe.",
-        "De sua mãe, só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Tenta de novo sobre a sua mãe. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Da sua mãe, só o dia e o mês. Se não sabe, diga que não sabe.",
       ],
       [
-        "Não é difícil. Só o dia e o mês. Se não sabe, diga que não sabe.",
-        "Vamos lá. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Não é difícil lembrar da sua mãe. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Vamos lá, a data da sua mãe. Só o dia e o mês. Se não sabe, diga que não sabe.",
       ],
     ],
     repetePassivo: [
       [
-        "Tudo bem. Só o dia e o mês. Se não sabe, diga que não sabe.",
-        "Se não lembrar, tudo certo. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Tudo bem com a data da sua mãe. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Se não lembrar a da sua mãe, tudo certo. Só o dia e o mês. Se não sabe, diga que não sabe.",
       ],
       [
-        "Eu espero mais um pouco. Só o dia e o mês. Se não sabe, diga que não sabe.",
-        "Sem pressa nenhuma. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Eu espero mais um pouco pela da sua mãe. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Sem pressa nenhuma sobre a sua mãe. Só o dia e o mês. Se não sabe, diga que não sabe.",
       ],
       [
-        "A gente pode ficar aqui o dia todo. Só o dia e o mês. Se não sabe, diga que não sabe.",
-        "Só me diga o dia e o mês. Se não sabe, diga que não sabe.",
+        "A gente pode ficar aqui pela data da sua mãe. Só o dia e o mês. Se não sabe, diga que não sabe.",
+        "Só me diga o dia e o mês da sua mãe. Se não sabe, diga que não sabe.",
       ],
     ],
   },

@@ -15,7 +15,8 @@ Regras preservadas:
 - Estado por sessão fica apenas em memória (`Map`); a ficha coletada nunca vai para o `Brain` nem para disco.
 - O relógio (`new Date()`) é lido em `server.ts` e passado por parâmetro (`hoje`) ao domínio, nunca dentro de `domain/`.
 - Nenhuma mensagem do jogador é registrada em logs de console.
-- Nas cenas sensíveis (`campo.sensivel === true`), o servidor sinaliza `sensivel: true` e a UI desabilita o reconhecimento de voz (`SpeechRecognition`) e exibe aviso pedindo consentimento específico antes de habilitar o microfone.
+- Nas cenas sensíveis (`campo.sensivel === true`), o servidor sinaliza `sensivel: true` e a UI desabilita o reconhecimento de voz (`SpeechRecognition`), aborta qualquer reconhecimento em andamento e exibe aviso pedindo consentimento específico (incluindo o aviso de que o áudio pode ser enviado a um serviço externo do navegador).
+- **Nenhuma cena sensível é alcançável para coleta sem consentimento:** a única cena sensível (`preferencia`) nunca é lida nem gravada sem `consentimentoSensivel === true` — quando falta consentimento, o `handleTurn` ignora a entrada via `podePerguntar` e pula a cena com `motivo: "sem-consentimento"`.
 - Sem LLM: usa `ScriptedBrain` / `FallbackBrain`.
 
 ## Concessões

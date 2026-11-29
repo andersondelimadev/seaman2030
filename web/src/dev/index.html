@@ -26,7 +26,7 @@
 
   <div class="card row">
     <label>Apelido: <input id="apelido" type="text" maxlength="40" value="Jogador" /></label>
-    <label><input id="consent" type="checkbox" /> aceito responder sobre preferencia</label>
+    <label><input id="consent" type="checkbox" /> aceito responder sobre preferencia (aviso: o audio do microfone pode ir a um servico externo)</label>
     <button id="btnReset" class="sec" type="button">Reiniciar</button>
   </div>
 
@@ -69,6 +69,8 @@
     const btnReset = document.getElementById("btnReset");
     let cenaSensivel = false;
     let sessaoTravada = false;
+    let rec = null;
+    let recAtivo = false;
 
     function falar(texto) {
       if (!("speechSynthesis" in window) || !texto) return;
@@ -89,6 +91,10 @@
     function atualizarMic() {
       const bloqueiaMic = sessaoTravada || (cenaSensivel && !consentEl.checked);
       btnMic.disabled = bloqueiaMic;
+      if (bloqueiaMic && rec && recAtivo) {
+        rec.abort();
+        recAtivo = false;
+      }
       avisoSensivelEl.textContent =
         cenaSensivel && !consentEl.checked && !sessaoTravada
           ? "Cena sensivel: marque o consentimento acima para usar o microfone ou responder sobre preferencia."
@@ -168,17 +174,24 @@
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRec) {
       btnMic.style.display = "inline-block";
-      const rec = new SpeechRec();
+      rec = new SpeechRec();
       rec.lang = "pt-BR";
       rec.interimResults = false;
+      rec.onstart = () => { recAtivo = true; };
+      rec.onend = () => { recAtivo = false; };
+      rec.onerror = () => { recAtivo = false; };
       rec.onresult = (e) => {
+        recAtivo = false;
         const texto = e.results[0] && e.results[0][0] ? e.results[0][0].transcript : "";
         if (texto) {
           msgEl.value = texto;
           void enviarMensagem(texto);
         }
       };
-      btnMic.addEventListener("click", () => rec.start());
+      btnMic.addEventListener("click", () => {
+        recAtivo = true;
+        rec.start();
+      });
     }
 
     void carregarAbertura();
