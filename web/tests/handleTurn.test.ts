@@ -221,7 +221,7 @@ describe("cenas de campo e portao de idade (ADR-0016)", () => {
     expect(r.avancou).toBe(true);
     expect(r.coletado).toEqual({ campo: "nascimento-jogador", valor: { dia: 15, mes: 3, ano: 1995 } });
     expect(r.humor).toEqual({ raiva: 0, rancor: 3 });
-    expect(["Anotado.", "Registrado."]).toContain(r.fala);
+    expect(["Anotado.", "Registrado."].some((p) => r.fala.startsWith(p))).toBe(true);
     expect(r.bloqueado).toBeUndefined();
   });
 

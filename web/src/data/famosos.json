@@ -1,0 +1,102 @@
+{
+  "01-01": [
+    { "nome": "J. D. Salinger", "ano": 1919, "ocupacao": "escritor" },
+    { "nome": "E. M. Forster", "ano": 1879, "ocupacao": "romancista" },
+    { "nome": "Pierre de Coubertin", "ano": 1863, "ocupacao": "pedagogo" }
+  ],
+  "01-08": [
+    { "nome": "Stephen Hawking", "ano": 1942, "ocupacao": "fisico teorico" },
+    { "nome": "David Bowie", "ano": 1947, "ocupacao": "musico" },
+    { "nome": "Elvis Presley", "ano": 1935, "ocupacao": "cantor" }
+  ],
+  "01-15": [
+    { "nome": "Martin Luther King Jr.", "ano": 1929, "ocupacao": "ativista" },
+    { "nome": "Moliere", "ano": 1622, "ocupacao": "dramaturgo" },
+    { "nome": "Aristoteles Onassis", "ano": 1906, "ocupacao": "empresario" }
+  ],
+  "02-11": [
+    { "nome": "Thomas Edison", "ano": 1847, "ocupacao": "inventor" },
+    { "nome": "Jennifer Aniston", "ano": 1969, "ocupacao": "atriz" },
+    { "nome": "Burt Reynolds", "ano": 1936, "ocupacao": "ator" }
+  ],
+  "02-12": [
+    { "nome": "Charles Darwin", "ano": 1809, "ocupacao": "naturalista" },
+    { "nome": "Abraham Lincoln", "ano": 1809, "ocupacao": "politico" },
+    { "nome": "Martinho da Vila", "ano": 1938, "ocupacao": "cantor", "brasil": true }
+  ],
+  "02-29": [
+    { "nome": "Gioachino Rossini", "ano": 1792, "ocupacao": "compositor" },
+    { "nome": "Pedro Sanchez", "ano": 1972, "ocupacao": "economista" },
+    { "nome": "Antonio Sabato Jr.", "ano": 1972, "ocupacao": "ator" }
+  ],
+  "03-12": [
+    { "nome": "Liza Minnelli", "ano": 1946, "ocupacao": "cantora" },
+    { "nome": "Jack Kerouac", "ano": 1922, "ocupacao": "escritor" },
+    { "nome": "Gustav Kirchhoff", "ano": 1824, "ocupacao": "fisico" }
+  ],
+  "03-14": [
+    { "nome": "Albert Einstein", "ano": 1879, "ocupacao": "fisico" },
+    { "nome": "Glauber Rocha", "ano": 1939, "ocupacao": "cineasta", "brasil": true },
+    { "nome": "Quincy Jones", "ano": 1933, "ocupacao": "produtor musical" }
+  ],
+  "03-15": [
+    { "nome": "Eva Longoria", "ano": 1975, "ocupacao": "atriz" },
+    { "nome": "will.i.am", "ano": 1975, "ocupacao": "musico" },
+    { "nome": "David Cronenberg", "ano": 1943, "ocupacao": "cineasta" }
+  ],
+  "04-15": [
+    { "nome": "Leonardo da Vinci", "ano": 1452, "ocupacao": "polimata" },
+    { "nome": "Emma Watson", "ano": 1990, "ocupacao": "atriz" },
+    { "nome": "Leonhard Euler", "ano": 1707, "ocupacao": "matematico" }
+  ],
+  "04-19": [
+    { "nome": "Roberto Carlos", "ano": 1941, "ocupacao": "cantor", "brasil": true },
+    { "nome": "Getulio Vargas", "ano": 1882, "ocupacao": "politico", "brasil": true },
+    { "nome": "Maria Sharapova", "ano": 1987, "ocupacao": "tenista" }
+  ],
+  "05-10": [
+    { "nome": "Bono", "ano": 1960, "ocupacao": "cantor" },
+    { "nome": "Fred Astaire", "ano": 1899, "ocupacao": "dancarino" },
+    { "nome": "Vanderlei Luxemburgo", "ano": 1952, "ocupacao": "treinador", "brasil": true }
+  ],
+  "06-21": [
+    { "nome": "Machado de Assis", "ano": 1839, "ocupacao": "escritor", "brasil": true },
+    { "nome": "Jean-Paul Sartre", "ano": 1905, "ocupacao": "filosofo" },
+    { "nome": "Lana Del Rey", "ano": 1985, "ocupacao": "cantora" }
+  ],
+  "06-23": [
+    { "nome": "Alan Turing", "ano": 1912, "ocupacao": "cientista da computacao" },
+    { "nome": "Zinedine Zidane", "ano": 1972, "ocupacao": "futebolista" },
+    { "nome": "Frances McDormand", "ano": 1957, "ocupacao": "atriz" }
+  ],
+  "07-06": [
+    { "nome": "Frida Kahlo", "ano": 1907, "ocupacao": "pintora" },
+    { "nome": "Dalai Lama", "ano": 1935, "ocupacao": "lider espiritual" },
+    { "nome": "Sylvester Stallone", "ano": 1946, "ocupacao": "ator" }
+  ],
+  "08-07": [
+    { "nome": "Caetano Veloso", "ano": 1942, "ocupacao": "cantor", "brasil": true },
+    { "nome": "Charlize Theron", "ano": 1975, "ocupacao": "atriz" },
+    { "nome": "Mata Hari", "ano": 1876, "ocupacao": "dancarina" }
+  ],
+  "09-07": [
+    { "nome": "Elizabeth I", "ano": 1533, "ocupacao": "monarca" },
+    { "nome": "Buddy Holly", "ano": 1936, "ocupacao": "musico" },
+    { "nome": "Gloria Gaynor", "ano": 1943, "ocupacao": "cantora" }
+  ],
+  "10-23": [
+    { "nome": "Pele", "ano": 1940, "ocupacao": "futebolista", "brasil": true },
+    { "nome": "Ang Lee", "ano": 1954, "ocupacao": "cineasta" },
+    { "nome": "Ryan Reynolds", "ano": 1976, "ocupacao": "ator" }
+  ],
+  "11-29": [
+    { "nome": "C. S. Lewis", "ano": 1898, "ocupacao": "escritor" },
+    { "nome": "Jacques Chirac", "ano": 1932, "ocupacao": "politico" },
+    { "nome": "Don Cheadle", "ano": 1964, "ocupacao": "ator" }
+  ],
+  "12-10": [
+    { "nome": "Ada Lovelace", "ano": 1815, "ocupacao": "matematica" },
+    { "nome": "Clarice Lispector", "ano": 1920, "ocupacao": "escritora", "brasil": true },
+    { "nome": "Emily Dickinson", "ano": 1830, "ocupacao": "poeta" }
+  ]
+}

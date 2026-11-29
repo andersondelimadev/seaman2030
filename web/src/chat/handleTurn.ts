@@ -4,8 +4,12 @@
 //  3) monta o ENVELOPE seguro (ADR-0007): único ponto por onde o texto chega ao Brain;
 //  4) só aceita do cliente apelido e mensagem (item 4, opção B): ultimaFala, fatos e humor vêm do SERVIDOR.
 import type { Brain } from "../brain/brain";
+import { donoDoCampo, montarFalaFamoso } from "../brain/scenes/falas-famosos";
+import famososJson from "../data/famosos.json";
 import { lerCampo, podePerguntar, type Coletado } from "../domain/campos";
 import { idadeEm, type Hoje } from "../domain/data";
+import { escolherFamoso, type TabelaFamosos } from "../domain/famosos";
+import { validarFala } from "../domain/guard";
 import { falaDeRepeticao, normalizarHumor, proximoHumor, respostaApropriada, tomDoBicho, type Humor } from "../domain/humor";
 import { DEFAULT_LIMITS, REFUSAL_LINE, validateInput, type InputLimits } from "../domain/input";
 import { buildLlmPayload } from "../domain/payload";
@@ -13,10 +17,25 @@ import { readAnswer } from "../domain/reader";
 import type { Rng } from "../domain/rng";
 import type { Scene } from "../domain/scene";
 
+const TABELA_PADRAO: TabelaFamosos = famososJson;
+
 export type TurnInput = { apelido: string; mensagem: string }; // vem do cliente
-export type TurnState = { ultimaFala?: string; fatos?: readonly string[]; humor?: Humor; consentimentoSensivel?: boolean }; // vem do servidor
+export type TurnState = {
+  ultimaFala?: string;
+  fatos?: readonly string[];
+  humor?: Humor;
+  consentimentoSensivel?: boolean;
+  famososUsados?: readonly string[];
+}; // vem do servidor
 /** `avancou` = o passo do roteiro avançou (a resposta foi apropriada). */
-export type TurnResult = { avancou: boolean; fala: string; humor: Humor; coletado?: Coletado; bloqueado?: boolean };
+export type TurnResult = {
+  avancou: boolean;
+  fala: string;
+  humor: Humor;
+  coletado?: Coletado;
+  bloqueado?: boolean;
+  famosoUsado?: string;
+};
 export type TurnDeps = {
   brain: Brain;
   limits?: InputLimits;
@@ -24,6 +43,7 @@ export type TurnDeps = {
   scene?: Scene;
   rng?: Rng;
   hoje?: Hoje;
+  tabelaFamosos?: TabelaFamosos;
 };
 
 function sortearFala(opcoes: readonly string[] | undefined, fallback: string, rng: Rng): string {
@@ -79,14 +99,35 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
 
     const semDado = leitura.motivo === "recusou" || leitura.motivo === "desconhecido";
     const opcoesFala = semDado && deps.scene.semDado?.length ? deps.scene.semDado : deps.scene.confirmacoes;
+    let fala = sortearFala(opcoesFala, deps.scene.neutra, rng);
+    let famosoUsado: string | undefined;
+
+    if (
+      (campo.tipo === "data-completa" || campo.tipo === "dia-mes") &&
+      leitura.valor !== null &&
+      typeof leitura.valor === "object" &&
+      "dia" in leitura.valor
+    ) {
+      const tabela = deps.tabelaFamosos ?? TABELA_PADRAO;
+      const pessoa = escolherFamoso(leitura.valor.dia, leitura.valor.mes, rng, estado.famososUsados, tabela);
+      if (pessoa) {
+        const extra = montarFalaFamoso(pessoa, donoDoCampo(campo.id), tomDoBicho(humorAtual.rancor), rng);
+        const combinada = `${fala} ${extra}`;
+        if (validarFala(combinada).ok) {
+          fala = combinada;
+          famosoUsado = pessoa.nome;
+        }
+      }
+    }
 
     return {
       avancou: true,
-      fala: sortearFala(opcoesFala, deps.scene.neutra, rng),
+      fala,
       humor: proximoHumor(humorAtual, true),
       coletado: leitura.motivo
         ? { campo: campo.id, valor: leitura.valor, motivo: leitura.motivo }
         : { campo: campo.id, valor: leitura.valor },
+      ...(famosoUsado ? { famosoUsado } : {}),
     };
   }
 

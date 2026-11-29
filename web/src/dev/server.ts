@@ -24,6 +24,7 @@ type SessaoEstado = {
   ultimaFala?: string;
   fatos: string[];
   ficha: Record<string, Coletado>;
+  famososUsados: string[];
   bloqueado: boolean;
   falaBloqueio?: string;
 };
@@ -54,6 +55,7 @@ function estadoInicial(): SessaoEstado {
     humor: { ...HUMOR_INICIAL },
     fatos: [],
     ficha: {},
+    famososUsados: [],
     bloqueado: false,
   };
 }
@@ -232,11 +234,13 @@ export function criarApp(opcoes: AppOpcoes = {}) {
             fatos: st.fatos,
             humor: st.humor,
             consentimentoSensivel,
+            famososUsados: st.famososUsados,
           },
         );
 
         st.humor = result.humor;
         st.ultimaFala = result.fala;
+        if (result.famosoUsado) st.famososUsados.push(result.famosoUsado);
 
         if (result.bloqueado) {
           st.bloqueado = true;
