@@ -186,4 +186,102 @@ describe("integracao de signos no handleTurn", () => {
     );
     expect(desc.fala).toBe("Sem problema.");
   });
+
+  it("trio na cena nascimento-mae: completo (3 tipos), pai desconhecido, mae recusou, menor bloqueado e ignora conjuge", async () => {
+    const { brain } = espiao();
+    const cenaMae = {
+      id: "nascimento-mae",
+      abertura: "E sua mae?",
+      neutra: "Certo.",
+      reacoes: {},
+      campo: { id: "nascimento-mae", tipo: "dia-mes" as const },
+      confirmacoes: ["Anotado."],
+      semDado: ["Sem problema."],
+      repete: [["Diga dia e mes."]],
+    };
+    const cenaJog = {
+      id: "nascimento-jogador",
+      abertura: "Quando nasceu?",
+      neutra: "Certo.",
+      reacoes: {},
+      campo: { id: "nascimento-jogador", tipo: "data-completa" as const, obrigatorio: true, idadeMinima: 16 },
+      confirmacoes: ["Anotado."],
+      recusaIdade: ["Novo demais."],
+      repete: [["Diga data."]],
+    };
+
+    // 1) todos-iguais (todos Peixes)
+    const rIguais = await handleTurn(
+      { brain, scene: cenaMae, hoje: HOJE, rng: mulberry32(1), tabelaFamosos: {} },
+      { apelido: "D", mensagem: "10/03" },
+      {
+        ficha: {
+          "nascimento-jogador": { campo: "nascimento-jogador", valor: { dia: 15, mes: 3, ano: 1995 } },
+          "nascimento-pai": { campo: "nascimento-pai", valor: { dia: 20, mes: 2 } },
+        },
+      },
+    );
+    expect(rIguais.fala).toContain(MODELOS_TRIO.normal["todos-iguais"][0]!);
+
+    // 2) dois-iguais (jogador Peixes, pai Peixes, mae Aries)
+    const rDois = await handleTurn(
+      { brain, scene: cenaMae, hoje: HOJE, rng: mulberry32(1), tabelaFamosos: {} },
+      { apelido: "D", mensagem: "25/03" },
+      {
+        ficha: {
+          "nascimento-jogador": { campo: "nascimento-jogador", valor: { dia: 15, mes: 3, ano: 1995 } },
+          "nascimento-pai": { campo: "nascimento-pai", valor: { dia: 20, mes: 2 } },
+        },
+      },
+    );
+    expect(rDois.fala).toContain(MODELOS_TRIO.normal["dois-iguais"][0]!);
+
+    // 3) todos-diferentes (jogador Peixes, pai Touro, mae Leao)
+    const rDif = await handleTurn(
+      { brain, scene: cenaMae, hoje: HOJE, rng: mulberry32(1), tabelaFamosos: {} },
+      { apelido: "D", mensagem: "01/08" },
+      {
+        ficha: {
+          "nascimento-jogador": { campo: "nascimento-jogador", valor: { dia: 15, mes: 3, ano: 1995 } },
+          "nascimento-pai": { campo: "nascimento-pai", valor: { dia: 25, mes: 4 } },
+        },
+      },
+    );
+    expect(rDif.fala).toContain(MODELOS_TRIO.normal["todos-diferentes"][0]!);
+
+    // 4) pai desconhecido (mesmo com conjuge na ficha) -> incompleto
+    const rPaiDesc = await handleTurn(
+      { brain, scene: cenaMae, hoje: HOJE, rng: mulberry32(1), tabelaFamosos: {} },
+      { apelido: "D", mensagem: "01/08" },
+      {
+        ficha: {
+          "nascimento-jogador": { campo: "nascimento-jogador", valor: { dia: 15, mes: 3, ano: 1995 } },
+          "nascimento-pai": { campo: "nascimento-pai", valor: null, motivo: "desconhecido" },
+          "nascimento-conjuge": { campo: "nascimento-conjuge", valor: { dia: 15, mes: 3 } },
+        },
+      },
+    );
+    expect(rPaiDesc.fala).toContain(MODELOS_TRIO.normal.incompleto[0]!);
+
+    // 5) mae recusou -> incompleto
+    const rMaeRec = await handleTurn(
+      { brain, scene: cenaMae, hoje: HOJE, rng: mulberry32(1), tabelaFamosos: {} },
+      { apelido: "D", mensagem: "prefiro não dizer" },
+      {
+        ficha: {
+          "nascimento-jogador": { campo: "nascimento-jogador", valor: { dia: 15, mes: 3, ano: 1995 } },
+          "nascimento-pai": { campo: "nascimento-pai", valor: { dia: 25, mes: 4 } },
+        },
+      },
+    );
+    expect(rMaeRec.fala).toContain(MODELOS_TRIO.normal.incompleto[0]!);
+
+    // 6) menor bloqueado -> nada de trio
+    const rMenor = await handleTurn(
+      { brain, scene: cenaJog, hoje: HOJE, rng: mulberry32(1), tabelaFamosos: {} },
+      { apelido: "D", mensagem: "15/03/2015" },
+    );
+    expect(rMenor.bloqueado).toBe(true);
+    expect(rMenor.fala).toBe("Novo demais.");
+  });
 });

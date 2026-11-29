@@ -5,7 +5,7 @@
 //  4) só aceita do cliente apelido e mensagem (item 4, opção B): ultimaFala, fatos e humor vêm do SERVIDOR.
 import type { Brain } from "../brain/brain";
 import { donoDoCampo, montarFalaFamoso } from "../brain/scenes/falas-famosos";
-import { montarFalaCasal, montarFalaRelacao } from "../brain/scenes/falas-signos";
+import { montarFalaCasal, montarFalaRelacao, montarFalaTrio } from "../brain/scenes/falas-signos";
 import famososJson from "../data/famosos.json";
 import { lerCampo, podePerguntar, type Coletado } from "../domain/campos";
 import { idadeEm, type Hoje } from "../domain/data";
@@ -17,7 +17,7 @@ import { buildLlmPayload } from "../domain/payload";
 import { readAnswer } from "../domain/reader";
 import type { Rng } from "../domain/rng";
 import type { Scene } from "../domain/scene";
-import { relacaoEntre, signoDe } from "../domain/signos";
+import { lerTrio, relacaoEntre, signoDe, type Signo } from "../domain/signos";
 
 const TABELA_PADRAO: TabelaFamosos = famososJson;
 
@@ -105,13 +105,14 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
     let fala = sortearFala(opcoesFala, deps.scene.neutra, rng);
     let famosoUsado: string | undefined;
 
+    const tom = tomDoBicho(humorAtual.rancor);
+
     if (
       (campo.tipo === "data-completa" || campo.tipo === "dia-mes") &&
       leitura.valor !== null &&
       typeof leitura.valor === "object" &&
       "dia" in leitura.valor
     ) {
-      const tom = tomDoBicho(humorAtual.rancor);
       const dono = donoDoCampo(campo.id);
 
       if (campo.tipo === "dia-mes") {
@@ -139,6 +140,19 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
           famosoUsado = pessoa.nome;
         }
       }
+    }
+
+    if (campo.id === "nascimento-mae") {
+      const signoDeValor = (v: unknown): Signo | null =>
+        v !== null && v !== undefined && typeof v === "object" && "dia" in v && "mes" in v
+          ? signoDe((v as { dia: number; mes: number }).dia, (v as { dia: number; mes: number }).mes)
+          : null;
+      const sJog = signoDeValor(estado.ficha?.["nascimento-jogador"]?.valor);
+      const sPai = signoDeValor(estado.ficha?.["nascimento-pai"]?.valor);
+      const sMae = signoDeValor(leitura.valor);
+      const trio = lerTrio([sJog, sPai, sMae]);
+      const combTrio = `${fala} ${montarFalaTrio(trio, tom, rng)}`;
+      if (validarFala(combTrio).ok) fala = combTrio;
     }
 
     return {

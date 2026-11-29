@@ -211,12 +211,12 @@ describe("dia 1 cadastro de ponta a ponta com handleTurn", () => {
     const desc = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "não sei" });
     expect(desc.avancou).toBe(true);
     expect(desc.coletado).toEqual({ campo: id, valor: null, motivo: "desconhecido" });
-    expect(s.semDado).toContain(desc.fala);
+    expect(s.semDado?.some((p) => desc.fala.startsWith(p))).toBe(true);
 
     const rec = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "prefiro não dizer" });
     expect(rec.avancou).toBe(true);
     expect(rec.coletado).toEqual({ campo: id, valor: null, motivo: "recusou" });
-    expect(s.semDado).toContain(rec.fala);
+    expect(s.semDado?.some((p) => rec.fala.startsWith(p))).toBe(true);
 
     expect(reply).not.toHaveBeenCalled();
   });
