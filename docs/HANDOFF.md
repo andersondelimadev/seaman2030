@@ -36,6 +36,7 @@ Releitura moderna do conceito **Seaman**: um bicho rabugento que conversa com o 
 | 0011 | Fatia 0 começa pelo **miolo puro e testável** (`web/src/domain`, `brain`, `chat`), antes de login e banco; só TypeScript e Vitest instalados por ora; bateria de testes de propriedade e de mutação |
 | 0012 | **Voz** é o modo principal: STT no navegador (push-to-talk) entra no mesmo caminho do texto; TTS agora sintético, depois falas pré-gravadas na voz do dono |
 | 0013 | Correções da revisão de código (10 itens), com concessões e 33 mutantes pegos |
+| 0016 | **Cadastro do Dia 1**: coleta de dados em cena (nascimentos, cônjuge, preferência) por leitor determinístico; pais só dia e mês; valores nunca vão à LLM; orientação é campo sensível (só com consentimento específico; recusar vale); falha de leitura não gera rancor |
 | 0015 | **Rancor e tom**: `humor = {raiva, rancor}`; rancor (0 a 9) sobe a cada erro e NÃO zera ao acertar; tabela converte rancor em tom (3+ = passivo-agressivo); falas da cena trazem `tom`; árvore de roteiros por cena (`mapearCena`, `lacunas`, `renderizarArvore`) usa as mesmas funções do motor |
 | 0014 | **Raiva e avanço**: a cena declara `espera` (leituras apropriadas); resposta fora da lista não avança, não chama o `Brain` e o motor repete a pergunta com frase de irritação do nível (raiva 0 a 3, no servidor; zera ao acertar) |
 | 0010 | Roteiro em **cenas**: abertura, leitura (concorda/discorda/pergunta/vago/ofensivo), reação (concordar/discordar/perguntar/opinar/desviar/imprevisível), gancho (fato + retorno). Sorteio com peso feito pelo motor, sem repetir a última fala, com semente registrada. Sem LLM, a leitura só ramifica onde é confiável; o resto vira `vago` |
@@ -43,7 +44,7 @@ Releitura moderna do conceito **Seaman**: um bicho rabugento que conversa com o 
 Stack: Next.js (TypeScript estrito) em `web/`, Vercel, Supabase. Regra de dependência: `domain/` não importa `infra/`. Interface `Brain` com `ScriptedBrain` e `LlmBrain` (fallback roteirizado). Um `Guard` valida falas e fatos da LLM.
 
 ## 4. Estado dos arquivos (o que já está no disco)
-- `docs/adr/0001` a `0015`: escritos. Árvore da cena de exemplo em `docs/roteiro/arvore-exemplo-trabalho.txt`.
+- `docs/adr/0001` a `0016`: escritos. Árvore da cena de exemplo em `docs/roteiro/arvore-exemplo-trabalho.txt`.
 - `docs/fatia-0-plano.md`: plano da Fatia 0, atualizado (limite rígido, tetos aprovados, cão original).
 - `docs/roteiro/cena-exemplo-trabalho.md`: **exemplo** de cena para validar o formato; não é o Dia 1 final.
 - `web/public/stages/`: `ovo`, `larval`, `juvenil`, `quase-adulto` em SVG e PNG. Arte simples, original, feita para validar a interface; vale trocar por ilustração profissional antes de divulgar.
@@ -94,6 +95,9 @@ Não há roteiro oficial completo público. Para estudar **estrutura de temas**,
 - Diário dia a dia "Seaman: Day N" de johnthegamer no Giant Bomb.
 - Entrevista da MariNaomi (localização inglesa) no Sega-16 e entrevista com Yoot Saito no Game Developer.
 - Regra: não copiar nem parafrasear de perto as falas; o roteiro do projeto é original.
+
+## 9b. Como trabalhamos agora (desde 2026-11-29)
+**Claude planeja e revisa; o Antigravity escreve o código; o Anderson aprova.** Cada tarefa tem uma especificação em `docs/tarefas/` (testes primeiro, mutantes a plantar, critério de pronto) e o agente de código segue `AGENTS.md`. Tarefa atual: `docs/tarefas/dia1-cadastro.md` (ADR-0016). Claude revisa o resultado a partir da seção `## Resultado`.
 
 ## 10. Próximo passo sugerido
 1. Combinado com o Anderson: **conversar as concessões (prós e contras de cada decisão) e fazer o passo 2** (Next.js, login Google, consentimento, apelido, `profiles` com RLS, testes 1 e 2). Ele quer usar o jogo para **estudar fundamentos de arquitetura**: explicar sempre os prós e contras e registrar nos ADRs, sem encher de perguntas.

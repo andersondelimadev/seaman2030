@@ -33,3 +33,4 @@ O jogo conversa sobre trabalho, saúde e família: dados sensíveis. Parte deles
 - O jogador pode dizer o próprio nome; ele não é removido. **E-mails e links nunca saem**, inclusive falados ("arroba", "ponto com"). Fato com e-mail/link é descartado.
 - O `Brain` recebe só o envelope `{apelido, mensagem, fatos}` (ver ADR-0013).
 - **Voz:** o STT do navegador pode enviar áudio ao fornecedor do navegador; o texto de consentimento deve dizer isso. Não guardamos áudio (ADR-0012).
+- **Ficha (ADR-0016):** datas de nascimento (jogador, pai, mãe), cônjuge e orientação ficam no servidor, **fora do envelope**; orientação só com consentimento específico. A ficha entra na exclusão de conta. Pais: só dia e mês.
