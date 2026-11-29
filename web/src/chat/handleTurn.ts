@@ -1,23 +1,19 @@
 // Um turno de conversa. Ordem importa:
 //  1) valida a entrada ANTES do Brain (ADR-0009): mensagem longa não custa nada, não avança e não irrita;
-//  2) lê a resposta e decide (ADR-0014): resposta inapropriada NÃO chega ao Brain; o motor repete a pergunta com mais raiva;
-//  3) monta o ENVELOPE seguro (ADR-0007): único ponto por onde o texto chega ao Brain;
-//  4) só aceita do cliente apelido e mensagem (item 4, opção B): ultimaFala, fatos e humor vêm do SERVIDOR.
+//  2) se a cena tem campo (ADR-0016), lê deterministicamente sem chamar o Brain;
+//  3) lê a resposta e decide (ADR-0014): resposta inapropriada NÃO chega ao Brain;
+//  4) monta o ENVELOPE seguro (ADR-0007): único ponto por onde o texto chega ao Brain.
 import type { Brain } from "../brain/brain";
-import { ID_CAMPO } from "../brain/scenes/dia1-cadastro";
-import { montarFalaFamoso, textoDono } from "../brain/scenes/falas-famosos";
-import { montarFalaCasal, montarFalaRelacao, montarFalaTrio } from "../brain/scenes/falas-signos";
 import { lerCampo, podePerguntar, type Coletado } from "../domain/campos";
 import { idadeEm, type Hoje } from "../domain/data";
-import { escolherFamoso, type TabelaFamosos } from "../domain/famosos";
-import { validarFala } from "../domain/guard";
+import type { TabelaFamosos } from "../domain/famosos";
 import { falaDeRepeticao, normalizarHumor, proximoHumor, respostaApropriada, tomDoBicho, type Humor } from "../domain/humor";
 import { DEFAULT_LIMITS, REFUSAL_LINE, validateInput, type InputLimits } from "../domain/input";
 import { buildLlmPayload } from "../domain/payload";
 import { readAnswer } from "../domain/reader";
 import type { Rng } from "../domain/rng";
 import type { Scene } from "../domain/scene";
-import { lerTrio, relacaoEntre, signoDe, type Signo } from "../domain/signos";
+import { montarComplemento } from "./complementos";
 
 export type TurnInput = { apelido: string; mensagem: string }; // vem do cliente
 export type TurnState = {
@@ -28,7 +24,6 @@ export type TurnState = {
   famososUsados?: readonly string[];
   ficha?: Readonly<Record<string, Coletado>>;
 }; // vem do servidor
-/** `avancou` = o passo do roteiro avançou (a resposta foi apropriada). */
 export type TurnResult = {
   avancou: boolean;
   fala: string;
@@ -40,7 +35,6 @@ export type TurnResult = {
 export type TurnDeps = {
   brain: Brain;
   limits?: InputLimits;
-  /** Sem cena, não há regra de resposta apropriada: tudo avança. */
   scene?: Scene;
   rng?: Rng;
   hoje?: Hoje;
@@ -72,14 +66,9 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
     }
 
     const leitura = lerCampo(campo, check.text, deps.hoje);
-
     if (!leitura.ok) {
       const humor = proximoHumor(humorAtual, false, { contaRancor: false });
-      return {
-        avancou: false,
-        fala: falaDeRepeticao(deps.scene, humor.raiva, rng, tomDoBicho(humor.rancor)),
-        humor,
-      };
+      return { avancou: false, fala: falaDeRepeticao(deps.scene, humor.raiva, rng, tomDoBicho(humor.rancor)), humor };
     }
 
     if (
@@ -100,68 +89,25 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
 
     const semDado = leitura.motivo === "recusou" || leitura.motivo === "desconhecido";
     const opcoesFala = semDado && deps.scene.semDado?.length ? deps.scene.semDado : deps.scene.confirmacoes;
-    let fala = sortearFala(opcoesFala, deps.scene.neutra, rng);
-    let famosoUsado: string | undefined;
-
-    const tom = tomDoBicho(humorAtual.rancor);
-
-    if (
-      (campo.tipo === "data-completa" || campo.tipo === "dia-mes") &&
-      leitura.valor !== null &&
-      typeof leitura.valor === "object" &&
-      "dia" in leitura.valor
-    ) {
-      const dono = textoDono(campo.dono);
-
-      if (campo.tipo === "dia-mes") {
-        const jogVal = estado.ficha?.[ID_CAMPO.jogador]?.valor;
-        if (jogVal !== null && jogVal !== undefined && typeof jogVal === "object" && "dia" in jogVal) {
-          const signo = signoDe(leitura.valor.dia, leitura.valor.mes);
-          const outro = signoDe(jogVal.dia, jogVal.mes);
-          const rel = relacaoEntre(signo, outro);
-          const falaSigno =
-            campo.dono === "conjuge"
-              ? montarFalaCasal(signo, outro, rel, tom, rng)
-              : montarFalaRelacao(signo, outro, dono, rel, tom, rng);
-          const combSigno = `${fala} ${falaSigno}`;
-          if (validarFala(combSigno).ok) fala = combSigno;
-        }
-      }
-
-      if (deps.tabelaFamosos) {
-        const pessoa = escolherFamoso(leitura.valor.dia, leitura.valor.mes, rng, estado.famososUsados, deps.tabelaFamosos);
-        if (pessoa) {
-          const extra = montarFalaFamoso(pessoa, dono, tom, rng);
-          const combinada = `${fala} ${extra}`;
-          if (validarFala(combinada).ok) {
-            fala = combinada;
-            famosoUsado = pessoa.nome;
-          }
-        }
-      }
-    }
-
-    if (campo.dono === "mae") {
-      const signoDeValor = (v: unknown): Signo | null =>
-        v !== null && v !== undefined && typeof v === "object" && "dia" in v && "mes" in v
-          ? signoDe((v as { dia: number; mes: number }).dia, (v as { dia: number; mes: number }).mes)
-          : null;
-      const sJog = signoDeValor(estado.ficha?.[ID_CAMPO.jogador]?.valor);
-      const sPai = signoDeValor(estado.ficha?.[ID_CAMPO.pai]?.valor);
-      const sMae = signoDeValor(leitura.valor);
-      const trio = lerTrio([sJog, sPai, sMae]);
-      const combTrio = `${fala} ${montarFalaTrio(trio, tom, rng)}`;
-      if (validarFala(combTrio).ok) fala = combTrio;
-    }
+    const comp = montarComplemento({
+      falaBase: sortearFala(opcoesFala, deps.scene.neutra, rng),
+      campo,
+      valor: leitura.valor,
+      ficha: estado.ficha,
+      tom: tomDoBicho(humorAtual.rancor),
+      rng,
+      tabelaFamosos: deps.tabelaFamosos,
+      famososUsados: estado.famososUsados,
+    });
 
     return {
       avancou: true,
-      fala,
+      fala: comp.fala,
       humor: proximoHumor(humorAtual, true),
       coletado: leitura.motivo
         ? { campo: campo.id, valor: leitura.valor, motivo: leitura.motivo }
         : { campo: campo.id, valor: leitura.valor },
-      ...(famosoUsado ? { famosoUsado } : {}),
+      ...(comp.famosoUsado ? { famosoUsado: comp.famosoUsado } : {}),
     };
   }
 
