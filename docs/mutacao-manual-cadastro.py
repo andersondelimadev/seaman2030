@@ -1,10 +1,15 @@
+import atexit
 import pathlib
+import re
 import shutil
+import signal
 import subprocess
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 NPX = shutil.which("npx") or "npx"
+GIT = shutil.which("git") or "git"
 
 # (nome, arquivo relativo a web/, trecho original, trecho mutado)
 M = [
@@ -59,29 +64,69 @@ M = [
     ("T4: semDado afirma que guardou", "src/brain/scenes/dia1-cadastro.ts", '"Tudo bem, fica sem a data dele.",', '"Anotado e guardado.",'),
 ]
 
-res = []
-for nome, arq, a, b in M:
-    p = WEB / arq
-    orig_bytes = p.read_bytes()
-    orig = orig_bytes.decode("utf-8").replace("\r\n", "\n")
-    if a not in orig:
-        res.append(("TRECHO?", nome))
-        continue
-    novo = orig.replace(a, b, 1)
-    p.write_bytes(novo.encode("utf-8"))
-    try:
-        r = subprocess.run(
-            [NPX, "vitest", "run", "tests/data.test.ts", "tests/campos.test.ts", "tests/handleTurn.test.ts", "tests/humor.test.ts", "tests/roteiro.test.ts"],
-            cwd=str(WEB),
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-        )
-        res.append(("PEGO" if r.returncode != 0 else "SOBREVIVEU", nome))
-    finally:
-        p.write_bytes(orig_bytes)
 
-for s, n in res:
-    print(f"{s:11} {n}")
-print(sum(1 for s, _ in res if s == "PEGO"), "de", len(res), "pegos")
+def restaurar_git() -> None:
+    subprocess.run([GIT, "checkout", "--", "web/src"], cwd=str(ROOT), capture_output=True)
+
+
+def main() -> int:
+    sujo = subprocess.run(
+        [GIT, "status", "--porcelain", "web/src"],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+    )
+    if sujo.returncode != 0 or sujo.stdout.strip():
+        print("ERRO: web/src tem alteracoes pendentes. Limpe antes de rodar mutacao.", file=sys.stderr)
+        return 1
+
+    atexit.register(restaurar_git)
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(sig, lambda _s, _f: (restaurar_git(), sys.exit(1)))
+
+    res = []
+    for nome, arq, a, b in M:
+        p = WEB / arq
+        orig_bytes = p.read_bytes()
+        orig = orig_bytes.decode("utf-8").replace("\r\n", "\n")
+        if a not in orig:
+            res.append(("TRECHO?", nome))
+            continue
+        novo = orig.replace(a, b, 1)
+        p.write_bytes(novo.encode("utf-8"))
+        try:
+            r = subprocess.run(
+                [NPX, "vitest", "run"],
+                cwd=str(WEB),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+            saida = (r.stdout or "") + "\n" + (r.stderr or "")
+            if r.returncode == 0:
+                res.append(("SOBREVIVEU", nome))
+            elif re.search(r"(Failed Tests|Tests\s+\d+ failed)", saida):
+                res.append(("PEGO", nome))
+            else:
+                res.append(("CRASH", nome))
+        finally:
+            p.write_bytes(orig_bytes)
+
+    restaurar_git()
+
+    for s, n in res:
+        print(f"{s:11} {n}")
+
+    total = len(M)
+    pegos = sum(1 for s, _ in res if s == "PEGO")
+    sobrev = sum(1 for s, _ in res if s == "SOBREVIVEU")
+    trechos = sum(1 for s, _ in res if s == "TRECHO?")
+    crashes = sum(1 for s, _ in res if s == "CRASH")
+
+    print(f"{pegos} de {total} pegos (SOBREVIVEU={sobrev}, TRECHO?={trechos}, CRASH={crashes})")
+    return 0 if pegos == total else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
