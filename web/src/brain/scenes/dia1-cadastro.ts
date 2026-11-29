@@ -21,29 +21,29 @@ export const dia1Cadastro: Scene[] = [
     ],
     repete: [
       [
-        "Não entendi. Diga o dia, o mês e o ano.",
+        "Não entendi. Diga o dia, o mês e o ano com quatro dígitos.",
         "Isso não parece uma data. Diga o dia, o mês e o ano.",
       ],
       [
-        "Fala direito. Preciso do dia, do mês e do ano.",
-        "Ainda não deu. Diga o dia, o mês e o ano com quatro dígitos.",
+        "Fala direito. Preciso do dia, do mês e do ano com quatro dígitos.",
+        "Ainda não deu. Sem isso eu não continuo. Diga o dia, o mês e o ano.",
       ],
       [
-        "Última chance antes de eu perder a paciência. Diga o dia, o mês e o ano.",
+        "Última chance. Sem isso eu não continuo. Diga o dia, o mês e o ano com quatro dígitos.",
         "Não complica. Só o dia, o mês e o ano.",
       ],
     ],
     repetePassivo: [
       [
-        "Tudo bem, devagar. Diga o dia, o mês e o ano.",
+        "Tudo bem, devagar. Diga o dia, o mês e o ano com quatro dígitos.",
         "Sem pressa, eu espero. Diga o dia, o mês e o ano.",
       ],
       [
-        "A gente continua aqui, claro. Diga o dia, o mês e o ano.",
-        "Que difícil, né. Diga o dia, o mês e o ano.",
+        "A gente continua aqui, claro. Diga o dia, o mês e o ano com quatro dígitos.",
+        "Que difícil, né. Sem isso eu não continuo. Diga o dia, o mês e o ano.",
       ],
       [
-        "Eu tenho o dia todo, pelo visto. Diga o dia, o mês e o ano.",
+        "Eu tenho o dia todo, pelo visto. Diga o dia, o mês e o ano com quatro dígitos.",
         "Quando quiser colaborar, diga o dia, o mês e o ano.",
       ],
     ],
@@ -55,6 +55,7 @@ export const dia1Cadastro: Scene[] = [
     reacoes: {},
     campo: { id: "nascimento-pai", tipo: "dia-mes" },
     confirmacoes: ["Anotado. Só dia e mês, como deve ser.", "Certo. Guardei."],
+    semDado: ["Tudo bem, fica sem a data dele.", "Certo. Vamos pular essa."],
     repete: [
       [
         "Não peguei. Só o dia e o mês. Se não sabe, diga que não sabe.",
@@ -91,6 +92,7 @@ export const dia1Cadastro: Scene[] = [
     reacoes: {},
     campo: { id: "nascimento-mae", tipo: "dia-mes" },
     confirmacoes: ["Anotado.", "Certo. Seguimos."],
+    semDado: ["Certo, seguimos sem essa data.", "Sem problema. Pulando."],
     repete: [
       [
         "Não entendi. Só o dia e o mês. Se não sabe, diga que não sabe.",
@@ -127,6 +129,7 @@ export const dia1Cadastro: Scene[] = [
     reacoes: {},
     campo: { id: "conjuge", tipo: "sim-nao" },
     confirmacoes: ["Entendi. Seguimos.", "Certo. Não vou julgar. Muito."],
+    semDado: ["Certo, não precisa contar.", "Tudo bem, seguimos em frente."],
     repete: [
       [
         "Não entendi. Responda sim ou não.",
@@ -163,6 +166,7 @@ export const dia1Cadastro: Scene[] = [
     reacoes: {},
     campo: { id: "preferencia", tipo: "preferencia", sensivel: true },
     confirmacoes: ["Anotado. Vamos em frente.", "Certo. Guardado."],
+    semDado: ["Certo, respeito sua escolha. Seguimos.", "Tudo bem, não anotei nada. Vamos adiante."],
     pulou: [
       "Pulei essa. Sem problema.",
       "Não vou perguntar isso agora. Seguimos.",
@@ -177,7 +181,7 @@ export const dia1Cadastro: Scene[] = [
         "Fala claro. Responda homens, mulheres, os dois ou nenhum, ou prefiro não dizer.",
       ],
       [
-        "Só uma resposta direta. Responda homens, mulheres, os dois ou nenhum.",
+        "Só uma resposta direta. Responda homens, mulheres, os dois ou nenhum, ou prefiro não dizer.",
         "Não precisa complicar. Responda homens, mulheres, os dois ou nenhum.",
       ],
     ],
@@ -187,7 +191,7 @@ export const dia1Cadastro: Scene[] = [
         "Sem pressa. Responda homens, mulheres, os dois ou nenhum.",
       ],
       [
-        "Não precisa dar voltas. Responda homens, mulheres, os dois ou nenhum.",
+        "Não precisa dar voltas. Responda homens, mulheres, os dois ou nenhum, ou prefiro não dizer.",
         "Eu continuo esperando. Responda homens, mulheres, os dois ou nenhum.",
       ],
       [

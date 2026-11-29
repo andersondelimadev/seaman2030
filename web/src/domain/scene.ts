@@ -23,6 +23,7 @@ export type Scene = {
   /** ADR-0016: coleta deterministica de dado pessoal em cena. */
   campo?: Campo;
   confirmacoes?: readonly string[];
+  semDado?: readonly string[];
   pulou?: readonly string[];
   recusaIdade?: readonly string[];
 };

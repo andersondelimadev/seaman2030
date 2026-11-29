@@ -1,6 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import type { Brain, BrainInput } from "../src/brain/brain";
 import { dia1Cadastro } from "../src/brain/scenes/dia1-cadastro";
 import { exemploTrabalho } from "../src/brain/scenes/exemplo-trabalho";
+import { handleTurn } from "../src/chat/handleTurn";
 import { IDADE_MINIMA } from "../src/domain/data";
 import { validarFala } from "../src/domain/guard";
 import { falaDeRepeticao } from "../src/domain/humor";
@@ -97,8 +99,8 @@ describe("dia 1 cadastro: estrutura, dicas de formato e Guard (T4)", () => {
   it("toda fala de repeticao traz a dica de formato da cena", () => {
     const dicasPorCena: Record<string, RegExp[]> = {
       "nascimento-jogador": [/dia/i, /m[eê]s/i, /ano/i],
-      "nascimento-pai": [/dia/i, /m[eê]s/i],
-      "nascimento-mae": [/dia/i, /m[eê]s/i],
+      "nascimento-pai": [/dia/i, /m[eê]s/i, /n[aã]o sabe/i],
+      "nascimento-mae": [/dia/i, /m[eê]s/i, /n[aã]o sabe/i],
       conjuge: [/sim/i, /n[aã]o/i],
       preferencia: [/homens/i, /mulheres/i, /nenhum/i],
     };
@@ -110,6 +112,29 @@ describe("dia 1 cadastro: estrutura, dicas de formato e Guard (T4)", () => {
         }
       }
     }
+
+    const pref = dia1Cadastro.find((s) => s.id === "preferencia")!;
+    for (const grupo of [pref.repete ?? [], pref.repetePassivo ?? []]) {
+      for (const nivel of grupo) {
+        expect(nivel.some((f) => /prefiro n[aã]o dizer/i.test(f))).toBe(true);
+      }
+    }
+
+    const jog = dia1Cadastro.find((s) => s.id === "nascimento-jogador")!;
+    for (const grupo of [jog.repete ?? [], jog.repetePassivo ?? []]) {
+      for (const nivel of grupo) {
+        expect(nivel.some((f) => /quatro d[ií]gitos/i.test(f))).toBe(true);
+      }
+    }
+    const niveis2e3 = [...(jog.repete?.slice(1) ?? []).flat(), ...(jog.repetePassivo?.slice(1) ?? []).flat()];
+    expect(niveis2e3.some((f) => /sem isso eu n[aã]o continuo/i.test(f))).toBe(true);
+  });
+
+  it("pai, mae, conjuge e preferencia tem semDado com pelo menos 2 falas honestas", () => {
+    for (const id of ["nascimento-pai", "nascimento-mae", "conjuge", "preferencia"]) {
+      const s = dia1Cadastro.find((x) => x.id === id)!;
+      expect((s.semDado ?? []).length).toBeGreaterThanOrEqual(2);
+    }
   });
 
   it("toda fala possivel das 5 cenas passa no Guard (em todos os tons e 100 sementes)", () => {
@@ -118,6 +143,7 @@ describe("dia 1 cadastro: estrutura, dicas de formato e Guard (T4)", () => {
         s.abertura,
         s.neutra,
         ...(s.confirmacoes ?? []),
+        ...(s.semDado ?? []),
         ...(s.pulou ?? []),
         ...(s.recusaIdade ?? []),
       ];
@@ -133,5 +159,105 @@ describe("dia 1 cadastro: estrutura, dicas de formato e Guard (T4)", () => {
         }
       }
     }
+  });
+});
+
+describe("dia 1 cadastro de ponta a ponta com handleTurn", () => {
+  const HOJE = { ano: 2026, mes: 11, dia: 29 };
+  const cena = (id: string) => dia1Cadastro.find((s) => s.id === id)!;
+  const espiao = () => {
+    const reply = vi.fn(async (_i: BrainInput) => ({ fala: "ok", origem: "roteiro" as const }));
+    const brain: Brain = { reply };
+    return { brain, reply };
+  };
+
+  it("nascimento-jogador: aceita maior, bloqueia menor e recusa obrigatorio", async () => {
+    const { brain, reply } = espiao();
+    const s = cena("nascimento-jogador");
+
+    const ok = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "12 de março de 2000" });
+    expect(ok.avancou).toBe(true);
+    expect(ok.coletado).toEqual({ campo: "nascimento-jogador", valor: { dia: 12, mes: 3, ano: 2000 } });
+
+    const menor = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "3 de maio de 2015" });
+    expect(menor.avancou).toBe(false);
+    expect(menor.bloqueado).toBe(true);
+    expect(menor.coletado).toEqual({ campo: "nascimento-jogador", valor: null, motivo: "idade-minima" });
+
+    const recusa = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "prefiro não dizer" });
+    expect(recusa.avancou).toBe(false);
+    expect(reply).not.toHaveBeenCalled();
+  });
+
+  it.each(["nascimento-pai", "nascimento-mae"])("%s: guarda dia/mes sem ano e usa semDado em desconhecido/recusou", async (id) => {
+    const { brain, reply } = espiao();
+    const s = cena(id);
+
+    const dm = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "12 de março" });
+    expect(dm.avancou).toBe(true);
+    expect(dm.coletado).toEqual({ campo: id, valor: { dia: 12, mes: 3 } });
+
+    const comAno = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "12/03/1960" });
+    expect(comAno.avancou).toBe(true);
+    expect(comAno.coletado).toEqual({ campo: id, valor: { dia: 12, mes: 3 } });
+    expect("ano" in (comAno.coletado?.valor as object)).toBe(false);
+
+    const desc = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "não sei" });
+    expect(desc.avancou).toBe(true);
+    expect(desc.coletado).toEqual({ campo: id, valor: null, motivo: "desconhecido" });
+    expect(s.semDado).toContain(desc.fala);
+
+    const rec = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "prefiro não dizer" });
+    expect(rec.avancou).toBe(true);
+    expect(rec.coletado).toEqual({ campo: id, valor: null, motivo: "recusou" });
+    expect(s.semDado).toContain(rec.fala);
+
+    expect(reply).not.toHaveBeenCalled();
+  });
+
+  it("conjuge: sim, nao sou solteiro -> sim, namorada repete", async () => {
+    const { brain, reply } = espiao();
+    const s = cena("conjuge");
+
+    const sim = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "sim" });
+    expect(sim.avancou).toBe(true);
+    expect(sim.coletado).toEqual({ campo: "conjuge", valor: "sim" });
+
+    const dupla = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "não sou solteiro" });
+    expect(dupla.avancou).toBe(true);
+    expect(dupla.coletado).toEqual({ campo: "conjuge", valor: "sim" });
+
+    const rep = await handleTurn({ brain, scene: s, hoje: HOJE, rng: mulberry32(1) }, { apelido: "D", mensagem: "namorada" });
+    expect(rep.avancou).toBe(false);
+    expect(reply).not.toHaveBeenCalled();
+  });
+
+  it("preferencia: com/sem consentimento e negacao repete", async () => {
+    const { brain, reply } = espiao();
+    const s = cena("preferencia");
+
+    const ok = await handleTurn(
+      { brain, scene: s, hoje: HOJE, rng: mulberry32(1) },
+      { apelido: "D", mensagem: "homens" },
+      { consentimentoSensivel: true },
+    );
+    expect(ok.avancou).toBe(true);
+    expect(ok.coletado).toEqual({ campo: "preferencia", valor: "homens" });
+
+    const pulo = await handleTurn(
+      { brain, scene: s, hoje: HOJE, rng: mulberry32(1) },
+      { apelido: "D", mensagem: "homens" },
+      { consentimentoSensivel: false },
+    );
+    expect(pulo.avancou).toBe(true);
+    expect(pulo.coletado).toEqual({ campo: "preferencia", valor: null, motivo: "sem-consentimento" });
+
+    const neg = await handleTurn(
+      { brain, scene: s, hoje: HOJE, rng: mulberry32(1) },
+      { apelido: "D", mensagem: "não gosto de homens" },
+      { consentimentoSensivel: true },
+    );
+    expect(neg.avancou).toBe(false);
+    expect(reply).not.toHaveBeenCalled();
   });
 });

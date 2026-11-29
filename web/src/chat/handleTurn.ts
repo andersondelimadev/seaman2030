@@ -77,9 +77,12 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
       };
     }
 
+    const semDado = leitura.motivo === "recusou" || leitura.motivo === "desconhecido";
+    const opcoesFala = semDado && deps.scene.semDado?.length ? deps.scene.semDado : deps.scene.confirmacoes;
+
     return {
       avancou: true,
-      fala: sortearFala(deps.scene.confirmacoes, deps.scene.neutra, rng),
+      fala: sortearFala(opcoesFala, deps.scene.neutra, rng),
       humor: proximoHumor(humorAtual, true),
       coletado: leitura.motivo
         ? { campo: campo.id, valor: leitura.valor, motivo: leitura.motivo }
