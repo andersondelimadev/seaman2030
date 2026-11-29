@@ -17,7 +17,7 @@ Anderson, estudante de Ciência da Computação (UNIFOR). Ele é o **revisor e d
 - Entrada do jogador: no máximo **10 palavras / 120 caracteres**, validada no servidor, antes do `Brain` (ADR-0009).
 - O motor decide o estado; a LLM só fala (ADR-0002). Dependência: `domain/` não importa `infra/`.
 - Privacidade: nunca enviar e-mail, link nem nome do Google para a LLM; o `Brain` só recebe o envelope `{apelido, mensagem, fatos}` (ADR-0007, 0013).
-- O jogador só avança com resposta apropriada (`espera` da cena); senão o motor repete a pergunta com mais raiva, sem chamar o `Brain`. Raiva e `ultimaFala` vêm do servidor (ADR-0014).
+- O jogador só avança com resposta apropriada (`espera` da cena); senão o motor repete a pergunta com mais raiva, sem chamar o `Brain`. Raiva, rancor e `ultimaFala` vêm do servidor; o rancor vira tom por tabela e a cena traz falas por tom (ADR-0014, 0015). Cena nova: rodar `lacunas`.
 - Voz é o modo principal; voz e texto passam pelo mesmo caminho de validação (ADR-0012). Fala do bicho passa pelo `Guard`.
 - Não escrever código além do plano aprovado (`docs/fatia-0-plano.md`) sem aprovação.
 

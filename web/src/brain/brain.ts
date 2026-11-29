@@ -2,7 +2,8 @@
 // O cérebro só recebe o ENVELOPE seguro (apelido, mensagem, fatos): nunca a ficha do jogador.
 import type { LlmPayload } from "../domain/payload";
 
-export type BrainInput = LlmPayload & { ultimaFala?: string };
+/** `rancor` (0 a 9) é só um número do motor: serve para o tom da fala (ADR-0015). Nada pessoal. */
+export type BrainInput = LlmPayload & { ultimaFala?: string; rancor?: number };
 export type BrainOutput = { fala: string; origem: "roteiro" | "llm" };
 export type BrainOptions = { signal?: AbortSignal };
 

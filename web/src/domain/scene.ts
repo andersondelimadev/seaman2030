@@ -3,7 +3,9 @@ import { pickWeighted, type Rng, type Weighted } from "./rng";
 
 export type Reading = "concorda" | "discorda" | "pergunta" | "incerto" | "vago" | "ofensivo";
 export type ReactionKind = "concordar" | "discordar" | "perguntar" | "opinar" | "desviar" | "imprevisivel";
-export type SceneLine = Weighted & { tipo: ReactionKind };
+export type SceneLine = Weighted & { tipo: ReactionKind; tom?: Tom };
+/** ADR-0015: jeito de falar. Falas sem `tom` são "normal". */
+export type Tom = "normal" | "passivo-agressivo";
 
 export type Scene = {
   id: string;
@@ -15,15 +17,24 @@ export type Scene = {
   espera?: readonly Reading[];
   /** ADR-0014: frases de irritação por nível de raiva (índice 0 = nível 1). */
   repete?: readonly (readonly string[])[];
+  /** ADR-0015: o mesmo que `repete`, para o tom passivo-agressivo. */
+  repetePassivo?: readonly (readonly string[])[];
 };
+
+/** Falas do tom pedido; se a cena não tem nenhuma desse tom, cai nas normais. */
+export function linhasDoTom(lines: readonly SceneLine[], tom: Tom): SceneLine[] {
+  const doTom = lines.filter((l) => (l.tom ?? "normal") === tom);
+  return doTom.length > 0 ? doTom : lines.filter((l) => (l.tom ?? "normal") === "normal");
+}
 
 export function chooseReaction(
   scene: Scene,
   reading: Reading,
   rng: Rng,
   lastLine?: string,
+  tom: Tom = "normal",
 ): { fala: string; tipo: ReactionKind | "neutra" } {
-  const lines = scene.reacoes[reading] ?? [];
+  const lines = linhasDoTom(scene.reacoes[reading] ?? [], tom);
   const picked = pickWeighted(lines, rng, lastLine);
   return picked ? { fala: picked.fala, tipo: picked.tipo } : { fala: scene.neutra, tipo: "neutra" };
 }

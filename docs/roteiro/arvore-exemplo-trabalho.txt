@@ -1,0 +1,97 @@
+# Árvore gerada por renderizarArvore (web/src/domain/arvore.ts). Retrato de 2026-11-29; regenerar quando a cena mudar.
+
+Cena: exemplo-trabalho
+Pergunta: "Gosta disso ou só aguenta?"
+Espera: concorda, discorda
+
+[tom normal]
+  concorda -> AVANÇA
+      - Raro. Anote isso.
+      - Suspeito. Ninguém gosta tanto assim.
+      - O que você faria se parasse?
+  discorda -> AVANÇA
+      - Pelo menos você é sincero.
+      - Reclamar é fácil. Mudar dá trabalho.
+      - E por que não muda?
+  pergunta -> repete, raiva 1
+      - Não foi isso que eu perguntei. Gosta disso ou só aguenta?
+      - Responda o que eu perguntei. Gosta disso ou só aguenta?
+  pergunta -> repete, raiva 2
+      - De novo. Preste atenção. Gosta disso ou só aguenta?
+      - Está me ouvindo? Responda. Gosta disso ou só aguenta?
+  pergunta -> repete, raiva 3
+      - Já chega. Responda agora. Gosta disso ou só aguenta?
+      - Minha paciência acabou. Responda. Gosta disso ou só aguenta?
+  incerto -> repete, raiva 1
+      - Não foi isso que eu perguntei. Gosta disso ou só aguenta?
+      - Responda o que eu perguntei. Gosta disso ou só aguenta?
+  incerto -> repete, raiva 2
+      - De novo. Preste atenção. Gosta disso ou só aguenta?
+      - Está me ouvindo? Responda. Gosta disso ou só aguenta?
+  incerto -> repete, raiva 3
+      - Já chega. Responda agora. Gosta disso ou só aguenta?
+      - Minha paciência acabou. Responda. Gosta disso ou só aguenta?
+  vago -> repete, raiva 1
+      - Não foi isso que eu perguntei. Gosta disso ou só aguenta?
+      - Responda o que eu perguntei. Gosta disso ou só aguenta?
+  vago -> repete, raiva 2
+      - De novo. Preste atenção. Gosta disso ou só aguenta?
+      - Está me ouvindo? Responda. Gosta disso ou só aguenta?
+  vago -> repete, raiva 3
+      - Já chega. Responda agora. Gosta disso ou só aguenta?
+      - Minha paciência acabou. Responda. Gosta disso ou só aguenta?
+  ofensivo -> repete, raiva 1
+      - Não foi isso que eu perguntei. Gosta disso ou só aguenta?
+      - Responda o que eu perguntei. Gosta disso ou só aguenta?
+  ofensivo -> repete, raiva 2
+      - De novo. Preste atenção. Gosta disso ou só aguenta?
+      - Está me ouvindo? Responda. Gosta disso ou só aguenta?
+  ofensivo -> repete, raiva 3
+      - Já chega. Responda agora. Gosta disso ou só aguenta?
+      - Minha paciência acabou. Responda. Gosta disso ou só aguenta?
+
+[tom passivo-agressivo]
+  concorda -> AVANÇA
+      - Que bom. Finalmente uma resposta decente.
+      - Olha só, você sabe responder quando quer.
+  discorda -> AVANÇA
+      - Claro. Reclamar agora você consegue.
+      - Interessante. Eu não esperava tanta sinceridade de você.
+  pergunta -> repete, raiva 1
+      - Ah, agora é assim? Tudo bem. Eu pergunto de novo. Gosta disso ou só aguenta?
+      - Claro, ignore. Eu repito, sem problema. Gosta disso ou só aguenta?
+  pergunta -> repete, raiva 2
+      - Não, imagina, sem pressa. Responda. Gosta disso ou só aguenta?
+      - Eu tenho a eternidade. Você, nem tanto. Responda. Gosta disso ou só aguenta?
+  pergunta -> repete, raiva 3
+      - Tudo bem. Eu só fico aqui esperando, como sempre. Gosta disso ou só aguenta?
+      - Faça como quiser. Eu só pergunto de novo. Gosta disso ou só aguenta?
+  incerto -> repete, raiva 1
+      - Ah, agora é assim? Tudo bem. Eu pergunto de novo. Gosta disso ou só aguenta?
+      - Claro, ignore. Eu repito, sem problema. Gosta disso ou só aguenta?
+  incerto -> repete, raiva 2
+      - Não, imagina, sem pressa. Responda. Gosta disso ou só aguenta?
+      - Eu tenho a eternidade. Você, nem tanto. Responda. Gosta disso ou só aguenta?
+  incerto -> repete, raiva 3
+      - Tudo bem. Eu só fico aqui esperando, como sempre. Gosta disso ou só aguenta?
+      - Faça como quiser. Eu só pergunto de novo. Gosta disso ou só aguenta?
+  vago -> repete, raiva 1
+      - Ah, agora é assim? Tudo bem. Eu pergunto de novo. Gosta disso ou só aguenta?
+      - Claro, ignore. Eu repito, sem problema. Gosta disso ou só aguenta?
+  vago -> repete, raiva 2
+      - Não, imagina, sem pressa. Responda. Gosta disso ou só aguenta?
+      - Eu tenho a eternidade. Você, nem tanto. Responda. Gosta disso ou só aguenta?
+  vago -> repete, raiva 3
+      - Tudo bem. Eu só fico aqui esperando, como sempre. Gosta disso ou só aguenta?
+      - Faça como quiser. Eu só pergunto de novo. Gosta disso ou só aguenta?
+  ofensivo -> repete, raiva 1
+      - Ah, agora é assim? Tudo bem. Eu pergunto de novo. Gosta disso ou só aguenta?
+      - Claro, ignore. Eu repito, sem problema. Gosta disso ou só aguenta?
+  ofensivo -> repete, raiva 2
+      - Não, imagina, sem pressa. Responda. Gosta disso ou só aguenta?
+      - Eu tenho a eternidade. Você, nem tanto. Responda. Gosta disso ou só aguenta?
+  ofensivo -> repete, raiva 3
+      - Tudo bem. Eu só fico aqui esperando, como sempre. Gosta disso ou só aguenta?
+      - Faça como quiser. Eu só pergunto de novo. Gosta disso ou só aguenta?
+
+Lacunas: nenhuma

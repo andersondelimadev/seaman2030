@@ -35,5 +35,5 @@ O jogo é um bicho que empurra o jogador por um roteiro de dilemas. Sem resposta
 ## Pendências
 - O que acontece no teto de raiva (3) e o jogador continua errando: o bicho vai embora? Final? Decidir com a árvore de roteiros.
 - Persistir `humor` no banco (passo 2); por ora o chamador passa em `estado.humor`.
-- **Árvore de roteiros:** ferramenta que enumera, por cena, as respostas e os caminhos (avança, repete 1, 2, 3, final) para revisar e simular.
+- **Árvore de roteiros:** a versão por cena existe (ADR-0015). Falta a árvore entre cenas/dias e os finais.
 - Migrar as reações de `incerto`/`ofensivo` para variantes de `repete` por leitura.

@@ -35,4 +35,18 @@ describe("cena com espera e repetição (ADR-0014)", () => {
   it("as frases de cada nível passam no Guard sozinhas", () => {
     for (const p of (exemploTrabalho.repete ?? []).flat()) expect(validarFala(p).ok).toBe(true);
   });
+  it("toda fala de repetição passivo-agressiva passa no Guard", () => {
+    for (let nivel = 1; nivel <= 3; nivel++) {
+      for (let seed = 1; seed <= 100; seed++) {
+        expect(validarFala(falaDeRepeticao(exemploTrabalho, nivel, mulberry32(seed), "passivo-agressivo")).ok).toBe(true);
+      }
+    }
+  });
+  it("a cena tem falas passivo-agressivas para as leituras apropriadas e para cada nível", () => {
+    for (const l of exemploTrabalho.espera ?? []) {
+      expect((exemploTrabalho.reacoes[l] ?? []).some((x) => x.tom === "passivo-agressivo")).toBe(true);
+    }
+    expect(exemploTrabalho.repetePassivo).toHaveLength(3);
+    for (const nivel of exemploTrabalho.repetePassivo ?? []) expect(nivel.length).toBeGreaterThan(0);
+  });
 });

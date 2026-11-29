@@ -266,7 +266,7 @@ describe("um turno de chat: propriedades", () => {
           expect(r.avancou).toBe(true);
         } else {
           expect(reply).not.toHaveBeenCalled();
-          expect(r).toEqual({ avancou: false, fala: REFUSAL_LINE, humor: { raiva: 0 } });
+          expect(r).toEqual({ avancou: false, fala: REFUSAL_LINE, humor: { raiva: 0, rancor: 0 } });
         }
       }),
     );
@@ -335,13 +335,14 @@ describe("simulação de 1000 turnos de conversa", () => {
     const brain = new ScriptedBrain(scene, mulberry32(7));
     const deps = { brain, scene, rng: mulberry32(11) };
     let ultima: string | undefined;
-    let humor = { raiva: 0 };
+    let humor = { raiva: 0, rancor: 0 };
     let avancou = 0;
     let repetiu = 0;
     let recusou = 0;
     for (let i = 0; i < 1000; i++) {
       const msg = POOL[Math.floor(rng() * POOL.length)] ?? "";
       const antes = humor.raiva;
+      const rancorAntes = humor.rancor;
       const r = await handleTurn(deps, { apelido: "D", mensagem: msg }, { ultimaFala: ultima, humor });
       const valida = validateInput(msg).ok;
       const apropriada = valida && (scene.espera ?? []).includes(readAnswer(msg));
@@ -351,15 +352,16 @@ describe("simulação de 1000 turnos de conversa", () => {
       if (!valida) {
         recusou++;
         expect(r.fala).toBe(REFUSAL_LINE);
-        expect(r.humor.raiva).toBe(antes);
+        expect(r.humor).toEqual(humor);
       } else if (apropriada) {
         avancou++;
-        expect(r.humor.raiva).toBe(0);
+        expect(r.humor).toEqual({ raiva: 0, rancor: rancorAntes });
         ultima = r.fala;
       } else {
         repetiu++;
         expect(r.fala.endsWith(scene.abertura)).toBe(true);
-        expect(r.humor.raiva).toBe(Math.min(3, antes + 1));
+        expect(r.humor).toEqual({ raiva: Math.min(3, antes + 1), rancor: Math.min(9, rancorAntes + 1) });
+        expect(r.humor.rancor).toBeGreaterThanOrEqual(rancorAntes);
       }
       humor = r.humor;
     }

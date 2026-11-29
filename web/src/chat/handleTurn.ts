@@ -4,7 +4,7 @@
 //  3) monta o ENVELOPE seguro (ADR-0007): único ponto por onde o texto chega ao Brain;
 //  4) só aceita do cliente apelido e mensagem (item 4, opção B): ultimaFala, fatos e humor vêm do SERVIDOR.
 import type { Brain } from "../brain/brain";
-import { normalizarHumor, proximoHumor, falaDeRepeticao, respostaApropriada, type Humor } from "../domain/humor";
+import { falaDeRepeticao, normalizarHumor, proximoHumor, respostaApropriada, tomDoBicho, type Humor } from "../domain/humor";
 import { DEFAULT_LIMITS, REFUSAL_LINE, validateInput, type InputLimits } from "../domain/input";
 import { buildLlmPayload } from "../domain/payload";
 import { readAnswer } from "../domain/reader";
@@ -30,10 +30,10 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
 
   if (deps.scene && !respostaApropriada(deps.scene, readAnswer(check.text))) {
     const humor = proximoHumor(humorAtual, false);
-    return { avancou: false, fala: falaDeRepeticao(deps.scene, humor.raiva, deps.rng ?? (() => 0)), humor };
+    return { avancou: false, fala: falaDeRepeticao(deps.scene, humor.raiva, deps.rng ?? (() => 0), tomDoBicho(humor.rancor)), humor };
   }
 
   const payload = buildLlmPayload({ apelido: input.apelido, mensagem: check.text, fatos: estado.fatos ?? [] });
-  const out = await deps.brain.reply({ ...payload, ultimaFala: estado.ultimaFala });
+  const out = await deps.brain.reply({ ...payload, ultimaFala: estado.ultimaFala, rancor: humorAtual.rancor });
   return { avancou: true, fala: out.fala, humor: proximoHumor(humorAtual, true) };
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../src/domain/rng";
-import { chooseReaction } from "../src/domain/scene";
+import { chooseReaction, linhasDoTom, type Scene } from "../src/domain/scene";
 import { exemploTrabalho as scene } from "../src/brain/scenes/exemplo-trabalho";
 
 describe("escolha de fala (ADR-0010)", () => {
@@ -28,5 +28,39 @@ describe("escolha de fala (ADR-0010)", () => {
     const set = new Set<string>();
     for (let s = 1; s <= 30; s++) set.add(chooseReaction(scene, "concorda", mulberry32(s)).fala);
     expect(set.size).toBeGreaterThan(1);
+  });
+});
+
+describe("tom das falas (ADR-0015)", () => {
+  const cena: Scene = {
+    id: "t", abertura: "?", neutra: "neutra",
+    reacoes: {
+      concorda: [
+        { peso: 1, tipo: "concordar", fala: "normal A" },
+        { peso: 1, tipo: "concordar", fala: "normal B" },
+        { peso: 1, tipo: "concordar", tom: "passivo-agressivo", fala: "passivo A" },
+        { peso: 1, tipo: "concordar", tom: "passivo-agressivo", fala: "passivo B" },
+      ],
+      discorda: [{ peso: 1, tipo: "discordar", fala: "so normal" }],
+    },
+  };
+  it("tom passivo escolhe só falas passivas; tom normal nunca escolhe passiva (1000 sementes)", () => {
+    for (let seed = 1; seed <= 1000; seed++) {
+      expect(chooseReaction(cena, "concorda", mulberry32(seed), undefined, "passivo-agressivo").fala).toMatch(/^passivo/);
+      expect(chooseReaction(cena, "concorda", mulberry32(seed), undefined, "normal").fala).toMatch(/^normal/);
+      expect(chooseReaction(cena, "concorda", mulberry32(seed)).fala).toMatch(/^normal/);
+    }
+  });
+  it("sem fala do tom para a leitura, cai nas normais", () => {
+    expect(chooseReaction(cena, "discorda", mulberry32(3), undefined, "passivo-agressivo").fala).toBe("so normal");
+  });
+  it("não repete a última fala dentro do tom", () => {
+    for (let seed = 1; seed <= 200; seed++) {
+      expect(chooseReaction(cena, "concorda", mulberry32(seed), "passivo A", "passivo-agressivo").fala).toBe("passivo B");
+    }
+  });
+  it("linhasDoTom: falas sem tom contam como normais", () => {
+    const l = linhasDoTom(cena.reacoes.concorda!, "normal");
+    expect(l.map((x) => x.fala)).toEqual(["normal A", "normal B"]);
   });
 });

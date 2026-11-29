@@ -1,7 +1,7 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { exemploTrabalho } from "../src/brain/scenes/exemplo-trabalho";
-import { falaDeRepeticao, MAX_RAIVA, proximoHumor, respostaApropriada } from "../src/domain/humor";
+import { falaDeRepeticao, LIMIAR_PASSIVO, MAX_RAIVA, MAX_RANCOR, proximoHumor, respostaApropriada, tomDoBicho } from "../src/domain/humor";
 import { mulberry32 } from "../src/domain/rng";
 import type { Reading, Scene } from "../src/domain/scene";
 
@@ -23,36 +23,67 @@ describe("resposta apropriada (ADR-0014)", () => {
   });
 });
 
-describe("raiva: transições", () => {
-  it("inapropriada sobe 1; apropriada zera", () => {
-    expect(proximoHumor({ raiva: 0 }, false)).toEqual({ raiva: 1 });
-    expect(proximoHumor({ raiva: 1 }, false)).toEqual({ raiva: 2 });
-    expect(proximoHumor({ raiva: 2 }, false)).toEqual({ raiva: 3 });
-    expect(proximoHumor({ raiva: 2 }, true)).toEqual({ raiva: 0 });
+describe("raiva e rancor: transições", () => {
+  const h = (raiva: number, rancor: number) => ({ raiva, rancor });
+  it("inapropriada sobe raiva e rancor em 1; apropriada zera a raiva e MANTÉM o rancor", () => {
+    expect(proximoHumor(h(0, 0), false)).toEqual(h(1, 1));
+    expect(proximoHumor(h(1, 4), false)).toEqual(h(2, 5));
+    expect(proximoHumor(h(2, 4), true)).toEqual(h(0, 4));
   });
-  it("fronteira: no teto continua no teto (3 -> 3, nunca 4)", () => {
+  it("fronteiras: raiva para em 3 e rancor para em 9", () => {
     expect(MAX_RAIVA).toBe(3);
-    expect(proximoHumor({ raiva: 3 }, false)).toEqual({ raiva: 3 });
+    expect(MAX_RANCOR).toBe(9);
+    expect(proximoHumor(h(3, 8), false)).toEqual(h(3, 9));
+    expect(proximoHumor(h(3, 9), false)).toEqual(h(3, 9));
   });
   it("valores corrompidos vindos de fora são normalizados antes de somar", () => {
-    expect(proximoHumor({ raiva: 99 }, false)).toEqual({ raiva: 3 });
-    expect(proximoHumor({ raiva: -5 }, false)).toEqual({ raiva: 1 });
-    expect(proximoHumor({ raiva: Number.NaN }, false)).toEqual({ raiva: 1 });
-    expect(proximoHumor({ raiva: 1.7 }, false)).toEqual({ raiva: 2 });
-    expect(proximoHumor({ raiva: Infinity }, false)).toEqual({ raiva: 3 });
+    expect(proximoHumor(h(99, 99), false)).toEqual(h(3, 9));
+    expect(proximoHumor(h(-5, -5), false)).toEqual(h(1, 1));
+    expect(proximoHumor(h(Number.NaN, Number.NaN), false)).toEqual(h(1, 1));
+    expect(proximoHumor(h(1.7, 4.9), false)).toEqual(h(2, 5));
+    expect(proximoHumor(h(Infinity, Infinity), false)).toEqual(h(3, 9));
+    expect(proximoHumor(h(2, 99), true)).toEqual(h(0, 9));
   });
-  it("propriedade: raiva = min(3, erros seguidos desde o último acerto); sempre entre 0 e 3", () => {
+  it("estado antigo sem rancor vale 0", () => {
+    expect(proximoHumor({ raiva: 1 } as never, false)).toEqual(h(2, 1));
+  });
+  it("propriedade: raiva = min(3, erros seguidos); rancor = min(9, total de erros) e nunca desce", () => {
     fc.assert(
       fc.property(fc.array(fc.boolean(), { maxLength: 40 }), (apropriadas) => {
-        let h = { raiva: 0 };
+        let atual = h(0, 0);
         let seguidos = 0;
+        let total = 0;
         for (const ok of apropriadas) {
-          h = proximoHumor(h, ok);
+          const anterior = atual.rancor;
+          atual = proximoHumor(atual, ok);
           seguidos = ok ? 0 : seguidos + 1;
-          expect(h.raiva).toBe(Math.min(3, seguidos));
-          expect(h.raiva).toBeGreaterThanOrEqual(0);
-          expect(h.raiva).toBeLessThanOrEqual(3);
+          total += ok ? 0 : 1;
+          expect(atual.raiva).toBe(Math.min(3, seguidos));
+          expect(atual.rancor).toBe(Math.min(9, total));
+          expect(atual.rancor).toBeGreaterThanOrEqual(anterior);
         }
+      }),
+    );
+  });
+});
+
+describe("tom do bicho (tabela, não switch)", () => {
+  it("fronteira: rancor 2 é normal, 3 é passivo-agressivo", () => {
+    expect(LIMIAR_PASSIVO).toBe(3);
+    expect(tomDoBicho(0)).toBe("normal");
+    expect(tomDoBicho(2)).toBe("normal");
+    expect(tomDoBicho(3)).toBe("passivo-agressivo");
+    expect(tomDoBicho(9)).toBe("passivo-agressivo");
+  });
+  it("valores esquisitos não quebram: NaN e negativo = normal; enorme = passivo", () => {
+    expect(tomDoBicho(Number.NaN)).toBe("normal");
+    expect(tomDoBicho(-10)).toBe("normal");
+    expect(tomDoBicho(10_000)).toBe("passivo-agressivo");
+  });
+  it("propriedade: só depende do limiar", () => {
+    fc.assert(
+      fc.property(fc.integer({ min: -50, max: 50 }), (r) => {
+        expect(tomDoBicho(r)).toBe(r >= 3 ? "passivo-agressivo" : "normal");
       }),
     );
   });
@@ -86,5 +117,19 @@ describe("fala de repetição", () => {
       expect(n3!.some((p) => f.startsWith(p))).toBe(true);
       expect(n1!.some((p) => f.startsWith(p))).toBe(false);
     }
+  });
+});
+
+describe("repetição com tom", () => {
+  const s = cena({ abertura: "Gosta?", repete: [["N1"], ["N2"], ["N3"]], repetePassivo: [["P1"], ["P2"], ["P3"]] });
+  it("tom passivo usa repetePassivo do nível; normal usa repete", () => {
+    expect(falaDeRepeticao(s, 2, mulberry32(1), "passivo-agressivo")).toBe("P2 Gosta?");
+    expect(falaDeRepeticao(s, 2, mulberry32(1), "normal")).toBe("N2 Gosta?");
+    expect(falaDeRepeticao(s, 2, mulberry32(1))).toBe("N2 Gosta?");
+  });
+  it("tom passivo sem repetePassivo (ou nível vazio) cai no normal", () => {
+    expect(falaDeRepeticao(cena({ abertura: "G?", repete: [["N1"]] }), 1, mulberry32(1), "passivo-agressivo")).toBe("N1 G?");
+    const vazio = cena({ abertura: "G?", repete: [["N1"]], repetePassivo: [[]] });
+    expect(falaDeRepeticao(vazio, 1, mulberry32(1), "passivo-agressivo")).toBe("N1 G?");
   });
 });

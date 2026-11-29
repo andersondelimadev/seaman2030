@@ -36,13 +36,14 @@ Releitura moderna do conceito **Seaman**: um bicho rabugento que conversa com o 
 | 0011 | Fatia 0 começa pelo **miolo puro e testável** (`web/src/domain`, `brain`, `chat`), antes de login e banco; só TypeScript e Vitest instalados por ora; bateria de testes de propriedade e de mutação |
 | 0012 | **Voz** é o modo principal: STT no navegador (push-to-talk) entra no mesmo caminho do texto; TTS agora sintético, depois falas pré-gravadas na voz do dono |
 | 0013 | Correções da revisão de código (10 itens), com concessões e 33 mutantes pegos |
+| 0015 | **Rancor e tom**: `humor = {raiva, rancor}`; rancor (0 a 9) sobe a cada erro e NÃO zera ao acertar; tabela converte rancor em tom (3+ = passivo-agressivo); falas da cena trazem `tom`; árvore de roteiros por cena (`mapearCena`, `lacunas`, `renderizarArvore`) usa as mesmas funções do motor |
 | 0014 | **Raiva e avanço**: a cena declara `espera` (leituras apropriadas); resposta fora da lista não avança, não chama o `Brain` e o motor repete a pergunta com frase de irritação do nível (raiva 0 a 3, no servidor; zera ao acertar) |
 | 0010 | Roteiro em **cenas**: abertura, leitura (concorda/discorda/pergunta/vago/ofensivo), reação (concordar/discordar/perguntar/opinar/desviar/imprevisível), gancho (fato + retorno). Sorteio com peso feito pelo motor, sem repetir a última fala, com semente registrada. Sem LLM, a leitura só ramifica onde é confiável; o resto vira `vago` |
 
 Stack: Next.js (TypeScript estrito) em `web/`, Vercel, Supabase. Regra de dependência: `domain/` não importa `infra/`. Interface `Brain` com `ScriptedBrain` e `LlmBrain` (fallback roteirizado). Um `Guard` valida falas e fatos da LLM.
 
 ## 4. Estado dos arquivos (o que já está no disco)
-- `docs/adr/0001` a `0014`: escritos.
+- `docs/adr/0001` a `0015`: escritos. Árvore da cena de exemplo em `docs/roteiro/arvore-exemplo-trabalho.txt`.
 - `docs/fatia-0-plano.md`: plano da Fatia 0, atualizado (limite rígido, tetos aprovados, cão original).
 - `docs/roteiro/cena-exemplo-trabalho.md`: **exemplo** de cena para validar o formato; não é o Dia 1 final.
 - `web/public/stages/`: `ovo`, `larval`, `juvenil`, `quase-adulto` em SVG e PNG. Arte simples, original, feita para validar a interface; vale trocar por ilustração profissional antes de divulgar.
@@ -50,10 +51,10 @@ Stack: Next.js (TypeScript estrito) em `web/`, Vercel, Supabase. Regra de depend
 - **Nada foi commitado nem enviado** (`git commit`/`push` não foram feitos). Os arquivos acima estão como arquivos novos no clone.
 - **Plano da Fatia 0 aprovado pelo Anderson em 2026-11-28 ("por ora").**
 - `web/` tem o **miolo puro** (passo 1 da Fatia 0), em TypeScript estrito:
-  - `src/domain/`: `humor.ts` (raiva 0 a 3, resposta apropriada, fala de repetição), `input.ts` (limite 10 palavras/120 caracteres), `reader.ts` (leitura por palavras inteiras), `rng.ts` (sorteio com semente e peso), `scene.ts`, `payload.ts` (envelope `{apelido, mensagem, fatos}`; remove e-mail e link, escritos ou falados; nome do jogador NÃO é removido), `patterns.ts`, `guard.ts` (fala compatível com TTS).
+  - `src/domain/`: `arvore.ts` (árvore de roteiros), `humor.ts` (raiva 0 a 3, rancor 0 a 9, tom, resposta apropriada, fala de repetição), `input.ts` (limite 10 palavras/120 caracteres), `reader.ts` (leitura por palavras inteiras), `rng.ts` (sorteio com semente e peso), `scene.ts`, `payload.ts` (envelope `{apelido, mensagem, fatos}`; remove e-mail e link, escritos ou falados; nome do jogador NÃO é removido), `patterns.ts`, `guard.ts` (fala compatível com TTS).
   - `src/brain/`: interface `Brain`, `ScriptedBrain`, `FallbackBrain` (reserva em erro/429/timeout/Guard; cancela a LLM no timeout), cena de exemplo.
   - `src/chat/handleTurn.ts`: valida a entrada antes do `Brain`.
-  - `tests/`: **148 testes** (propriedades com `fast-check`, simulação de 1000 turnos, teste de dependência, teste-armadilha de privacidade). Mutação manual: **55 de 55** bugs plantados pegos (`docs/mutacao-manual.py` e `docs/mutacao-manual-humor.py`). CI em `.github/workflows/ci.yml`. Rodar: `cd web && npm install && npm test`.
+  - `tests/`: **182 testes** (propriedades com `fast-check`, simulação de 1000 turnos, teste de dependência, teste-armadilha de privacidade). Mutação manual: **80 de 80** bugs plantados pegos (`docs/mutacao-manual*.py`). CI em `.github/workflows/ci.yml`. Rodar: `cd web && npm install && npm test`.
 - **Ainda não existe:** Next.js, login, consentimento, Supabase/RLS (passo 2; testes 1 e 2 do plano dependem disso), interface, LLM real.
 - Regra de ouro dos testes: todo teste de proteção só vale depois de ser validado quebrando a proteção (mutação).
 
@@ -67,7 +68,7 @@ Login Google, consentimento, apelido, chat com a imagem `ovo`, respostas do `Scr
 4. **Texto de consentimento** e **idade mínima** (ADR-0007).
 5. ADR-0010: pesos iniciais, teto de falas imprevisíveis por dia, tipos de leitura que o `ScriptedBrain` lê com segurança, formato de arquivo das cenas (JSON ou YAML).
 6. Ele quer **definir as conversas filosóficas** do bicho ao longo do jogo, não no começo.
-7. ADR-0014 aceito e implementado. Pendências dele: o que ocorre no teto de raiva (final?), persistir `humor` no banco, **árvore de roteiros** (ferramenta que enumera caminhos por cena), migrar reações de `incerto`/`ofensivo` para `repete`.
+7. ADR-0014 aceito e implementado. Pendências dele: o que ocorre no teto de raiva (final?), persistir `humor` no banco, **árvore de várias cenas/dias** (a de uma cena já existe, ADR-0015), perdão do rancor (desce por dia), migrar reações de `incerto`/`ofensivo` para `repete`.
 8. Voz: medir contagem tolerante (opção B), decidir voz das falas da LLM (ADR-0012).
 9. Pergunta aberta que fiz a ele: o que o bicho faz quando não entende o jogador 3 vezes seguidas (sem quebrar o personagem).
 
