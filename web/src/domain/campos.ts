@@ -144,6 +144,17 @@ function lerPreferencia(tokens: string[], frase: string): LeituraCampo {
   return { ok: false };
 }
 
+export const PARSERS_CAMPO: ReadonlySet<TipoCampo> = new Set([
+  "data-completa",
+  "dia-mes",
+  "sim-nao",
+  "preferencia",
+]);
+
+export function temParserCampo(tipo: string): boolean {
+  return PARSERS_CAMPO.has(tipo as TipoCampo);
+}
+
 export function podePerguntar(campo: Campo, consentimentoSensivel: boolean): boolean {
   return campo.sensivel ? consentimentoSensivel : true;
 }

@@ -1,5 +1,6 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
+import { dia1Cadastro } from "../src/brain/scenes/dia1-cadastro";
 import { exemploTrabalho as cena } from "../src/brain/scenes/exemplo-trabalho";
 import { lacunas, mapearCena, renderizarArvore } from "../src/domain/arvore";
 import { falaDeRepeticao } from "../src/domain/humor";
@@ -104,5 +105,46 @@ describe("renderizarArvore", () => {
   });
   it("lista as lacunas (nenhuma na cena de exemplo)", () => {
     expect(texto).toContain("Lacunas: nenhuma");
+  });
+});
+
+describe("cenas de campo em lacunas e mapearCena (T6)", () => {
+  const cenaCampoValida: Scene = {
+    id: "campo-ok",
+    abertura: "Diga seu dado.",
+    neutra: "Certo.",
+    reacoes: {},
+    campo: { id: "campo-ok", tipo: "sim-nao" },
+    confirmacoes: ["Anotado."],
+    repete: [["N1"], ["N2"], ["N3"]],
+  };
+
+  it("todas as cenas de dia1Cadastro passam em lacunas sem buracos", () => {
+    for (const s of dia1Cadastro) {
+      expect(lacunas(s)).toEqual([]);
+    }
+  });
+
+  it("cena de campo completa sem repetePassivo (opcional) passa em lacunas", () => {
+    expect(lacunas(cenaCampoValida)).toEqual([]);
+  });
+
+  it("aponta cada falta isolada: abertura, repete[3], repetePassivo incompleto e campo sem parser", () => {
+    expect(lacunas({ ...cenaCampoValida, abertura: "   " })).toContain("abertura vazia");
+
+    const semNivel3 = lacunas({ ...cenaCampoValida, repete: [["N1"], ["N2"]] });
+    expect(semNivel3.some((x) => x.includes("repete nível 3"))).toBe(true);
+
+    const passivoIncompleto = lacunas({ ...cenaCampoValida, repetePassivo: [["P1"], [], ["P3"]] });
+    expect(passivoIncompleto.some((x) => x.includes("repete nível 2") && x.includes("passivo-agressivo"))).toBe(true);
+
+    const semParser = lacunas({ ...cenaCampoValida, campo: { id: "x", tipo: "cpf" as never } });
+    expect(semParser).toContain("campo sem parser: cpf");
+  });
+
+  it("mapearCena mapeia avanco e 3 niveis de repeticao em cena de campo", () => {
+    const ramos = mapearCena(cenaCampoValida);
+    expect(ramos.filter((r) => r.resultado === "avanca")).toHaveLength(2);
+    expect(ramos.filter((r) => r.resultado === "repete")).toHaveLength(6);
   });
 });
