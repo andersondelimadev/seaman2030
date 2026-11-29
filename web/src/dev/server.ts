@@ -97,7 +97,7 @@ export function criarApp(opcoes: AppOpcoes = {}) {
 
   async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
     try {
-      const urlObj = new URL(req.url ?? "/", "http://127.0.0.1:3000");
+      const urlObj = new URL(req.url ?? "/", "http://127.0.0.1:3030");
       const path = urlObj.pathname;
 
       if (req.method === "GET" && path === "/") {
@@ -120,6 +120,7 @@ export function criarApp(opcoes: AppOpcoes = {}) {
             abertura: st.falaBloqueio ?? "",
             fim: false,
             bloqueado: true,
+            sensivel: false,
             humor: st.humor,
           });
           return;
@@ -131,6 +132,7 @@ export function criarApp(opcoes: AppOpcoes = {}) {
             abertura: FALA_FIM,
             fim: true,
             bloqueado: false,
+            sensivel: false,
             humor: st.humor,
           });
           return;
@@ -140,6 +142,7 @@ export function criarApp(opcoes: AppOpcoes = {}) {
           abertura: cena.abertura,
           fim: false,
           bloqueado: false,
+          sensivel: Boolean(cena.campo?.sensivel),
           humor: st.humor,
         });
         return;
@@ -253,6 +256,7 @@ export function criarApp(opcoes: AppOpcoes = {}) {
           avancou: result.avancou,
           bloqueado: Boolean(result.bloqueado),
           cena: fim ? null : (proxCena?.id ?? null),
+          sensivel: fim || result.bloqueado ? false : Boolean(proxCena?.campo?.sensivel),
           fim,
         });
         return;
@@ -279,7 +283,7 @@ if (isMain) {
   const server = createServer((req, res) => {
     void app.handler(req, res);
   });
-  server.listen(3000, "127.0.0.1", () => {
-    console.log("Prototipo local em http://127.0.0.1:3000");
+  server.listen(3030, "127.0.0.1", () => {
+    console.log("Prototipo local em http://127.0.0.1:3030");
   });
 }

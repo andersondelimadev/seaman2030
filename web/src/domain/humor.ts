@@ -57,9 +57,10 @@ export function prefixosDeRepeticao(scene: Scene, raiva: number, tom: Tom = "nor
   return proprias && proprias.length > 0 ? proprias : (scene.repete?.[nivel - 1] ?? []);
 }
 
-/** Frase de irritação do nível + a pergunta da cena repetida. */
+/** Frase de irritação do nível + a pergunta da cena repetida (em cena de campo, o prefixo já traz a dica). */
 export function falaDeRepeticao(scene: Scene, raiva: number, rng: Rng, tom: Tom = "normal"): string {
   const variantes = prefixosDeRepeticao(scene, raiva, tom);
   const prefixo = variantes.length > 0 ? variantes[Math.floor(rng() * variantes.length)] : undefined;
-  return prefixo ? `${prefixo} ${scene.abertura}` : scene.abertura;
+  if (!prefixo) return scene.abertura;
+  return scene.campo ? prefixo : `${prefixo} ${scene.abertura}`;
 }

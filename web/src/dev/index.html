@@ -45,6 +45,7 @@
       <button id="btnMic" class="sec" type="button" style="display:none">Mic</button>
       <button id="btnEnviar" type="submit">Enviar</button>
     </form>
+    <div id="avisoSensivel" class="erro" style="color:#f5c56b"></div>
     <div id="erro" class="erro"></div>
   </div>
 
@@ -58,6 +59,7 @@
     const apelidoEl = document.getElementById("apelido");
     const consentEl = document.getElementById("consent");
     const erroEl = document.getElementById("erro");
+    const avisoSensivelEl = document.getElementById("avisoSensivel");
     const cenaEl = document.getElementById("cenaId");
     const raivaEl = document.getElementById("raiva");
     const rancorEl = document.getElementById("rancor");
@@ -65,6 +67,8 @@
     const btnEnviar = document.getElementById("btnEnviar");
     const btnMic = document.getElementById("btnMic");
     const btnReset = document.getElementById("btnReset");
+    let cenaSensivel = false;
+    let sessaoTravada = false;
 
     function falar(texto) {
       if (!("speechSynthesis" in window) || !texto) return;
@@ -82,22 +86,34 @@
       chatEl.scrollTop = chatEl.scrollHeight;
     }
 
-    function atualizarStatus(humor, cena, travado) {
+    function atualizarMic() {
+      const bloqueiaMic = sessaoTravada || (cenaSensivel && !consentEl.checked);
+      btnMic.disabled = bloqueiaMic;
+      avisoSensivelEl.textContent =
+        cenaSensivel && !consentEl.checked && !sessaoTravada
+          ? "Cena sensivel: marque o consentimento acima para usar o microfone ou responder sobre preferencia."
+          : "";
+    }
+
+    function atualizarStatus(humor, cena, travado, sensivel) {
       if (humor) {
         raivaEl.textContent = String(humor.raiva ?? 0);
         rancorEl.textContent = String(humor.rancor ?? 0);
         tomEl.textContent = (humor.rancor ?? 0) >= 3 ? "passivo-agressivo" : "normal";
       }
       cenaEl.textContent = cena || "fim";
-      btnEnviar.disabled = Boolean(travado);
-      msgEl.disabled = Boolean(travado);
+      sessaoTravada = Boolean(travado);
+      if (typeof sensivel === "boolean") cenaSensivel = sensivel;
+      btnEnviar.disabled = sessaoTravada;
+      msgEl.disabled = sessaoTravada;
+      atualizarMic();
     }
 
     async function carregarAbertura() {
       erroEl.textContent = "";
       const res = await fetch("/abertura?sessao=" + encodeURIComponent(sessao));
       const d = await res.json();
-      atualizarStatus(d.humor, d.cena, d.bloqueado || d.fim);
+      atualizarStatus(d.humor, d.cena, d.bloqueado || d.fim, Boolean(d.sensivel));
       if (d.abertura) {
         addMsg(d.abertura, "bicho");
         falar(d.abertura);
@@ -122,13 +138,15 @@
         erroEl.textContent = d.erro || "Erro ao enviar.";
         return;
       }
-      atualizarStatus(d.humor, d.cena, d.bloqueado || d.fim);
+      atualizarStatus(d.humor, d.cena, d.bloqueado || d.fim, Boolean(d.sensivel));
       addMsg(d.fala, "bicho");
       falar(d.fala);
       if (d.avancou && !d.fim && !d.bloqueado) {
         await carregarAbertura();
       }
     }
+
+    consentEl.addEventListener("change", atualizarMic);
 
     document.getElementById("form").addEventListener("submit", async (e) => {
       e.preventDefault();

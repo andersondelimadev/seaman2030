@@ -132,6 +132,14 @@ describe("repetição com tom", () => {
     const vazio = cena({ abertura: "G?", repete: [["N1"]], repetePassivo: [[]] });
     expect(falaDeRepeticao(vazio, 1, mulberry32(1), "passivo-agressivo")).toBe("N1 G?");
   });
+  it("cena com campo nao duplica abertura depois do prefixo de repeticao", () => {
+    const sCampo = cena({
+      abertura: "Quando nasceu? Diga dia, mes e ano.",
+      campo: { id: "nascimento-jogador", tipo: "data-completa" },
+      repete: [["Nao entendi. Diga o dia, o mes e o ano."]],
+    });
+    expect(falaDeRepeticao(sCampo, 1, mulberry32(1))).toBe("Nao entendi. Diga o dia, o mes e o ano.");
+  });
 });
 
 describe("proximoHumor com contaRancor: false (ADR-0016)", () => {

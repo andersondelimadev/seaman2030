@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import type { Brain, BrainInput } from "../src/brain/brain";
 import { ScriptedBrain } from "../src/brain/scripted";
@@ -226,5 +227,40 @@ describe("servidor dev descartavel (ADR-0017)", () => {
     expect(e1.json.humor).toEqual({ raiva: 1, rancor: 0 });
     const e2 = await reqJson(app.handler, "POST", "/turn", { sessao: "sim", apelido: "A", mensagem: "abacaxi" });
     expect(e2.json.humor).toEqual({ raiva: 2, rancor: 0 });
+  });
+
+  it("abertura e turn sinalizam cena sensivel para a UI controlar o microfone", async () => {
+    const app = criarApp({ hoje: () => HOJE_TESTE, rng: mulberry32(1) });
+    await reqJson(app.handler, "POST", "/turn", { sessao: "sens", apelido: "A", mensagem: "15/03/1995" });
+    await reqJson(app.handler, "POST", "/turn", { sessao: "sens", apelido: "A", mensagem: "nao sei" });
+    await reqJson(app.handler, "POST", "/turn", { sessao: "sens", apelido: "A", mensagem: "nao sei" });
+    const c = await reqJson(app.handler, "POST", "/turn", { sessao: "sens", apelido: "A", mensagem: "sim" });
+    expect(c.json.cena).toBe("preferencia");
+    expect(c.json.sensivel).toBe(true);
+
+    const ab = await reqJson(app.handler, "GET", "/abertura?sessao=sens");
+    expect(ab.json.cena).toBe("preferencia");
+    expect(ab.json.sensivel).toBe(true);
+  });
+
+  it("nao grava ficha em disco nem registra mensagem do jogador em log", async () => {
+    const codigo = readFileSync(new URL("../src/dev/server.ts", import.meta.url), "utf8");
+    expect(codigo).not.toMatch(/\b(writeFileSync|writeFile|appendFileSync|appendFile)\b/);
+
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+    try {
+      const app = criarApp({ hoje: () => HOJE_TESTE, rng: mulberry32(1) });
+      await reqJson(app.handler, "POST", "/turn", {
+        sessao: "log-test",
+        apelido: "A",
+        mensagem: "MENSAGEM_SECRETA_JOGADOR",
+      });
+      const logs = [...logSpy.mock.calls, ...infoSpy.mock.calls].flat().join(" ");
+      expect(logs).not.toContain("MENSAGEM_SECRETA_JOGADOR");
+    } finally {
+      logSpy.mockRestore();
+      infoSpy.mockRestore();
+    }
   });
 });
