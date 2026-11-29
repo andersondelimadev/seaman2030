@@ -1,0 +1,161 @@
+// Leitura deterministica de campos do cadastro do Dia 1 (ADR-0016).
+import { parseDataCompleta, parseDiaMes, type DataCompleta, type DiaMes, type Hoje } from "./data";
+import { normalizar } from "./input";
+
+export type TipoCampo = "data-completa" | "dia-mes" | "sim-nao" | "preferencia";
+
+export type Campo = {
+  id: string;
+  tipo: TipoCampo;
+  obrigatorio?: boolean;
+  sensivel?: boolean;
+  /** So em data-completa: idade minima para jogar */
+  idadeMinima?: number;
+};
+
+export type Valor =
+  | DataCompleta
+  | DiaMes
+  | "sim"
+  | "nao"
+  | "complicado"
+  | "homens"
+  | "mulheres"
+  | "ambos"
+  | "nenhum";
+
+export type Coletado = {
+  campo: string;
+  valor: Valor | null;
+  motivo?: "recusou" | "desconhecido" | "sem-consentimento" | "idade-minima";
+};
+
+export type LeituraCampo =
+  | { ok: true; valor: Valor | null; motivo?: "recusou" | "desconhecido" }
+  | { ok: false };
+
+const RECUSA_FRASES = [
+  "prefiro nao",
+  "nao quero dizer",
+  "nao quero responder",
+  "nao vou dizer",
+  "nao informar",
+  "sem resposta",
+];
+const RECUSA_TOKENS = new Set(["passo", "pular"]);
+const DESCONHECIDO_FRASES = ["nao sei", "nao lembro", "esqueci"];
+
+const SIM_PALAVRAS = new Set(["sim", "tenho", "casado", "casada", "claro", "uniao"]);
+const NAO_PALAVRAS = new Set(["nao", "solteiro", "solteira", "sozinho", "sozinha", "nunca"]);
+const SOLTEIRO_PALAVRAS = new Set(["solteiro", "solteira", "sozinho", "sozinha"]);
+const CASADO_NEGAVEL = new Set(["tenho", "casado", "casada"]);
+
+const HOMENS_PALAVRAS = new Set(["homem", "homens", "rapaz", "rapazes", "menino", "meninos"]);
+const MULHERES_PALAVRAS = new Set(["mulher", "mulheres", "moca", "mocas", "menina", "meninas"]);
+const AMBOS_TOKENS = new Set(["ambos", "ambas", "tanto", "qualquer"]);
+const AMBOS_FRASES = ["os dois", "as duas"];
+const NENHUM_PALAVRAS = new Set(["nenhum", "nenhuma", "ninguem"]);
+
+function tokenizar(texto: string): string[] {
+  return normalizar(texto)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+}
+
+function contemFrase(frase: string, alvos: readonly string[]): boolean {
+  return alvos.some((a) => frase.includes(` ${a} `));
+}
+
+function lerSimNao(tokens: string[]): LeituraCampo {
+  let temSim = false;
+  let temNao = false;
+  let temComplicado = false;
+
+  let i = 0;
+  while (i < tokens.length) {
+    const w = tokens[i];
+    if (!w) {
+      i += 1;
+      continue;
+    }
+    if (w === "nao") {
+      let casou = false;
+      for (let d = 1; d <= 2 && i + d < tokens.length; d += 1) {
+        const prox = tokens[i + d];
+        if (prox && SOLTEIRO_PALAVRAS.has(prox)) {
+          temSim = true;
+          i += d + 1;
+          casou = true;
+          break;
+        }
+        if (prox && CASADO_NEGAVEL.has(prox)) {
+          temNao = true;
+          i += d + 1;
+          casou = true;
+          break;
+        }
+      }
+      if (casou) continue;
+    }
+
+    if (SIM_PALAVRAS.has(w)) temSim = true;
+    else if (NAO_PALAVRAS.has(w)) temNao = true;
+    else if (w === "complicado") temComplicado = true;
+    i += 1;
+  }
+
+  if (temSim && temNao) return { ok: false };
+  if (temComplicado && !temSim && !temNao) return { ok: true, valor: "complicado" };
+  if (temComplicado) return { ok: false };
+  if (temSim) return { ok: true, valor: "sim" };
+  if (temNao) return { ok: true, valor: "nao" };
+  return { ok: false };
+}
+
+function lerPreferencia(tokens: string[], frase: string): LeituraCampo {
+  const temHomens = tokens.some((w) => HOMENS_PALAVRAS.has(w));
+  const temMulheres = tokens.some((w) => MULHERES_PALAVRAS.has(w));
+  const temAmbos = tokens.some((w) => AMBOS_TOKENS.has(w)) || contemFrase(frase, AMBOS_FRASES) || (temHomens && temMulheres);
+  const temNenhum = tokens.some((w) => NENHUM_PALAVRAS.has(w));
+
+  if (temAmbos && !temNenhum) return { ok: true, valor: "ambos" };
+  if (temNenhum && !temHomens && !temMulheres && !temAmbos) return { ok: true, valor: "nenhum" };
+  if (temHomens && !temMulheres && !temNenhum) return { ok: true, valor: "homens" };
+  if (temMulheres && !temHomens && !temNenhum) return { ok: true, valor: "mulheres" };
+  return { ok: false };
+}
+
+export function podePerguntar(campo: Campo, consentimentoSensivel: boolean): boolean {
+  return campo.sensivel ? consentimentoSensivel : true;
+}
+
+export function lerCampo(campo: Campo, texto: string, hoje: Hoje): LeituraCampo {
+  const tokens = tokenizar(texto);
+  const frase = ` ${tokens.join(" ")} `;
+
+  if (tokens.some((w) => RECUSA_TOKENS.has(w)) || contemFrase(frase, RECUSA_FRASES)) {
+    return campo.obrigatorio ? { ok: false } : { ok: true, valor: null, motivo: "recusou" };
+  }
+
+  if (contemFrase(frase, DESCONHECIDO_FRASES)) {
+    return campo.tipo === "dia-mes" ? { ok: true, valor: null, motivo: "desconhecido" } : { ok: false };
+  }
+
+  switch (campo.tipo) {
+    case "data-completa": {
+      const valor = parseDataCompleta(texto, hoje);
+      return valor ? { ok: true, valor } : { ok: false };
+    }
+    case "dia-mes": {
+      const valor = parseDiaMes(texto);
+      return valor ? { ok: true, valor } : { ok: false };
+    }
+    case "sim-nao":
+      return lerSimNao(tokens);
+    case "preferencia":
+      return lerPreferencia(tokens, frase);
+  }
+}
