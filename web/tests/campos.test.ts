@@ -65,6 +65,8 @@ describe("lerCampo — preferencia", () => {
     "nao gosto de mulheres",
     "não gosto de homens nem de mulheres",
     "nunca gostei de homens",
+    "nem homens nem mulheres",
+    "jamais mulheres",
   ])("rejeita negacao %j em preferencia", (texto) => {
     expect(lerCampo(CAMPO_PREF, texto, HOJE)).toEqual({ ok: false });
   });
@@ -107,6 +109,10 @@ describe("lerCampo — datas", () => {
       ok: true,
       valor: { dia: 15, mes: 3 },
     });
+  });
+
+  it("lanca Error com mensagem clara quando data-completa nao recebe hoje", () => {
+    expect(() => lerCampo(CAMPO_DATA, "15/03/1995")).toThrow(/deps\.hoje/);
   });
 });
 

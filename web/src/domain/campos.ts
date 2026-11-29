@@ -116,7 +116,9 @@ function lerSimNao(tokens: string[]): LeituraCampo {
 }
 
 function lerPreferencia(tokens: string[], frase: string): LeituraCampo {
-  if (tokens.some((w) => w === "nao" || w === "nunca")) return { ok: false };
+  if (tokens.some((w) => w === "nao" || w === "nunca" || w === "nem" || w === "jamais")) {
+    return { ok: false };
+  }
 
   const temHomens = tokens.some((w) => HOMENS_PALAVRAS.has(w));
   const temMulheres = tokens.some((w) => MULHERES_PALAVRAS.has(w));

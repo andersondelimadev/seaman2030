@@ -63,11 +63,10 @@ export async function handleTurn(deps: TurnDeps, input: TurnInput, estado: TurnS
 
     if (
       campo.idadeMinima !== undefined &&
-      deps.hoje &&
       leitura.valor !== null &&
       typeof leitura.valor === "object" &&
       "ano" in leitura.valor &&
-      idadeEm(leitura.valor, deps.hoje) < campo.idadeMinima
+      idadeEm(leitura.valor, deps.hoje!) < campo.idadeMinima
     ) {
       return {
         avancou: false,

@@ -325,7 +325,7 @@ describe("cenas de campo e portao de idade (ADR-0016)", () => {
     const { brain } = espiao();
     await expect(
       handleTurn({ brain, scene: cenaData }, { apelido: "D", mensagem: "15/03/1995" }),
-    ).rejects.toThrow();
+    ).rejects.toThrow(/deps\.hoje/);
   });
 
   it("cena sem campo nao inclui coletado nem bloqueado", async () => {
