@@ -4,7 +4,7 @@
 - **Decidido por:** Anderson (dono do produto)
 
 ## Contexto
-Quando o jogador informa uma data de nascimento (dele, do pai ou da mãe) nas cenas de campo do Dia 1, o bicho pode comentar que alguém famoso também nasceu naquele dia e mês. Isso dá personalidade e memória sem custo de LLM e sem chamadas externas em tempo de jogo.
+Quando o jogador informa uma data de nascimento (dele, do pai ou da mãe) nas cenas de campo do Dia 1 de jogo, o bicho pode comentar que alguém famoso também nasceu naquele dia e mês. Isso dá personalidade e memória sem custo de LLM e sem chamadas externas em tempo de jogo.
 
 ## Decisão
 1. **Tabela estática por dia e mês:** armazenar em `web/src/data/famosos.json` uma tabela indexada por `"MM-DD"` (366 chaves, incluindo `"02-29"`), com lista de pessoas `{ nome, ano, ocupacao, brasil? }` gerada offline por `scripts/gerar-famosos.ts` (Wikidata SPARQL). Nenhuma chamada de rede ocorre durante o jogo.
