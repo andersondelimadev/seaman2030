@@ -48,6 +48,11 @@ describe("vida.ts — fronteiras de nivel, presenca, carencia e morte (ADR-0023)
     expect(jogadorEstaPresente(undefined, CFG, 1000)).toBe(false);
   });
 
+  it("jogadorEstaPresente com ultima atividade no futuro retorna false", () => {
+    expect(jogadorEstaPresente(2000, CFG, 1000)).toBe(false);
+    expect(jogadorEstaPresente(1001, CFG, 1000)).toBe(false);
+  });
+
   it("fronteiras de morte: limite-1 ms nao morre, limite ms sem critico nao morre, carencia-1 ms nao morre, carencia ms morre", () => {
     const limite = CFG.porNecessidade.agua.limiteMs; // 48h
     const carencia = CFG.carenciaMs; // 6h
@@ -104,6 +109,33 @@ describe("vida.ts — fronteiras de nivel, presenca, carencia e morte (ADR-0023)
     expect(avaliarMorte(st, CFG, limite + 10 * MIN + CFG.carenciaMs)).toBe(false);
   });
 
+  it("entregas repetidas com presenca depois do critico visto nao movem criticoVistoEmMs", () => {
+    const limite = CFG.porNecessidade.agua.limiteMs;
+    let st = estadoInicialNecessidade("agua", 0);
+    st = entregarAviso(st, CFG, limite, true);
+    expect(st.criticoVistoEmMs).toBe(limite);
+
+    st = entregarAviso(st, CFG, limite + HORA, true);
+    st = entregarAviso(st, CFG, limite + 2 * HORA, true);
+    expect(st.criticoVistoEmMs).toBe(limite);
+  });
+
+  it("com pendentes nao vazios, atender zera pendentes e entrega posterior nao traz nivel antigo", () => {
+    const limite = CFG.porNecessidade.agua.limiteMs;
+    let st = estadoInicialNecessidade("agua", 0);
+    st = entregarAviso(st, CFG, limite * 0.5, false);
+    st = entregarAviso(st, CFG, limite, false);
+    expect(st.pendentes.length).toBeGreaterThan(0);
+
+    const tAtender = limite + 10 * MIN;
+    st = atender(st, tAtender);
+    expect(st.pendentes).toEqual([]);
+
+    st = entregarAviso(st, CFG, tAtender + MIN, true);
+    expect(st.niveisVistos).toEqual([]);
+    expect(st.criticoVistoEmMs).toBeUndefined();
+  });
+
   it("prioridade de tom: aviso de morte > estado fisico (medo/desconforto) > rancor", () => {
     const estados = {
       luz: entregarAviso(estadoInicialNecessidade("luz", 0), CFG, 20 * HORA, true),
@@ -132,7 +164,10 @@ describe("propriedades de vida.ts (fast-check)", () => {
     fc.record({ tipo: fc.constant("atender" as const) }),
   );
 
-  it("propriedade central: avaliarMorte so e true se letal E tempo >= limite E critico visto E tempo desde critico >= carencia", () => {
+  it("propriedade central (modelo independente): avaliarMorte equivale ao modelo de eventos", () => {
+    let viuMorte = false;
+    let viuNaoMorte = false;
+
     fc.assert(
       fc.property(
         fc.constantFrom<Necessidade>("luz", "gramado", "agua", "comida"),
@@ -141,23 +176,47 @@ describe("propriedades de vida.ts (fast-check)", () => {
           let agora = 0;
           let st: EstadoNecessidade = estadoInicialNecessidade(nec, agora);
 
+          const cfgNec = CFG.porNecessidade[nec];
+          let ultimoAtend = 0;
+          let viuCriticoComPresenca = false;
+          let instanteCritico: number | undefined = undefined;
+          let temPendenteCritico = false;
+
           for (const ev of eventos) {
             if (ev.tipo === "esperar") {
               agora += ev.ms;
               st = entregarAviso(st, CFG, agora, ev.presente);
+
+              const atingiuCritico = agora - ultimoAtend >= cfgNec.limiteMs;
+              if (ev.presente) {
+                if ((atingiuCritico || temPendenteCritico) && !viuCriticoComPresenca) {
+                  viuCriticoComPresenca = true;
+                  instanteCritico = agora;
+                }
+                temPendenteCritico = false;
+              } else if (atingiuCritico && !viuCriticoComPresenca) {
+                temPendenteCritico = true;
+              }
             } else {
               agora += MIN;
               st = atender(st, agora);
+
+              ultimoAtend = agora;
+              viuCriticoComPresenca = false;
+              instanteCritico = undefined;
+              temPendenteCritico = false;
             }
 
             const morreu = avaliarMorte(st, CFG, agora);
-            const cfgNec = CFG.porNecessidade[nec];
             const esperado =
               cfgNec.letal &&
-              agora - st.ultimoAtendimentoMs >= cfgNec.limiteMs &&
-              st.niveisVistos.includes("critico") &&
-              st.criticoVistoEmMs !== undefined &&
-              agora - st.criticoVistoEmMs >= CFG.carenciaMs;
+              viuCriticoComPresenca &&
+              instanteCritico !== undefined &&
+              agora - instanteCritico >= CFG.carenciaMs &&
+              agora - ultimoAtend >= cfgNec.limiteMs;
+
+            if (morreu) viuMorte = true;
+            else viuNaoMorte = true;
 
             expect(morreu).toBe(esperado);
           }
@@ -165,6 +224,9 @@ describe("propriedades de vida.ts (fast-check)", () => {
       ),
       { numRuns: 500, seed: 20261130 },
     );
+
+    expect(viuMorte).toBe(true);
+    expect(viuNaoMorte).toBe(true);
   });
 
   it("propriedade: aba esquecida (entregas sem presenca) nunca soma niveisVistos", () => {

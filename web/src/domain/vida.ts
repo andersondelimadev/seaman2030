@@ -33,6 +33,7 @@ const MIN_MS = 60 * 1000;
 /** Valores iniciais ajustaveis do ADR-0023 (injetados por parametro). */
 export const CONFIG_VIDA_INICIAL: ConfigVida = {
   porNecessidade: {
+    // 24 h para luz e gramado e suposicao para nao letais (nao vem do ADR-0023).
     luz: { letal: false, limiteMs: 24 * HORA_MS },
     gramado: { letal: false, limiteMs: 24 * HORA_MS },
     agua: { letal: true, limiteMs: 48 * HORA_MS },
