@@ -1,3 +1,5 @@
+> Aviso: este documento descreve o desenho ANTERIOR (21 dias, Dia 1 = ovo, finais não punitivos). O desenho vigente está nos ADRs 0021 a 0023 e em docs/dias/plano-22-dias.md. Onde houver conflito, valem os ADRs.
+
 # 07 — Banco de Perguntas de Fundação (identidade, relações, autoimagem, filosofia)
 
 Volta para [PLANNING.md](../PLANNING.md). Complementa [06-banco-perguntas-modernas.md](06-banco-perguntas-modernas.md) (que é focado em trabalho/saúde). Guia de voz em [02-roteiro-dialogos.md](02-roteiro-dialogos.md#guia-de-voz-do-personagem).
