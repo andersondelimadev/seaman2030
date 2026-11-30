@@ -13,11 +13,13 @@ Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É precis
    - **Escolha ao fim do Dia 1 de jogo:** o interlocutor é **escolhido pelo jogador** ao fim do Dia 1 de jogo, e a escolha vira fato guardado (ADR-0003, ADR-0016).
 2. **Reprodução (duas mortes por ciclo, em dois momentos):**
    - Fica **desligada** no início e liga a partir do **Dia 3 de jogo** (**inicial, ajustável**).
-   - Ocorre em momentos aleatórios com **sorteio de semente fixa** (mesmo `Rng` determinístico injetado no motor).
-   - **Escolha de absorvido e absorvedor:** por **sorteio com `Rng` injetado** (**inicial, ajustável**). O **interlocutor é protegido de ser absorvido** enquanto houver outro membro elegível (**decisão revisável do dono**, inicial, ajustável).
+   - **Um ciclo por vez:** não inicia nova absorção enquanto existir membro vivo gestante (**inicial, ajustável**).
+   - **Ritmo de absorção:** ocorre por sorteio com `Rng` determinístico injetado, usando `intervaloMedioAbsorcaoMs` (inicial **`24 h` em tempo real**, ajustável) e `tickMs` (inicial **`1 min` em tempo real**, ajustável), com chance por tick igual a `tickMs / intervaloMedioAbsorcaoMs` (**inicial, ajustável**). Substitui o antigo `chancePorTick = 0.25` por tick de `1 min`, que fazia uma colônia absorver tudo nos primeiros `~10 min` e parir junto `24 h` reais depois.
+   - **Chave `interlocutorParticipaDaReproducao`:** padrão **`false`** (**inicial, ajustável, decisão do dono ainda a confirmar**).
+     - Com **`false`**: o **interlocutor fica fora do sorteio** de absorvido e de absorvedor (no Seaman original a reprodução é um evento de fundo: um terceiro conversa com o jogador enquanto um absorve outro); sem **2 não interlocutores elegíveis**, não há reprodução.
+     - Com **`true`**: vale a regra anterior de proteção — o **interlocutor é protegido de ser absorvido** enquanto houver outro membro elegível (com 2 membros elegíveis, o interlocutor fica obrigatoriamente como absorvedor e morre no parto).
    - **Definição de membro elegível (absorvido ou absorvedor):** membro **vivo, não gestante**, e filhote recém-nascido só após `X` horas reais (**a definir**).
-   - **Caso de 2 membros elegíveis:** pela proteção do interlocutor como absorvido, o outro membro é absorvido e o **interlocutor fica obrigatoriamente como absorvedor e morre no parto** (**consequência conhecida, decisão do dono: manter ou mudar**).
-   - **Caso de 1 membro (ou menos de 2 elegíveis):** **sem reprodução**, colônia estável; se esse único membro morrer (por necessidade), nasce um **novo ovo** (**padrão inicial, ajustável**).
+   - **Caso de 1 membro (ou menos de 2 elegíveis para a chave ativa):** **sem reprodução**, colônia estável; se esse único membro morrer (por necessidade), nasce um **novo ovo** (**padrão inicial, ajustável**).
    - **Momento 1 — Absorção de nutrientes pela antena:** o **absorvido morre**; o absorvedor continua vivo e passa ao estado **gestante**.
    - **Duração da gestação:** **`24 h` reais** pelo relógio do servidor (**inicial, ajustável**).
    - **Momento 2 — Parto:** ao fim da gestação, a **gestante** (o absorvedor) **morre** e nascem `N = 2` ou `3` filhotes, sorteado via `Rng` injetado (**inicial, ajustável**).
@@ -37,7 +39,8 @@ Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É precis
 | Ganhamos | Pagamos |
 |---|---|
 | Colônia que se renova com custo real e risco de perder a gestação por descuido | Mais estados (`gestante`, relógio real de `24 h`), acoplamento com necessidades e mais testes |
-| Interlocutor protegido contra absorção enquanto houver outro membro | Membros não interlocutores são absorvidos com mais frequência; com 2 membros elegíveis, o interlocutor vira absorvedor e morre no parto |
+| Interlocutor fora da reprodução (`interlocutorParticipaDaReproducao = false`) evita perda abrupta de quem conversa | Exige ao menos 2 não interlocutores elegíveis; com 2 membros no total, não há reprodução |
+| Um ciclo por vez e `tickMs / intervaloMedioAbsorcaoMs` espalham nascimentos ao longo dos dias | Apenas uma gestação ativa por vez na colônia |
 | Regra explícita para 1 membro (sem reprodução) evita bloqueio ou autoabsorção | Colônia reduzida a 1 membro não se renova sozinha até morrer e gerar novo ovo |
 | Escolha do sucessor pelo jogador reforça vínculo e vira fato guardado | Exige tela/etapa de escolha antes de retomar a conversa quando o interlocutor morre |
 | Ciclo de vida e consequência real com sucessão contínua | Mais estado para persistir (membros, interlocutor, linhagem, fim da gestação) |
@@ -51,8 +54,8 @@ Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É precis
 - Sucessor precisa de falas próprias de transição (validadas pelo `Guard`).
 
 ## Pendências
+- Confirmar com o dono a chave **`interlocutorParticipaDaReproducao`** (padrão `false` com interlocutor fora da reprodução vs `true` com proteção apenas contra ser absorvido, que no caso de 2 membros força o interlocutor a absorvedor e morte no parto).
 - Definir se `escolherInterlocutor` com um **interlocutor vivo já definido** deve **trocar à força** (comportamento atual do motor) ou **recusar**.
 - Definir **idade mínima (`X` horas reais)** para um filhote se tornar membro elegível à reprodução (**a definir**).
-- Decisão do dono para o **caso de 2 membros elegíveis**: **manter ou mudar** a consequência de o interlocutor virar obrigatoriamente absorvedor e morrer no parto.
-- Definir probabilidade/intervalo de reprodução por tick ou turno: **a definir (sugestão: 1 evento a cada X turnos/horas com semente fixa)**.
+- Validar valores iniciais de ritmo (**`intervaloMedioAbsorcaoMs = 24 h`**, **`tickMs = 1 min`** em tempo real).
 - Escrever falas de comentário do sucessor sobre o anterior (passando pelo `Guard`).
