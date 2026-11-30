@@ -29,3 +29,4 @@ As regras de fronteira entre `domain/`, `brain/`, `chat/` e `infra/` são verifi
 
 ## Pendências
 - Estender `architecture.test.ts` para cobrir `infra/` e rotas Next.js quando a Fatia 0 (passo 2) começar.
+- A camada `infra/` (adaptadores como Supabase) ainda não existe na regra de módulos nem em `web/tests/architecture.test.ts`; a porta `Repositorio` fica em `domain/` e `infra/` a implementa, dependendo apenas para baixo.
