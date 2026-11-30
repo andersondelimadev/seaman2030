@@ -3,7 +3,7 @@
 Status: **aguardando aprovação do revisor**. Nenhum código será escrito antes disso.
 
 ## Objetivo
-Uma pessoa entra com Google, aceita o consentimento, escolhe um apelido, vê a imagem do estágio inicial e conversa com o bicho em frases curtas (até 10 palavras, limite rígido). **Sem provedor de LLM por ora**: as respostas vêm do roteiro do Dia 1 (`ScriptedBrain`). A interface `Brain` já existe e é exercitada com um provedor de LLM falso nos testes.
+Uma pessoa entra com Google, aceita o consentimento, escolhe um apelido, vê a imagem do estágio inicial e conversa com o bicho em frases curtas (até 10 palavras, limite rígido). **Sem provedor de LLM por ora**: as respostas vêm do roteiro do Dia 1 de jogo (`ScriptedBrain`). A interface `Brain` já existe e é exercitada com um provedor de LLM falso nos testes.
 
 ## Critério de sucesso (VOCÊ ESCREVE, em termos de como o jogador se sente)
 Exemplo para você editar:
@@ -11,7 +11,7 @@ Exemplo para você editar:
 
 Seu critério: `[ESCREVA AQUI]`
 
-Atenção: sem LLM, este critério avalia **o roteiro do Dia 1**. O tom da LLM continua sem teste.
+Atenção: sem LLM, este critério avalia **o roteiro do Dia 1 de jogo**. O tom da LLM continua sem teste.
 
 ## Decisões já fechadas que valem para esta fatia
 - Web em `web/` neste repositório (ADR-0001).
@@ -26,19 +26,19 @@ Atenção: sem LLM, este critério avalia **o roteiro do Dia 1**. O tom da LLM c
 4. Tela de apelido (separado do nome Google).
 5. Tela de chat com a imagem do estágio inicial (`ovo`).
 6. Rota de servidor do chat, que chama o `Brain`. Hoje responde pelo `ScriptedBrain`. O `LlmBrain` existe só como interface, com um provedor falso nos testes. Quando houver chave, ela fica só no servidor.
-7. Roteiro do Dia 1 como dado, mais falas de reserva para falha, timeout ou 429 simulados.
+7. Roteiro do Dia 1 de jogo como dado, mais falas de reserva para falha, timeout ou 429 simulados.
 8. Limite de entrada de 10 palavras, validado no servidor, com contador na tela (ADR-0009).
 9. Tabela `profiles` com RLS (ADR-0005).
 10. Regra de dependência já ativa: `domain/` não pode importar `infra/`.
 
 ## Fora da Fatia 0 (de propósito)
-LLM real, prompt de persona em uso, caderninho de fatos, os 22 dias completos, limites de custo em código, deploy público, push, pagamento.
+LLM real, prompt de persona em uso, caderninho de fatos, os 22 dias de jogo completos, limites de custo em código, deploy público, push, pagamento.
 
 ## Plano em fatias (atualizado com ADR-0021 a 0023)
-1. **Fatia 0a — Conversa do Dia 2 com um Dogman fixo:** miolo puro (`domain/`, `brain/`, `chat/`), cadastro do Dia 2, signos, famosos e protótipo local descartável (ADR-0016 a 0020) — **em curso / miolo pronto**.
+1. **Fatia 0a — Conversa do Dia 2 de jogo com um Dogman fixo:** miolo puro (`domain/`, `brain/`, `chat/`), cadastro do Dia 2 de jogo, signos, famosos e protótipo local descartável (ADR-0016 a 0020) — **em curso / miolo pronto**.
 2. **Fatia 0b — Módulo de vida:** 4 necessidades (luz, gramado, água, comida), 3 níveis de aviso + crítico, tick de 1 minuto, prioridade de tom e morte justa após `N` avisos presenciais (ADR-0023).
-3. **Fatia 0c — Colônia e reprodução:** múltiplos Dogman, no máximo 1 interlocutor, reprodução a partir do Dia 3 (a definir) com morte de quem pare, sucessão e extinção (ADR-0022).
-4. **Fatia 0d — Laboratório e Dia 1:** máquina de estados pura da criação (gramado/umidade discretos, ovo, salamandra, nascimento dos Dogman, ADR-0021).
+3. **Fatia 0c — Colônia e reprodução:** múltiplos Dogman, no máximo 1 interlocutor, reprodução a partir do Dia 3 de jogo (inicial, ajustável) com duas mortes por ciclo, gestação de 24 h reais, sucessão e extinção (ADR-0022).
+4. **Fatia 0d — Laboratório e Dia 1 de jogo:** máquina de estados pura da criação (gramado/umidade discretos, ovo, salamandra, nascimento dos Dogman, ADR-0021).
 5. **Fatia 0e — Tailson assistente e mistério:** menu inicial (boas-vindas/agradecimento), dicas por tabela conforme o estado e tabela de pistas de mistério por dia (ADR-0021).
 6. **Fatia 0f — Persistência e autenticação:** Next.js, login Google, consentimento com versão/data, porta `Repositorio` com versão otimista, bloqueio de menor só por sinal e adaptador Supabase com RLS (ADR-0004, ADR-0005, ADR-0023).
 
