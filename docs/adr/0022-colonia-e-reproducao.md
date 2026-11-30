@@ -37,6 +37,8 @@ Ao final do Dia 1 nascem vários Dogman formando uma colônia. É preciso defini
 - Sucessor precisa de falas próprias de transição (validadas pelo `Guard`).
 
 ## Pendências
+- Definir **como o interlocutor é escolhido ao fim do Dia 1** (opções: sorteio, jogador escolhe, evento).
+- Confirmar **uma morte ou duas na reprodução** (sem mudar as invariantes até o dono responder).
 - Confirmar dia de ativação da reprodução: **a definir (sugestão: Dia 3)**.
 - Definir probabilidade/intervalo de reprodução por tick ou turno: **a definir (sugestão: 1 evento a cada X turnos/horas com semente fixa)**.
 - Definir quantos filhotes nascem por reprodução (além do que pare morrer): **a definir (sugestão: 1 filhote, mantendo a população estável, ou 2)**.
