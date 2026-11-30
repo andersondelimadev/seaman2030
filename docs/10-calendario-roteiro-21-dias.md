@@ -1,3 +1,5 @@
+> Aviso: este documento descreve o desenho ANTERIOR (21 dias, Dia 1 = ovo, finais não punitivos). O desenho vigente está nos ADRs 0021 a 0023 e em docs/dias/plano-22-dias.md. Onde houver conflito, valem os ADRs.
+
 # 10 — Calendário de Roteiro (Dia 1 ao Dia 21)
 
 Volta para [PLANNING.md](../PLANNING.md). Este documento é o elo que faltava entre os bancos temáticos ([06](06-banco-perguntas-modernas.md), [07](07-banco-perguntas-fundacao.md)) e a produção real do texto — mapeia **exatamente o que acontece em cada dia**, para que escrever o Ato 1 vire um trabalho de execução, não de decisão.
