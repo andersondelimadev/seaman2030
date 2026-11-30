@@ -14,6 +14,8 @@ Os números provisórios do jogo (aprovados pelo dono como valores iniciais em t
      - limites de necessidades `> 0`;
      - limiares de aviso estritamente decrescentes dentro de `[0, 1]`;
      - `filhotesMin >= 1` e `filhotesMin <= filhotesMax`;
+     - `atrasoEventoMinMs > 0`, `atrasoEventoMaxMs > 0` e `atrasoEventoMinMs <= atrasoEventoMaxMs` (ADR-0025);
+     - `gracaMorteMs > 0` (ADR-0023);
      - `gestacaoMs`, `carenciaMs`, `janelaPresencaMs`, `intervaloMedioAbsorcaoMs` e `elegibilidadeFilhoteMs` `> 0`.
 2. **Rotas de debug apenas em `dev/` (ADR-0017), atrás de flag explícita:**
    - Só existem com flag explícita de ambiente (ex.: `DEBUG_JOGO=1`), **nunca em produção**. Sem a flag, todas as rotas de debug respondem `404`.
