@@ -1,3 +1,5 @@
+> Aviso: este documento descreve o desenho ANTERIOR (21 dias, Dia 1 = ovo, finais não punitivos). O desenho vigente está nos ADRs 0021 a 0023 e em docs/dias/plano-22-dias.md. Onde houver conflito, valem os ADRs.
+
 # 06 — Banco de Perguntas Modernizadas
 
 Volta para [PLANNING.md](../PLANNING.md). Guia de voz e estrutura de check-in em [02-roteiro-dialogos.md](02-roteiro-dialogos.md). Justificativa de por que trabalho/saúde é o eixo certo em [00-pesquisa-referencia.md](00-pesquisa-referencia.md).
