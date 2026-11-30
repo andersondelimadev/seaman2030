@@ -9,14 +9,15 @@ Os números provisórios do jogo (aprovados pelo dono como valores iniciais em t
 ## Decisão (proposta, o dono revisa)
 1. **Configuração única e pura em `web/src/domain/config.ts`:**
    - Tipo único `ConfigJogo = { vida: ConfigVida; colonia: ConfigColonia }` e constante `CONFIG_JOGO_INICIAL`.
-   - `validarConfig(parcial)`: valida de forma pura e **devolve erros por campo (nunca lança exceção)**:
+   - `validarConfig(base, parcial)` / `aplicarConfig(base, parcial)`: valida de forma pura **a configuração já mesclada** (aplica o parcial sobre a base antes de validar, para que regras entre campos como `filhotesMin <= filhotesMax` valham também para atualizações parciais) e **devolve erros por campo (nunca lança exceção)**, sem mutar `base`:
+     - **tipos estritos:** rejeita texto, `null`, `NaN`, infinito (`Infinity`/`-Infinity`), negativos e **chaves desconhecidas**;
      - limites de necessidades `> 0`;
      - limiares de aviso estritamente decrescentes dentro de `[0, 1]`;
      - `filhotesMin >= 1` e `filhotesMin <= filhotesMax`;
-     - `gestacaoMs`, `carenciaMs`, `janelaPresencaMs`, `intervaloMedioAbsorcaoMs`, `tickMs` e `elegibilidadeFilhoteMs` `> 0`.
-   - `aplicarConfig(base, parcial)`: função pura que aplica alterações parciais sem mutar `base`.
+     - `gestacaoMs`, `carenciaMs`, `janelaPresencaMs`, `intervaloMedioAbsorcaoMs` e `elegibilidadeFilhoteMs` `> 0`.
 2. **Rotas de debug apenas em `dev/` (ADR-0017), atrás de flag explícita:**
    - Só existem com flag explícita de ambiente (ex.: `DEBUG_JOGO=1`), **nunca em produção**. Sem a flag, todas as rotas de debug respondem `404`.
+   - **Proteção de origem local:** as rotas de debug **recusam `Origin` ou `Host` que não sejam o do próprio servidor dev** (proteção contra página externa aberta no navegador fazendo `POST` em `127.0.0.1`).
    - `GET /debug/estado`: devolve a configuração efetiva da sessão e o estado do Dogman da sessão (necessidades, nível de aviso atual, tempo restante até o limite letal, quem é o interlocutor, gestantes e instante previsto do fim da gestação).
    - `POST /debug/config`: recebe configuração parcial validada via `validarConfig` + `aplicarConfig`, valendo **apenas para a sessão do servidor dev**.
    - `POST /debug/relogio`: recebe `{ avancarMs }` para **adiantar o relógio injetado** da sessão dev e testar horas e dias em tempo real em segundos.
