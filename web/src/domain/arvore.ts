@@ -1,7 +1,7 @@
 // ADR-0015 / ADR-0016: árvore de roteiros (por cena). Usa as MESMAS funções de seleção do motor,
 // então o que a árvore mostra é o que o jogo pode dizer; não há uma segunda cópia das regras.
 import { temParserCampo } from "./campos";
-import { MAX_RAIVA, prefixosDeRepeticao, respostaApropriada } from "./humor";
+import { falasDeRepeticao, MAX_RAIVA, respostaApropriada } from "./humor";
 import { linhasDoTom, type Reading, type Scene, type Tom } from "./scene";
 
 export const TONS: readonly Tom[] = ["normal", "passivo-agressivo"];
@@ -16,12 +16,6 @@ export type Ramo = {
   /** Todas as falas que o motor pode dizer neste ramo. */
   falas: string[];
 };
-
-function falasDeRepeticao(scene: Scene, nivel: number, tom: Tom): string[] {
-  const prefixos = prefixosDeRepeticao(scene, nivel, tom);
-  if (prefixos.length === 0) return [scene.abertura];
-  return scene.campo ? [...prefixos] : prefixos.map((p) => `${p} ${scene.abertura}`);
-}
 
 export function mapearCena(scene: Scene): Ramo[] {
   const ramos: Ramo[] = [];
