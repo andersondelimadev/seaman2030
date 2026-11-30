@@ -30,6 +30,7 @@ Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É precis
    - A população nunca é negativa (`populacao >= 0`).
    - Sempre há **no máximo um interlocutor** (0 se extinta, 1 se ativa).
    - **Gestante não absorve de novo até parir.**
+   - **Membro morto nunca mantém `interlocutor = true` nem `gestacao` definida** (limpo na absorção, no parto e na morte por necessidade).
 
 ## Concessões
 
@@ -50,6 +51,7 @@ Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É precis
 - Sucessor precisa de falas próprias de transição (validadas pelo `Guard`).
 
 ## Pendências
+- Definir se `escolherInterlocutor` com um **interlocutor vivo já definido** deve **trocar à força** (comportamento atual do motor) ou **recusar**.
 - Definir **idade mínima (`X` horas reais)** para um filhote se tornar membro elegível à reprodução (**a definir**).
 - Decisão do dono para o **caso de 2 membros elegíveis**: **manter ou mudar** a consequência de o interlocutor virar obrigatoriamente absorvedor e morrer no parto.
 - Definir probabilidade/intervalo de reprodução por tick ou turno: **a definir (sugestão: 1 evento a cada X turnos/horas com semente fixa)**.
