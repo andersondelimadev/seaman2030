@@ -280,6 +280,44 @@ describe("servidor dev descartavel (ADR-0017)", () => {
     }
   });
 
+  it("/consentimento valida tipo booleano e sessao, isola sessoes e zera no /reset (T14)", async () => {
+    const app = criarApp({ hoje: () => HOJE_TESTE, rng: mulberry32(1) });
+
+    // valor nao booleano -> 400
+    for (const invalido of ["sim", 1, null, undefined]) {
+      const r = await reqJson(app.handler, "POST", "/consentimento", {
+        sessao: "c1",
+        consentimentoSensivel: invalido,
+      });
+      expect(r.status).toBe(400);
+    }
+
+    // sessao vazia ou > 80 chars -> 400
+    for (const sessaoRuim of ["", "   ", "a".repeat(81)]) {
+      const r = await reqJson(app.handler, "POST", "/consentimento", {
+        sessao: sessaoRuim,
+        consentimentoSensivel: true,
+      });
+      expect(r.status).toBe(400);
+    }
+
+    // consentimento numa sessao NAO vale em outra
+    const ok = await reqJson(app.handler, "POST", "/consentimento", {
+      sessao: "c-sim",
+      consentimentoSensivel: true,
+    });
+    expect(ok.status).toBe(200);
+    const abSim = await reqJson(app.handler, "GET", "/abertura?sessao=c-sim");
+    const abNao = await reqJson(app.handler, "GET", "/abertura?sessao=c-nao");
+    expect(abSim.json.consentimentoSensivel).toBe(true);
+    expect(abNao.json.consentimentoSensivel).toBe(false);
+
+    // /reset zera o consentimento
+    await reqJson(app.handler, "POST", "/reset", { sessao: "c-sim" });
+    const abReset = await reqJson(app.handler, "GET", "/abertura?sessao=c-sim");
+    expect(abReset.json.consentimentoSensivel).toBe(false);
+  });
+
   it("index.html avisa sobre servico externo e aborta SpeechRecognition em cena sensivel sem consentimento", async () => {
     const html = readFileSync(new URL("../src/dev/index.html", import.meta.url), "utf8");
     expect(html).toMatch(/servi[cç]o externo/i);

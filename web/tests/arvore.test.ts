@@ -142,9 +142,26 @@ describe("cenas de campo em lacunas e mapearCena (T6)", () => {
     expect(semParser).toContain("campo sem parser: cpf");
   });
 
-  it("mapearCena mapeia avanco e 3 niveis de repeticao em cena de campo", () => {
-    const ramos = mapearCena(cenaCampoValida);
-    expect(ramos.filter((r) => r.resultado === "avanca")).toHaveLength(2);
-    expect(ramos.filter((r) => r.resultado === "repete")).toHaveLength(6);
+  it("mapearCena mapeia avanco e 3 niveis de repeticao em cena de campo com texto exato", () => {
+    const cenaCompleta: Scene = {
+      ...cenaCampoValida,
+      semDado: ["Sem dado."],
+      pulou: ["Pulou."],
+    };
+    const ramos = mapearCena(cenaCompleta);
+    const avancos = ramos.filter((r) => r.resultado === "avanca");
+    const repetes = ramos.filter((r) => r.resultado === "repete");
+    expect(avancos).toHaveLength(2);
+    expect(repetes).toHaveLength(6);
+
+    for (const a of avancos) {
+      expect(a.falas).toEqual(["Anotado.", "Sem dado.", "Pulou."]);
+    }
+    const rN1 = repetes.find((r) => r.tom === "normal" && r.nivel === 1)!;
+    expect(rN1.falas).toEqual(["N1"]);
+
+    // sem confirmacoes, cai na neutra
+    const semConf = mapearCena({ ...cenaCampoValida, confirmacoes: undefined });
+    expect(semConf.find((r) => r.resultado === "avanca")!.falas).toEqual(["Certo."]);
   });
 });
