@@ -41,6 +41,7 @@ LLM real, prompt de persona em uso, caderninho de fatos, os 22 dias de jogo comp
 4. **Fatia 0d — Laboratório e Dia 1 de jogo:** máquina de estados pura da criação (gramado/umidade discretos, ovo, salamandra, nascimento dos Dogman, ADR-0021).
 5. **Fatia 0e — Tailson assistente e mistério:** menu inicial (boas-vindas/agradecimento), dicas por tabela conforme o estado e tabela de pistas de mistério por dia (ADR-0021).
 6. **Fatia 0f — Persistência e autenticação:** Next.js, login Google, consentimento com versão/data, porta `Repositorio` com versão otimista, bloqueio de menor só por sinal e adaptador Supabase com RLS (ADR-0004, ADR-0005, ADR-0023).
+7. **Fatia 0g — Configuração única e painel de debug (ADR-0024):** `domain/config.ts` (`ConfigJogo`, `validarConfig`, `aplicarConfig`) e rotas dev (`GET /debug/estado`, `POST /debug/config`, `POST /debug/relogio`) atrás de flag explícita. Critério de pronto: `validarConfig` e `aplicarConfig` testados por propriedade (`fast-check`); rotas de debug desligadas sem flag (respondem `404`); relógio injetável nos testes.
 
 ## Estrutura prevista
 ```
