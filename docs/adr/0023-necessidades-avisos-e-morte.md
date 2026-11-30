@@ -14,16 +14,17 @@ O cuidado real com o ambiente e com os Dogman precisa gerar estado físico, avis
    - **Comida:** falta vira **fome**. **Mata.**
 2. **Avisos, limiares e prioridade de tom:**
    - Cada necessidade tem **3 níveis de aviso** mais um **estado crítico**, com falas por nível e por tom (`normal` e `passivo-agressivo`, ADR-0015).
-   - Os limiares (**a definir, sugestão: `60% / 35% / 15% / 0%`**) são **frações do tempo restante até o limite letal**.
+   - Os limiares (**a definir, sugestão: `60% / 35% / 15% / 0%`**) são **frações do tempo restante até o limite letal**. O **crítico dispara quando a necessidade chega ao limite letal (`0%`)**.
    - **Prioridade de tom:** aviso de morte vence estado físico, que vence rancor (`aviso de morte > estado físico > rancor`).
 3. **Escala em dias, definição de "visto" e condições para morte:**
    - O tempo das necessidades corre em **escala de dias** pelo **relógio real do servidor** (nunca `Date` dentro de `domain/`), **com ou sem o jogador** (como animais, o bicho se adapta ao passar do tempo).
-   - **Definição de "visto":** um nível de aviso conta como visto quando foi **entregue e salvo** (autosave por minuto, na mesma gravação do contador), contado por **nível distinto** (repetições do mesmo nível não somam contagem extra).
-   - A **morte** exige **três condições juntas**:
+   - **Definição de "visto":** um nível de aviso conta como visto **somente** se foi **entregue, salvo (autosave por minuto, na mesma gravação do contador) E houve atividade do jogador** (clique, fala ou foco da aba) numa janela curta em torno da entrega (**valor inicial, ajustável: `5 min`**), contado por **nível distinto** (repetições do mesmo nível não somam contagem extra).
+   - **Aba aberta sem atividade NÃO conta** como visto; nível entregue sem presença fica pendente e é **re-entregue na próxima atividade** (caso **"aba esquecida a noite toda"**: o jogador não morre dormindo com a aba aberta parada).
+   - A **morte** exige **três condições juntas** — onde **(a)** e **(b)** não se anulam (**`(a)`** permite o crítico e **`(b)`** exige que o jogador o veja):
      - **(a)** necessidade letal sem atendimento por `X` tempo (**valores iniciais, ajustáveis:** sede `48 h`, fome `120 h`);
      - **(b)** nível **crítico** visto;
      - **(c)** **carência** desde que o crítico foi visto (**valor inicial, ajustável: `6 h`**).
-   - **Caso de retorno após dias fora:** quando o jogador volta depois de dias e vê todos os níveis de uma vez, a carência **(c)** passa a valer a partir daquele momento — o Dogman não morre instantaneamente ao abrir o jogo.
+   - **Caso de retorno após dias fora:** quando o jogador volta depois de dias e vê todos os níveis de uma vez com atividade, a carência **(c)** passa a valer a partir daquele momento — o Dogman não morre instantaneamente ao abrir o jogo.
 4. **Concorrência e persistência (`Repositorio`):**
    - **Número de versão otimista** no estado salvo para proteger contra duas abas ou dois aparelhos simultâneos.
    - **Porta de persistência (`Repositorio`)** no domínio/aplicação, com **versão falsa em memória nos testes** e adaptador **Supabase** na `infra/` (ver ADR-0004 e ADR-0005).
@@ -33,8 +34,9 @@ O cuidado real com o ambiente e com os Dogman precisa gerar estado físico, avis
 
 | Ganhamos | Pagamos |
 |---|---|
+| Proteção contra morte com ninguém olhando (ex.: aba esquecida a noite toda) | Sinal de presença vem do cliente (pode ser forjado: risco aceito, afeta só o próprio jogo) |
 | Morte justa com carência após o crítico ser visto (sem morte instantânea ao voltar) | Jogador que some vê o bicho piorar ao voltar sem poder reagir de imediato |
-| Contagem por nível distinto evita morte por repetição do mesmo aviso | Mais estado persistido (níveis vistos distintos e timestamp do crítico visto) |
+| Contagem por nível distinto evita morte por repetição do mesmo aviso | Mais estado persistido (níveis vistos distintos, pendências e timestamp do crítico visto) |
 | Versão otimista evita sobrescrita silenciosa entre abas/aparelhos | Cliente precisa tratar conflito de versão (recarregar estado) |
 | Porta `Repositorio` permite testar tudo sem banco real | Mais uma interface de porta + adaptador para manter |
 | Privacidade estrita: menor bloqueado não deixa data no banco | Não dá para auditar a idade declarada depois |
@@ -45,9 +47,10 @@ O cuidado real com o ambiente e com os Dogman precisa gerar estado físico, avis
 - `Guard` valida também as falas de aviso por nível/tom.
 
 ## Pendências
+- Definir **como o servidor valida presença sem confiar cegamente no cliente**.
 - Definir **gestante que morre de sede/fome antes do parto** (filhotes nascem ou se perdem; ver ADR-0022).
 - Definir **tabela de sinais de piora por tempo** (magro, fraco, falas).
 - **Notificação ao jogador ausente** (fora do escopo agora).
-- Validar **valores finais dos tempos** (atualmente iniciais ajustáveis: sede `48 h`, fome `120 h`, carência após crítico visto `6 h`).
+- Validar **valores finais dos tempos** (atualmente iniciais ajustáveis: sede `48 h`, fome `120 h`, janela de atividade `5 min`, carência após crítico visto `6 h`).
 - Confirmar limiares exatos dos 3 níveis e do crítico como frações do tempo restante até o limite letal: **a definir (sugestão: 60%, 35%, 15% e 0%)**.
 - Escrever falas de aviso por nível e por tom (passando pelo `Guard`).
