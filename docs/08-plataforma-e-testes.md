@@ -1,3 +1,5 @@
+> Aviso: este documento descreve o desenho ANTERIOR (21 dias, Dia 1 = ovo, finais não punitivos). O desenho vigente está nos ADRs 0021 a 0023 e em docs/dias/plano-22-dias.md. Onde houver conflito, valem os ADRs.
+
 # 08 — Plataforma e Plano de Testes
 
 Volta para [PLANNING.md](../PLANNING.md). Stack técnica em [04-arquitetura-tecnica.md](04-arquitetura-tecnica.md). Fases de produção em [05-roadmap-producao.md](05-roadmap-producao.md).
