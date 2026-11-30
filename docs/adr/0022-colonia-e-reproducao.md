@@ -10,7 +10,7 @@ Ao final do Dia 1 nascem vários Dogman formando uma colônia. É preciso defini
 1. **Colônia e interlocutor:**
    - Vários Dogman convivem no laboratório, todos com antena (órgão reprodutor representado de forma apenas sugerida).
    - **No máximo um** deles é o **interlocutor** (quem conversa com o jogador).
-   - **Escolha ao fim do Dia 1:** o interlocutor é **escolhido pelo jogador** ao fim do Dia 1, e a escolha vira fato guardado (decisão **revisável**).
+   - **Escolha ao fim do Dia 1:** o interlocutor é **escolhido pelo jogador** ao fim do Dia 1, e a escolha vira fato guardado (ADR-0003, ADR-0016).
 2. **Reprodução (duas mortes por ciclo, em dois momentos):**
    - Fica **desligada** no início e liga a partir do **Dia 3 — a definir (sugestão: Dia 3)**.
    - Ocorre em momentos aleatórios com **sorteio de semente fixa** (mesmo `Rng` determinístico do motor).
@@ -39,7 +39,6 @@ Ao final do Dia 1 nascem vários Dogman formando uma colônia. É preciso defini
 - Sucessor precisa de falas próprias de transição (validadas pelo `Guard`).
 
 ## Pendências
-- Confirmar se a escolha do interlocutor pelo jogador ao fim do Dia 1 permanece definitiva (decisão revisável).
 - Confirmar dia de ativação da reprodução: **a definir (sugestão: Dia 3)**.
 - Definir probabilidade/intervalo de reprodução por tick ou turno: **a definir (sugestão: 1 evento a cada X turnos/horas com semente fixa)**.
 - Definir quantos filhotes `N` nascem no parto da gestante: **a definir (sugestão: 2 ou 3)**.
