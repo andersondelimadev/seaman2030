@@ -154,6 +154,60 @@ describe("colonia.ts — elegibilidade, absorcao, gestacao, necessidade e sucess
     expect(c.membros.filter((m) => m.interlocutor).map((m) => m.id)).toEqual([1]);
   });
 
+  it("escolherInterlocutor com interlocutor vivo ja definido troca em silencio (comportamento atual)", () => {
+    let c = coloniaInicial(2, 0);
+    c = escolherInterlocutor(c, 1).colonia;
+
+    const troca = escolherInterlocutor(c, 2);
+    expect(troca.eventos).toEqual([{ tipo: "interlocutorEscolhido", membroId: 2 }]);
+    expect(troca.colonia.membros.find((m) => m.id === 1)?.interlocutor).toBe(false);
+    expect(troca.colonia.membros.find((m) => m.id === 2)?.interlocutor).toBe(true);
+  });
+
+  it("filhote nascido de parto nao e elegivel antes de X e passa a ser em X", () => {
+    const t0 = 0;
+    let c = coloniaInicial(2, t0);
+    c = escolherInterlocutor(c, 1).colonia;
+    const tAbs = CFG.elegibilidadeFilhoteMs;
+    const abs = tentarAbsorcao(c, { ...CFG, chancePorTick: 1 }, tAbs, 3, mulberry32(5));
+
+    const tParto = tAbs + CFG.gestacaoMs;
+    const parto = avancarGestacao(abs.colonia, CFG, tParto, mulberry32(5));
+    const evParto = parto.eventos.find((e) => e.tipo === "parto");
+    expect(evParto?.tipo).toBe("parto");
+    if (!evParto || evParto.tipo !== "parto") return;
+
+    const antesDeX = membrosElegiveis(parto.colonia, CFG, tParto + CFG.elegibilidadeFilhoteMs - 1);
+    for (const idFilhote of evParto.filhotesIds) {
+      expect(antesDeX.some((m) => m.id === idFilhote)).toBe(false);
+    }
+
+    const emX = membrosElegiveis(parto.colonia, CFG, tParto + CFG.elegibilidadeFilhoteMs);
+    for (const idFilhote of evParto.filhotesIds) {
+      expect(emX.some((m) => m.id === idFilhote)).toBe(true);
+    }
+  });
+
+  it("em N execucoes com semente fixa, o parto produz tanto 2 quanto 3 filhotes", () => {
+    const t0 = 0;
+    let c = coloniaInicial(2, t0);
+    c = escolherInterlocutor(c, 1).colonia;
+    const tAbs = CFG.elegibilidadeFilhoteMs;
+    const abs = tentarAbsorcao(c, { ...CFG, chancePorTick: 1 }, tAbs, 3, mulberry32(1));
+    const tamanhos = new Set<number>();
+
+    for (let seed = 1; seed <= 20; seed++) {
+      const parto = avancarGestacao(abs.colonia, CFG, tAbs + CFG.gestacaoMs, mulberry32(seed));
+      const evParto = parto.eventos.find((e) => e.tipo === "parto");
+      if (evParto && evParto.tipo === "parto") {
+        tamanhos.add(evParto.filhotesIds.length);
+      }
+    }
+
+    expect(tamanhos.has(2)).toBe(true);
+    expect(tamanhos.has(3)).toBe(true);
+  });
+
   it("determinismo: mesma semente produz exatamente o mesmo resultado e eventos", () => {
     const rodar = (seed: number) => {
       const rng = mulberry32(seed);
@@ -307,6 +361,14 @@ describe("propriedades de colonia.ts (fast-check, modelo independente)", () => {
               c.membros.filter((m) => m.vivo && m.gestacao !== undefined).map((m) => m.id),
             );
             expect(gestantesEstado).toEqual(gestantesModelo);
+
+            // Higiene de estado: membro morto nunca mantem interlocutor=true nem gestacao definida
+            for (const m of c.membros) {
+              if (!m.vivo) {
+                expect(m.interlocutor).toBe(false);
+                expect(m.gestacao).toBeUndefined();
+              }
+            }
           }
         },
       ),
