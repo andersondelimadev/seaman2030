@@ -1,3 +1,5 @@
+> Aviso: este documento descreve o desenho ANTERIOR (21 dias, Dia 1 = ovo, finais não punitivos). O desenho vigente está nos ADRs 0021 a 0023 e em docs/dias/plano-22-dias.md. Onde houver conflito, valem os ADRs.
+
 # 09 — Direção de Arte
 
 Volta para [PLANNING.md](../PLANNING.md). Storyboard das cutscenes em [03-storyboard-cutscenes.md](03-storyboard-cutscenes.md).
