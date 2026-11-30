@@ -1,3 +1,5 @@
+> Aviso: este documento descreve o desenho ANTERIOR (21 dias, Dia 1 = ovo, finais não punitivos). O desenho vigente está nos ADRs 0021 a 0023 e em docs/dias/plano-22-dias.md. Onde houver conflito, valem os ADRs.
+
 # 12 — Pipeline de Voz (captura e geração de fala)
 
 Volta para [PLANNING.md](../PLANNING.md). Complementa a seção de voz em [04-arquitetura-tecnica.md](04-arquitetura-tecnica.md#6-voz).
