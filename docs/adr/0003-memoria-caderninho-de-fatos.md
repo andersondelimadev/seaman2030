@@ -13,8 +13,8 @@ Caderninho de **fatos estruturados** por jogador: `{tipo, tópico, valor, dia, o
 - **Tópicos são dados, não código.** As conversas filosóficas serão definidas ao longo do projeto; o esquema aceita um campo `tópico` livre, e adicionar um tópico novo não exige mudar o motor.
 
 ## Alternativas descartadas
-- Só histórico de mensagens (esquece o Dia 1 no Dia 9).
-- Busca por similaridade com embeddings (exagero para uma campanha de 21 dias).
+- Só histórico de mensagens (esquece o Dia 1 de jogo no Dia 9 de jogo).
+- Busca por similaridade com embeddings (exagero para uma campanha de 21 dias de jogo).
 
 ## Consequências
 - Precisa de uma guarda contra fatos inventados pela LLM.
