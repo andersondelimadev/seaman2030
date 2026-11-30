@@ -18,9 +18,9 @@ O cuidado real com o ambiente e com os Dogman precisa gerar estado físico, avis
 3. **Tick, salvamento e morte justa:**
    - **Tick de 1 minuto** e **salvamento por minuto**, usando o **relógio do servidor** (nunca `Date` dentro de `domain/`).
    - **Aviso entregue = registrado no estado salvo, na MESMA gravação do contador** (atomicidade entre entrega e contagem).
-   - **"Jogador presente" = atividade recente** (clique ou fala numa janela a definir, sugestão: 5 minutos). Aba aberta sem atividade **não** conta como presença.
-   - **Intervalo mínimo entre avisos:** a definir (sugestão: 5 minutos de presença); **carência ao voltar** antes do primeiro aviso após ausência: a definir.
-   - **Morte** exige `N` avisos registrados em sessão com o jogador presente — **a definir (sugestão: N = 3 avisos no estado crítico)**.
+   - **"Jogador presente" = atividade recente** (clique ou fala na janela configurável; **valor inicial, ajustável: 5 minutos**). Aba aberta sem atividade **não** conta como presença.
+   - **Intervalo mínimo entre avisos:** **valor inicial, ajustável: 5 minutos** de presença; **carência ao voltar** antes do primeiro aviso após ausência: a definir.
+   - **Morte** exige `N` avisos registrados em sessão com o jogador presente — **valor inicial, ajustável: 3 avisos** no estado crítico.
    - **Tempo fora do jogo:** ao voltar, recalcula as necessidades até o estado crítico, mas **nunca mata** e **nunca conta aviso** offline.
 4. **Concorrência e persistência (`Repositorio`):**
    - **Número de versão otimista** no estado salvo para proteger contra duas abas ou dois aparelhos simultâneos.
@@ -42,9 +42,7 @@ O cuidado real com o ambiente e com os Dogman precisa gerar estado físico, avis
 - `Guard` valida também as falas de aviso por nível/tom.
 
 ## Pendências
-- Definir janela de atividade recente que caracteriza "jogador presente": **a definir (sugestão: 5 minutos)**.
-- Definir intervalo mínimo entre avisos (**a definir, sugestão: 5 minutos de presença**) e tempo de carência ao voltar após ausência (**a definir**).
-- Definir valor exato de `N` (avisos presenciais para morte): **a definir (sugestão: 3)**.
+- Validar após testes de jogo os **valores iniciais, ajustáveis** (janela de presença: 5 minutos; intervalo entre avisos: 5 minutos; avisos presenciais para morte: 3) e definir tempo de carência ao voltar após ausência (**a definir**).
 - Definir taxas de decaimento por minuto para luz, gramado, água e comida: **a definir (sugestão: calibrar após testes de jogo)**.
 - Definir limiares exatos dos 3 níveis e do estado crítico: **a definir (sugestão: 60%, 35%, 15% e 0%/crítico)**.
 - Escrever falas de aviso por nível e por tom (passando pelo `Guard`).
