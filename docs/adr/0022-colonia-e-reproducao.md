@@ -4,7 +4,7 @@
 - **Decidido por:** Anderson (dono do produto)
 
 ## Contexto
-Ao final do Dia 1 nascem vários Dogman formando uma colônia. É preciso definir como o interlocutor da conversa é escolhido, quando a reprodução acontece e o que ocorre quando um membro ou toda a colônia morre.
+Ao final do Dia 1 nascem vários Dogman formando uma colônia. É preciso definir quando a reprodução acontece e o que ocorre quando um membro ou toda a colônia morre.
 
 ## Decisão
 1. **Colônia e interlocutor:**
@@ -39,6 +39,10 @@ Ao final do Dia 1 nascem vários Dogman formando uma colônia. É preciso defini
 - Sucessor precisa de falas próprias de transição (validadas pelo `Guard`).
 
 ## Pendências
+- Definir **duração da gestação** (**a definir**).
+- Definir **como se escolhem absorvido e absorvedor** (**a definir, sugestão: sorteio com `Rng` injetado**).
+- Definir se o **sucessor** é sorteado ou escolhido pelo jogador (**a definir**).
+- Definir **interação gestante × morte por necessidade** (filhotes nascem ou se perdem; ver ADR-0023).
 - Confirmar dia de ativação da reprodução: **a definir (sugestão: Dia 3)**.
 - Definir probabilidade/intervalo de reprodução por tick ou turno: **a definir (sugestão: 1 evento a cada X turnos/horas com semente fixa)**.
 - Definir quantos filhotes `N` nascem no parto da gestante: **a definir (sugestão: 2 ou 3)**.
