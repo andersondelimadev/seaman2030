@@ -1,6 +1,6 @@
 # HANDOFF — seaman2030 (passagem para a próxima IA)
 
-Atualizado em 2026-11-28. Leia este arquivo inteiro antes de qualquer ação.
+Atualizado em 2026-11-30 (fim do dia). A seção 11 tem o estado de hoje; as demais foram corrigidas onde estavam velhas. Leia este arquivo inteiro antes de qualquer ação.
 
 ## 1. Quem é o dono e como trabalhar com ele
 - **Anderson**, estudante de Ciência da Computação (UNIFOR, Fortaleza). Ele é o **revisor e dono do produto**. A IA escreve o código; ele decide e revisa.
@@ -15,10 +15,10 @@ Atualizado em 2026-11-28. Leia este arquivo inteiro antes de qualquer ação.
 - Idioma: português do Brasil.
 
 ## 2. O projeto
-Releitura moderna do conceito **Seaman**: um bicho rabugento que conversa com o jogador, lembra dele e reflete o cuidado real dele com trabalho e saúde, numa campanha fechada de **21 dias**.
+Releitura moderna do conceito **Seaman**: um bicho rabugento que conversa com o jogador, lembra dele e reflete o cuidado real dele com trabalho e saúde, numa campanha fechada de **22 dias de jogo** (Dia 1 = criação no laboratório; Dias 2–22 = temas; ver ADR-0021 e `docs/dias/plano-22-dias.md`). Os documentos `docs/01` a `docs/15` descrevem o desenho ANTERIOR (21 dias, Dia 1 = ovo) e têm aviso no topo; onde houver conflito, valem os ADRs.
 
 - Repositório: `github.com/andersondelimadev/seaman2030`
-- Pasta local (Windows): `D:\UNIFOR\Clones Github\seaman2030` (branch `main`, clone limpo de HEAD `1fb6c2c`).
+- Pasta local (Windows): `D:\UNIFOR\Clones Github\seaman2030` (branch `main`; remoto sincronizado até `f2ad8c2`, ver seção 11).
 - Conteúdo anterior do repositório: `PLANNING.md`, `docs/`, `prototype-fase1/` (motor em Node: `engine.js`, `state.js`, `classify.js`, `rules.js`, `script.js`, `index.js`) e `prototype-fase2/` (Express + Web Speech API).
 
 ## 3. Decisões fechadas (detalhe nos ADRs em `docs/adr/`)
@@ -44,9 +44,9 @@ Releitura moderna do conceito **Seaman**: um bicho rabugento que conversa com o 
 | 0018 | **Famosos por data**: tabela estática `MM-DD` sem rede em jogo, frase montada por código, só dia e mês, nunca para menor |
 | 0019 | **Signos e conexões**: faixas padrão (`29/02` = Peixes), precedência `opostos > mesmo-elemento > combinam > atrito`, cena condicional `nascimento-conjuge` |
 | 0020 | **Fronteiras dos módulos**: `domain` (puro) ← `brain` (falas/roteiro) ← `chat` (orquestração) ← `dev/` (composição descartável); sem ciclos em `domain/` |
-| 0021 | **Laboratório, estágios e Tailson**: Dia 1 = criação (gramado/umidade, ovo, salamandra, nascimento dos Dogman; cadastro passa para Dia 2); Tailson no menu e assistente por tabela (sem LLM); pistas de mistério por dia |
-| 0022 | **Colônia e reprodução**: múltiplos Dogman, no máximo 1 interlocutor; reprodução a partir do Dia 3 (a definir) com morte de quem pare; sucessor herda ficha/fatos sem humor/rancor; extinção gera novo ovo mantendo ficha |
-| 0023 | **Necessidades, avisos e morte**: luz (medo) e gramado (desconforto) não matam; água (sede) e comida (fome) matam após `N` avisos presenciais salvos; tick/save 1 min; versão otimista; porta `Repositorio`; bloqueio de menor só por sinal |
+| 0021 | **Laboratório, estágios e Tailson**: Dia 1 **de jogo** = criação (gramado/umidade, ovo, salamandra, nascimento dos Dogman); cadastro passa para o Dia 2 de jogo; Tailson no menu e assistente por tabela (sem LLM); pistas de mistério por dia de jogo. Glossário: **dia de jogo** (capítulo da campanha) vs **tempo real** (relógio do servidor injetado) |
+| 0022 | **Colônia e reprodução**: vários Dogman, no máximo 1 interlocutor (escolhido pelo jogador ao fim do Dia 1 de jogo; sucessor também escolhido por ele). Reprodução em DOIS momentos com DUAS mortes por ciclo: absorção pela antena (o absorvido morre; o absorvedor vira gestante) e parto (a gestante morre; nascem 2 ou 3). Gestação 24 h reais; gestante morta por necessidade perde os filhotes; reprodução desde o Dia 3 de jogo. **Em revisão:** interlocutor FORA da reprodução (ver seção 11) |
+| 0023 | **Necessidades, avisos e morte**: luz (medo) e gramado (desconforto) não matam; água e comida matam. Tempo em **dias reais** (relógio do servidor), com ou sem o jogador. Morte exige: (a) necessidade letal sem atendimento por X (sede 48 h, fome 120 h); (b) nível **crítico visto** (entregue, salvo e com **atividade do jogador** na janela de 5 min; contado por nível distinto); (c) **carência** de 6 h depois do crítico visto. Autosave 1 min; versão otimista; porta `Repositorio`; bloqueio de menor só por sinal (contornável: risco aceito) |
 
 Stack: Next.js (TypeScript estrito) em `web/`, Vercel, Supabase. Regra de dependência: `domain/` não importa `infra/`. Interface `Brain` com `ScriptedBrain` e `LlmBrain` (fallback roteirizado). Um `Guard` valida falas e fatos da LLM.
 
@@ -60,14 +60,14 @@ Stack: Next.js (TypeScript estrito) em `web/`, Vercel, Supabase. Regra de depend
 - `docs/dias/plano-22-dias.md`: rascunho dos 22 dias da campanha (Dia 1 criação; Dias 2–22 temas; sensíveis 13, 14 e 15).
 - `web/public/stages/`: `ovo`, `larval`, `juvenil`, `quase-adulto` em SVG e PNG. Arte simples, original, feita para validar a interface; vale trocar por ilustração profissional antes de divulgar.
 - `docs/HANDOFF.md`: este arquivo.
-- **Commits locais existem; falta apenas o `git push`** (não enviar sem o Anderson pedir).
+- **Remoto no GitHub sincronizado até `f2ad8c2`** (push feito em 2026-11-30 a pedido do Anderson, pelo caminho do bundle, seção 8). Commits posteriores ficam só locais até ele pedir novo push. Nunca fazer push sem pedido explícito.
 - **Plano da Fatia 0 aprovado pelo Anderson em 2026-11-28 ("por ora").**
 - `web/` tem o **miolo puro** (passo 1 da Fatia 0), em TypeScript estrito:
-  - `src/domain/`: `arvore.ts`, `campos.ts` (com `DonoCampo`), `data.ts`, `famosos.ts` (ADR-0018), `humor.ts` (ADR-0014/0015), `input.ts`, `reader.ts`, `rng.ts`, `scene.ts` (`condicao`, `validarRoteiro`, `proximaCena`), `signos.ts` (ADR-0019), `payload.ts`, `patterns.ts`, `guard.ts`.
+  - `src/domain/`: `arvore.ts`, `campos.ts` (com `DonoCampo`), `data.ts`, `famosos.ts` (ADR-0018), `humor.ts` (ADR-0014/0015), `input.ts`, `reader.ts`, `rng.ts`, `scene.ts` (`condicao`, `validarRoteiro`, `proximaCena`), `signos.ts` (ADR-0019), `vida.ts` (ADR-0023), `colonia.ts` (ADR-0022), `payload.ts`, `patterns.ts`, `guard.ts`.
   - `src/brain/`: `Brain`, `ScriptedBrain`, `FallbackBrain`, `scenes/exemplo-trabalho.ts`, `scenes/dia1-cadastro.ts` (6 cenas com `ID_CAMPO` e `nascimento-conjuge` condicional), `scenes/falas-famosos.ts`, `scenes/falas-signos.ts`.
   - `src/chat/`: `handleTurn.ts` (126 linhas) e `complementos.ts` (signo, famoso por injeção, trio após `nascimento-mae`).
   - `src/dev/`: servidor local descartável em `127.0.0.1:3030` (`server.ts` + `index.html`, ADR-0017).
-  - `tests/`: **380 testes** em 18 arquivos. Mutação manual: **80 de 80** anteriores + **42 de 42** do cadastro + mutantes de T6, T7, T8, T9, T10, T11, T12 e T14. CI em `.github/workflows/ci.yml`. Rodar testes: `cd web && npm install && npm test`. Rodar protótipo local no navegador (ADR-0017): `cd web && npm install && npm run dev` → `http://127.0.0.1:3030`.
+  - `tests/`: **406 testes** em 20 arquivos (`vida.test.ts` e `colonia.test.ts` entraram em T20 e T23). Mutação manual: **80 de 80** anteriores + **42 de 42** do cadastro + mutantes de T6, T7, T8, T9, T10, T11, T12, T14, T20 (vida) e T23 (colônia); o revisor planta mutantes próprios além dos do agente. CI em `.github/workflows/ci.yml`. Rodar testes: `cd web && npm install && npm test`. Rodar protótipo local no navegador (ADR-0017): `cd web && npm install && npm run dev` → `http://127.0.0.1:3030`.
 - **Ainda não existe:** Next.js, login, consentimento, Supabase/RLS (passo 2; testes 1 e 2 do plano dependem disso), interface, LLM real.
 - Regra de ouro dos testes: todo teste de proteção só vale depois de ser validado quebrando a proteção (mutação).
 
@@ -92,10 +92,11 @@ Login Google, consentimento, apelido, chat com a imagem `ovo`, respostas do `Scr
     - Evitar repetir `abertura` inteira quando a dica de formato já está em `repete` (decisão pendente de aprovação).
     - `web/src/data/famosos.json`: tabela com 20 dias, fatos a conferir pelo dono; 346 dias sem dado.
     - Fronteiras dos módulos formalizadas no ADR-0020 (T7, T8 e T9 concluídos em 2026-11-29).
-11. **Pendências de ADR-0021 a ADR-0023 (T15, 2026-11-30):**
-    - ADR-0021: definir nome definitivo para substituir "Dogman", tempo da salamandra, faixas de gramado/umidade, quantidade inicial de Dogman, tabela de pistas e falas do Tailson.
-    - ADR-0022: confirmar dia de início da reprodução (sugestão: Dia 3), frequência e número de filhotes, falas do sucessor.
-    - ADR-0023: definir `N` avisos presenciais para morte (sugestão: 3), taxas de decaimento/limiares, falas de aviso por nível/tom, implementar módulo de vida e porta `Repositorio` + Supabase.
+11. **Pendências dos ADRs 0021 a 0023 (atualizado em 2026-11-30):**
+    - ADR-0021: nome definitivo para substituir "Dogman", tempo da salamandra, faixas de gramado/umidade, quantidade inicial de Dogman (sugestão 3 a 5), tabela de pistas e falas do Tailson.
+    - ADR-0022: ritmo da reprodução (ver seção 11, item sobre `chancePorTick`), `X` horas para o filhote ser elegível (suposição 12 h), falas do sucessor, o que fazer em `escolherInterlocutor` com interlocutor vivo (trocar à força hoje).
+    - ADR-0023: tabela de sinais de piora por tempo (magro, fraco, falas), falas de aviso por nível e tom (passando pelo `Guard`), como o servidor valida presença sem confiar no cliente, notificação ao jogador ausente (fora do escopo), `Repositorio` + Supabase, camada `infra/` ainda não existe na regra de módulos (ADR-0020 e `architecture.test.ts`).
+    - Os números iniciais foram **aprovados pelo Anderson como valores provisórios** (2026-11-30); ele quer ajustá-los depois por uma função de debug (seção 11).
 
 ## 7. Bugs conhecidos do protótipo antigo (`prototype-fase1`, não corrigidos)
 - Clone novo quebra com `ENOENT` em `data/game-state.json` (falta criar a pasta `data`).
@@ -111,6 +112,8 @@ Login Google, consentimento, apelido, chat com a imagem `ovo`, respostas do `Scr
 - Leituras de git: `git --no-optional-locks` e `-c core.fileMode=false`. O git mostra 36 arquivos "modificados" só por mudança de modo (100644 para 100755) causada pela montagem; sem diferença de conteúdo. Não "consertar" com `git config` enquanto a exclusão estiver desligada.
 - A pasta `seaman2030_clone-falhou_pode-apagar` (mesma pasta pai) é um clone parcial que falhou; o Anderson deve apagá-la. Não mexer nos outros repositórios da pasta (ClankWebGame, MarcaSync, YBY, fsw-foods etc.).
 - **Não usar zip** para entregar trabalho: ele pediu para salvar direto na pasta.
+- **Push (só quando o Anderson pedir):** `git push` pelo dispositivo é bloqueado. Caminho que funciona: `git bundle create <pasta-conectada>/.claude-tmp-x.bundle 851d233..main` (ou o último commit do remoto), trazer com `device_stage_files`, fazer `git fetch <bundle> main:refs/remotes/bundle/main` e `git merge --ff-only` no clone da nuvem (`add_repo` com acesso de push), conferir `git rev-parse HEAD` (mesmos códigos) e `git -c push.negotiate=true push origin main`. Staging recusa arquivo "hardlinked" (nlink > 1): copiar com `cp --reflink=never` funcionou; `cat >`, `dd` e Python nem sempre. Apagar os temporários depois (exclusão precisa de `device_request_delete_permission`). Antes de enviar, varrer segredos, `.env`, `.bat` e dados pessoais (o repositório é público).
+- **Revisão de código sem sujar o disco:** `git archive HEAD | tar -x -C $HOME/revNN`, copiar um `node_modules` já instalado na VM (o do disco é de Windows), rodar `typecheck` e `vitest` lá, plantar mutantes por script Python e conferir o `md5` do arquivo restaurado contra `git show HEAD:arquivo`.
 - O `WebFetch` é bloqueado pelo robots.txt do GitHub; foi usado o navegador do usuário (Claude in Chrome) para ler o repositório. O Figma `generate_diagram` exige que o usuário escolha um plano num widget; os diagramas foram explicados em texto.
 
 ## 9. Material de referência sobre o Seaman original
@@ -121,10 +124,28 @@ Não há roteiro oficial completo público. Para estudar **estrutura de temas**,
 - Regra: não copiar nem parafrasear de perto as falas; o roteiro do projeto é original.
 
 ## 9b. Como trabalhamos agora (desde 2026-11-29)
-**Claude planeja e revisa; o Antigravity escreve o código; o Anderson aprova.** Cada tarefa tem uma especificação em `docs/tarefas/` (testes primeiro, mutantes a plantar, critério de pronto) e o agente de código segue `AGENTS.md`. Tarefa concluída: `docs/tarefas/dia1-cadastro.md` (ADR-0016, T1–T5). Claude revisa o resultado a partir da seção `## Resultado`.
+**Claude planeja e revisa; o Antigravity escreve o código; o Anderson aprova.** Cada tarefa tem uma especificação em `docs/tarefas/` (testes primeiro, mutantes a plantar, critério de pronto) e o agente de código segue `AGENTS.md`. Tarefa concluída: `docs/tarefas/dia1-cadastro.md` (ADR-0016, T1–T5). As tarefas T6 a T23.1 foram passadas por prompt na conversa e não estão em `docs/tarefas/`; o histórico delas está nos commits (`T12`, `T14`, `T20`, `T23`...). Claude revisa o resultado a partir da seção `## Resultado`.
 
 ## 10. Próximo passo sugerido
-1. Combinado com o Anderson: **conversar as concessões (prós e contras de cada decisão) e fazer o passo 2** (Next.js, login Google, consentimento, apelido, `profiles` com RLS, testes 1 e 2). Ele quer usar o jogo para **estudar fundamentos de arquitetura**: explicar sempre os prós e contras e registrar nos ADRs, sem encher de perguntas.
-2. O Anderson precisa criar o projeto Supabase e o OAuth do Google; guiá-lo com o porquê de cada configuração.
-3. O critério de sucesso da Fatia 0 (dele, por escrito) segue em aberto.
-4. Escrever o Dia 1 como cena no formato do ADR-0010 e testar com semente fixa.
+1. **T24 (em preparo, depende do OK do Anderson):** configuração única do jogo, função de debug e ritmo da reprodução (seção 11). Começa por documentação (ADR-0024) e só depois código.
+2. Depois: módulo de laboratório/Dia 1 de jogo (máquina de estados pura, ADR-0021), Tailson por tabela, escolha do interlocutor e sucessão (cena), integração de `vida` + `colonia` no servidor dev.
+3. Mais adiante (continua valendo): passo 2 da Fatia 0 (Next.js, login Google, consentimento, apelido, `profiles` com RLS). O Anderson precisa criar o projeto Supabase e o OAuth do Google; guiá-lo com o porquê de cada configuração. O critério de sucesso da Fatia 0 (dele, por escrito) segue em aberto.
+4. Ele usa o projeto para **estudar arquitetura**: explicar sempre o que se ganha e o que se paga, registrar nos ADRs, sem encher de perguntas.
+
+## 11. Estado em 2026-11-30 (fim do dia)
+**Entregue hoje (T16 a T23.1):** correções dos ADRs 0020 a 0023; glossário dia de jogo vs tempo real e `Dia N de jogo` em todos os ADRs e no plano; aviso de desenho anterior em `docs/01` a `docs/15`; módulos puros `domain/vida.ts` (necessidades, avisos e morte justa) e `domain/colonia.ts` (absorção, gestação, parto, interlocutor, sucessão); 406 testes; push do remoto até `f2ad8c2` (81 commits sobre `851d233`). Commits locais depois do push: `8b47f28` e `fb98b34` (T23.1), mais o desta atualização do HANDOFF.
+
+**Decisões do Anderson hoje:** (1) reprodução em dois momentos com duas mortes por ciclo; (2) o jogador escolhe o interlocutor ao fim do Dia 1 e o sucessor; (3) necessidades correm em dias reais, com ou sem o jogador; (4) os números iniciais abaixo ficam como **provisórios**; ele quer ajustá-los depois por uma **função de debug** que mostre os parâmetros do Dogman; (5) no Seaman original a reprodução é um evento de fundo, quase ignorado: um terceiro conversa com o jogador enquanto um absorve outro.
+
+**Números provisórios aprovados:** gestação 24 h; sede letal 48 h; fome letal 120 h; carência após o crítico visto 6 h; janela de presença 5 min; limiares de aviso 60/35/15/0 % do tempo restante; filhote elegível após 12 h (suposição); filhotes 2 ou 3; reprodução desde o Dia 3 de jogo; luz e gramado 24 h (suposição, não letais).
+
+**Problemas conhecidos (não corrigidos):**
+- `chancePorTick = 0.25` com tick de 1 min faz a colônia absorver tudo nos primeiros ~10 min e parir junto 24 h depois (simulado com 5 membros, 3 sementes). Proposta (T24): um ciclo por vez (sem nova absorção enquanto houver gestante) e `intervaloMedioAbsorcaoMs` com `tickMs`, chance por tick = `tickMs / intervaloMedioAbsorcaoMs`.
+- A proteção do interlocutor ("não absorvido enquanto houver outro") vira armadilha com 2 membros: ele é forçado a absorvedor e morre no parto. Proposta em avaliação: **interlocutor fora da reprodução** (como no Seaman); sem dois não interlocutores elegíveis, não há reprodução. Como o Anderson não confirmou, o T24 trata isso como uma chave de configuração (`interlocutorParticipaDaReproducao`), padrão `false`, ajustável.
+- `escolherInterlocutor` troca em silêncio um interlocutor vivo (comportamento fixado por teste; decisão pendente).
+- `vida.ts` e `colonia.ts` não validam configuração (limite zero, limiares fora de ordem, `filhotesMin > filhotesMax`).
+- `tomFisico` só olha luz e gramado; sede e fome ainda não têm tom físico. `prioridadeDeTom` recebe `morteIminente` pronto, mas nada o calcula.
+- Nenhum módulo novo está integrado ao servidor dev ou ao chat.
+- `jogar.bat` e `testar.bat` seguem sem versionamento (decisão do dono: versionar ou ignorar).
+
+**Nota sobre a revisão:** os mutantes plantados pelo revisor já acharam 3 lacunas que os testes do agente não pegavam (carência reiniciando a cada visita, `atender` mantendo pendentes, filhote nascendo elegível). Manter a prática.
