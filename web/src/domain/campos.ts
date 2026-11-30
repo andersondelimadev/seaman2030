@@ -144,12 +144,23 @@ function lerPreferencia(tokens: string[], frase: string): LeituraCampo {
   return { ok: false };
 }
 
-export const PARSERS_CAMPO: ReadonlySet<TipoCampo> = new Set([
-  "data-completa",
-  "dia-mes",
-  "sim-nao",
-  "preferencia",
-]);
+type ParserCampo = (texto: string, tokens: string[], frase: string, hoje?: Hoje) => LeituraCampo;
+
+const PARSERS: Record<TipoCampo, ParserCampo> = {
+  "data-completa": (texto, _tokens, _frase, hoje) => {
+    if (!hoje) throw new Error("deps.hoje e obrigatorio para cena com campo data-completa");
+    const valor = parseDataCompleta(texto, hoje);
+    return valor ? { ok: true, valor } : { ok: false };
+  },
+  "dia-mes": (texto) => {
+    const valor = parseDiaMes(texto);
+    return valor ? { ok: true, valor } : { ok: false };
+  },
+  "sim-nao": (_texto, tokens) => lerSimNao(tokens),
+  preferencia: (_texto, tokens, frase) => lerPreferencia(tokens, frase),
+};
+
+export const PARSERS_CAMPO: ReadonlySet<TipoCampo> = new Set(Object.keys(PARSERS) as TipoCampo[]);
 
 export function temParserCampo(tipo: string): boolean {
   return PARSERS_CAMPO.has(tipo as TipoCampo);
@@ -171,19 +182,5 @@ export function lerCampo(campo: Campo, texto: string, hoje?: Hoje): LeituraCampo
     return campo.tipo === "dia-mes" ? { ok: true, valor: null, motivo: "desconhecido" } : { ok: false };
   }
 
-  switch (campo.tipo) {
-    case "data-completa": {
-      if (!hoje) throw new Error("deps.hoje e obrigatorio para cena com campo data-completa");
-      const valor = parseDataCompleta(texto, hoje);
-      return valor ? { ok: true, valor } : { ok: false };
-    }
-    case "dia-mes": {
-      const valor = parseDiaMes(texto);
-      return valor ? { ok: true, valor } : { ok: false };
-    }
-    case "sim-nao":
-      return lerSimNao(tokens);
-    case "preferencia":
-      return lerPreferencia(tokens, frase);
-  }
+  return PARSERS[campo.tipo](texto, tokens, frase, hoje);
 }
