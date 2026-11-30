@@ -1,0 +1,32 @@
+# ADR-0025 — Regra de observação (eventos só com presença)
+
+- **Status:** Aceito com pendências (2026-11-30)
+- **Decidido por:** Anderson (dono do produto)
+
+## Contexto
+Se absorções, partos ou mortes por necessidade ocorrerem enquanto o jogador está fora (ou dispararem todos juntos em lote ao voltar), o jogador perde o drama e recebe surpresas fora da tela. É preciso garantir que o jogador testemunhe os eventos que mudam a colônia.
+
+## Decisão
+1. **Eventos que mudam a população só são aplicados com o jogador presente:**
+   - Aplica-se a **absorção**, **parto** e **morte por necessidade**.
+   - A definição de **presença** é a mesma do ADR-0023 (atividade recente na janela configurada).
+2. **Pendentes na ausência, disparo um por vez após atraso curto:**
+   - Na ausência, o evento fica **pendente** (estado implícito: o relógio em tempo real já passou do instante previsto no ADR-0022 ou ADR-0023).
+   - Ao o jogador voltar e ficar presente, os eventos pendentes disparam **um por vez**, **nunca em rajada**, cada um depois de um **atraso aleatório curto de presença** (`atrasoEventoMinMs` a `atrasoEventoMaxMs`, inicial **`1 a 5 min` de presença**, **ajustável**, sorteado com `Rng` injetado).
+   - Para morte por necessidade, aplica-se também a graça de reação prevista no ADR-0023 (`gracaMorteMs`).
+
+## Concessões
+
+| Ganhamos | Pagamos |
+|---|---|
+| Eventos testemunhados (drama sem surpresa fora da tela) | A colônia não evolui (mortes, partos) enquanto o jogador estiver ausente |
+| Nenhuma lógica de catch-up em lote | Estado de evento pendente e atraso curto de presença para persistir e testar |
+
+## Consequências
+- Os módulos puros (`domain/colonia.ts`, `domain/vida.ts`) continuam determinísticos e recebem o relógio em tempo real e presença por parâmetro.
+- A camada de aplicação/integração aplica um evento pendente por vez após o atraso de presença sorteado.
+- Os parâmetros `atrasoEventoMinMs` e `atrasoEventoMaxMs` entram na configuração central (ADR-0024).
+
+## Pendências
+- Definir o que o Dogman diz quando cada evento acontece (falas passando pelo `Guard`).
+- Definir se há som ou animação ao fundo durante absorção, parto e morte.
