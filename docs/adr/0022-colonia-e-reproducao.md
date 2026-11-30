@@ -4,21 +4,24 @@
 - **Decidido por:** Anderson (dono do produto)
 
 ## Contexto
-Ao final do Dia 1 nascem vários Dogman formando uma colônia. É preciso definir quando a reprodução acontece e o que ocorre quando um membro ou toda a colônia morre.
+Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É preciso definir quando a reprodução acontece e o que ocorre quando um membro ou toda a colônia morre (ver glossário **Dia de jogo vs tempo real** no ADR-0021).
 
 ## Decisão
 1. **Colônia e interlocutor:**
    - Vários Dogman convivem no laboratório, todos com antena (órgão reprodutor representado de forma apenas sugerida).
    - **No máximo um** deles é o **interlocutor** (quem conversa com o jogador).
-   - **Escolha ao fim do Dia 1:** o interlocutor é **escolhido pelo jogador** ao fim do Dia 1, e a escolha vira fato guardado (ADR-0003, ADR-0016).
+   - **Escolha ao fim do Dia 1 de jogo:** o interlocutor é **escolhido pelo jogador** ao fim do Dia 1 de jogo, e a escolha vira fato guardado (ADR-0003, ADR-0016).
 2. **Reprodução (duas mortes por ciclo, em dois momentos):**
-   - Fica **desligada** no início e liga a partir do **Dia 3 — a definir (sugestão: Dia 3)**.
-   - Ocorre em momentos aleatórios com **sorteio de semente fixa** (mesmo `Rng` determinístico do motor).
+   - Fica **desligada** no início e liga a partir do **Dia 3 de jogo** (**inicial, ajustável**).
+   - Ocorre em momentos aleatórios com **sorteio de semente fixa** (mesmo `Rng` determinístico injetado no motor).
+   - **Escolha de absorvido e absorvedor:** por **sorteio com `Rng` injetado** (**inicial, ajustável**). O **interlocutor é protegido de ser absorvido** enquanto houver outro membro elegível (**decisão revisável do dono**, inicial, ajustável).
    - **Momento 1 — Absorção de nutrientes pela antena:** o **absorvido morre**; o absorvedor continua vivo e passa ao estado **gestante**.
-   - **Momento 2 — Parto:** a **gestante** (o absorvedor) **morre** e nascem `N` filhotes.
+   - **Duração da gestação:** **`24 h` reais** pelo relógio do servidor (**inicial, ajustável**).
+   - **Momento 2 — Parto:** ao fim da gestação, a **gestante** (o absorvedor) **morre** e nascem `N = 2` ou `3` filhotes, sorteado via `Rng` injetado (**inicial, ajustável**).
+   - **Gestante morta por necessidade antes do parto:** se a gestante morrer por sede ou fome (ADR-0023) antes de completar a gestação, **os filhotes se perdem** (**inicial, ajustável**).
 3. **Sucessão e extinção:**
-   - **Qualquer Dogman pode morrer** (absorvido ou gestante), inclusive o interlocutor.
-   - **Sucessor:** se o interlocutor morrer (absorvido ou gestante), outro Dogman da colônia assume como interlocutor; **herda a ficha e os fatos** (ADR-0003, ADR-0016), **não herda humor nem rancor** (ADR-0014/0015), e comenta o anterior na primeira fala.
+   - **Qualquer Dogman pode morrer** (gestante no parto, por necessidade, ou absorvido quando não for o interlocutor protegido).
+   - **Sucessor:** se o interlocutor morrer, o sucessor é **escolhido pelo jogador entre os sobreviventes** (**inicial, ajustável**) e a escolha **vira fato guardado** (ADR-0003, ADR-0016); o sucessor **herda a ficha e os fatos**, **não herda humor nem rancor** (ADR-0014/0015), e comenta o anterior na primeira fala.
    - **Colônia extinta:** nasce um **novo ovo**, reiniciando o ciclo **mantendo a ficha** do jogador.
 4. **Invariantes obrigatórias (testes de propriedade):**
    - A população nunca é negativa (`populacao >= 0`).
@@ -29,21 +32,19 @@ Ao final do Dia 1 nascem vários Dogman formando uma colônia. É preciso defini
 
 | Ganhamos | Pagamos |
 |---|---|
-| Colônia que se renova com custo real | Mais estados (gestante) e mais casos de teste |
-| Ciclo de vida e consequência real com sucessão contínua | Mais estado para persistir (membros, interlocutor, linhagem) |
+| Colônia que se renova com custo real e risco de perder a gestação por descuido | Mais estados (`gestante`, relógio real de `24 h`), acoplamento com necessidades e mais testes |
+| Interlocutor protegido contra absorção enquanto houver outro membro | Membros não interlocutores são absorvidos com mais frequência (regra especial no sorteio) |
+| Escolha do sucessor pelo jogador reforça vínculo e vira fato guardado | Exige tela/etapa de escolha antes de retomar a conversa quando o interlocutor morre |
+| Ciclo de vida e consequência real com sucessão contínua | Mais estado para persistir (membros, interlocutor, linhagem, fim da gestação) |
 | Memória do jogo preservada (ficha e fatos sobrevivem ao indivíduo) | Sucessor zera rancor, reduzindo punição acumulada entre gerações |
 | Regras verificáveis por testes de propriedade (`fast-check`) | Eventos aleatórios exigem cuidado na reprodução com semente fixa |
 
 ## Consequências
-- Novo módulo puro de colônia em `domain/`, separado do `Brain`.
+- Novo módulo puro de colônia em `domain/`, separado do `Brain`, recebendo `Rng` e relógio do servidor por parâmetro.
+- Interação explícita entre colônia e módulo de vida (`vida.ts`): morte por necessidade de uma gestante cancela a gestação e perde os filhotes.
+- Fluxo de escolha do interlocutor (ao fim do Dia 1 de jogo) e de escolha do sucessor (entre sobreviventes) grava fato estruturado na ficha.
 - Sucessor precisa de falas próprias de transição (validadas pelo `Guard`).
 
 ## Pendências
-- Definir **duração da gestação** (**a definir**).
-- Definir **como se escolhem absorvido e absorvedor** (**a definir, sugestão: sorteio com `Rng` injetado**).
-- Definir se o **sucessor** é sorteado ou escolhido pelo jogador (**a definir**).
-- Definir **interação gestante × morte por necessidade** (filhotes nascem ou se perdem; ver ADR-0023).
-- Confirmar dia de ativação da reprodução: **a definir (sugestão: Dia 3)**.
 - Definir probabilidade/intervalo de reprodução por tick ou turno: **a definir (sugestão: 1 evento a cada X turnos/horas com semente fixa)**.
-- Definir quantos filhotes `N` nascem no parto da gestante: **a definir (sugestão: 2 ou 3)**.
 - Escrever falas de comentário do sucessor sobre o anterior (passando pelo `Guard`).
