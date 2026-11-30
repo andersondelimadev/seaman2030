@@ -25,6 +25,7 @@ O cuidado real com o ambiente e com os Dogman precisa gerar estado físico, avis
      - **(b)** nível **crítico** visto;
      - **(c)** **carência** desde que o crítico foi visto (**valor inicial, ajustável: `6 h`**).
    - **Caso de retorno após dias fora:** quando o jogador volta depois de dias e vê todos os níveis de uma vez com atividade, a carência **(c)** passa a valer a partir daquele momento — o Dogman não morre instantaneamente ao abrir o jogo.
+   - **Aplicação com presença e graça (ADR-0025):** `avaliarMorte` permanece pura em `domain/vida.ts`, mas a morte só é **aplicada** com o **jogador presente** e depois de uma **graça** (`gracaMorteMs`, inicial **`3 min` de presença**, **ajustável**), durante a qual **atender a necessidade cancela a morte**. Mortes cujo prazo venceu na ausência ficam **pendentes** (estado implícito) até haver presença e expirar a graça.
 4. **Concorrência e persistência (`Repositorio`):**
    - **Número de versão otimista** no estado salvo para proteger contra duas abas ou dois aparelhos simultâneos.
    - **Porta de persistência (`Repositorio`)** no domínio/aplicação, com **versão falsa em memória nos testes** e adaptador **Supabase** na `infra/` (ver ADR-0004 e ADR-0005).
@@ -35,7 +36,7 @@ O cuidado real com o ambiente e com os Dogman precisa gerar estado físico, avis
 | Ganhamos | Pagamos |
 |---|---|
 | Proteção contra morte com ninguém olhando (ex.: aba esquecida a noite toda) | Sinal de presença vem do cliente (pode ser forjado: risco aceito, afeta só o próprio jogo) |
-| Morte justa com carência após o crítico ser visto (sem morte instantânea ao voltar) | Jogador que some vê o bicho piorar ao voltar sem poder reagir de imediato |
+| Morte justa com carência após o crítico ser visto e graça de presença (`gracaMorteMs`) para reagir | Jogador que some vê o bicho piorar ao voltar; mais temporizador de graça para testar e persistir |
 | Contagem por nível distinto evita morte por repetição do mesmo aviso | Mais estado persistido (níveis vistos distintos, pendências e timestamp do crítico visto) |
 | Versão otimista evita sobrescrita silenciosa entre abas/aparelhos | Cliente precisa tratar conflito de versão (recarregar estado) |
 | Porta `Repositorio` permite testar tudo sem banco real | Mais uma interface de porta + adaptador para manter |
@@ -51,6 +52,6 @@ O cuidado real com o ambiente e com os Dogman precisa gerar estado físico, avis
 - Definir **gestante que morre de sede/fome antes do parto** (filhotes nascem ou se perdem; ver ADR-0022).
 - Definir **tabela de sinais de piora por tempo** (magro, fraco, falas).
 - **Notificação ao jogador ausente** (fora do escopo agora).
-- Validar **valores finais dos tempos** (atualmente iniciais ajustáveis: sede `48 h`, fome `120 h`, janela de atividade `5 min`, carência após crítico visto `6 h`).
+- Validar **valores finais dos tempos** (atualmente iniciais ajustáveis: sede `48 h`, fome `120 h`, janela de atividade `5 min`, carência após crítico visto `6 h`, graça de presença antes de aplicar morte `3 min`).
 - Confirmar limiares exatos dos 3 níveis e do crítico como frações do tempo restante até o limite letal: **a definir (sugestão: 60%, 35%, 15% e 0%)**.
 - Escrever falas de aviso por nível e por tom (passando pelo `Guard`).
