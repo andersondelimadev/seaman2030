@@ -4,7 +4,7 @@
 - **Decidido por:** Anderson (dono do produto)
 
 ## Contexto
-Antes de montar Next.js, login Google e Supabase (passo 2 da Fatia 0), o dono precisa testar no navegador o fluxo completo do cadastro do Dia 1 (`dia1-cadastro.ts`) ligado à cena `exemplo-trabalho`, incluindo reconhecimento de voz (`SpeechRecognition`) e síntese de voz (`speechSynthesis`), medidor de raiva/rancor e portão de idade.
+Antes de montar Next.js, login Google e Supabase (passo 2 da Fatia 0), o dono precisa testar no navegador o fluxo completo do cadastro do Dia 1 de jogo (`dia1-cadastro.ts`) ligado à cena `exemplo-trabalho`, incluindo reconhecimento de voz (`SpeechRecognition`) e síntese de voz (`speechSynthesis`), medidor de raiva/rancor e portão de idade.
 
 ## Decisão
 Criar um servidor HTTP local em `web/src/dev/server.ts` (`node:http`, escutando apenas em `127.0.0.1:3030` para não colidir com túneis/serviços na porta 3000) servindo uma página única `web/src/dev/index.html` e expondo `GET /abertura`, `POST /turn` e `POST /reset` sobre uma função pura `criarApp({ hoje, rng, criarBrain })` testável sem abrir porta.
