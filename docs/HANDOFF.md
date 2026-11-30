@@ -60,12 +60,12 @@ Stack: Next.js (TypeScript estrito) em `web/`, Vercel, Supabase. Regra de depend
 - `docs/dias/plano-22-dias.md`: rascunho dos 22 dias da campanha (Dia 1 criação; Dias 2–22 temas; sensíveis 13, 14 e 15).
 - `web/public/stages/`: `ovo`, `larval`, `juvenil`, `quase-adulto` em SVG e PNG. Arte simples, original, feita para validar a interface; vale trocar por ilustração profissional antes de divulgar.
 - `docs/HANDOFF.md`: este arquivo.
-- **Nada foi commitado nem enviado** (`git commit`/`push` não foram feitos). Os arquivos acima estão como arquivos novos no clone.
+- **Commits locais existem; falta apenas o `git push`** (não enviar sem o Anderson pedir).
 - **Plano da Fatia 0 aprovado pelo Anderson em 2026-11-28 ("por ora").**
 - `web/` tem o **miolo puro** (passo 1 da Fatia 0), em TypeScript estrito:
   - `src/domain/`: `arvore.ts`, `campos.ts` (com `DonoCampo`), `data.ts`, `famosos.ts` (ADR-0018), `humor.ts` (ADR-0014/0015), `input.ts`, `reader.ts`, `rng.ts`, `scene.ts` (`condicao`, `validarRoteiro`, `proximaCena`), `signos.ts` (ADR-0019), `payload.ts`, `patterns.ts`, `guard.ts`.
   - `src/brain/`: `Brain`, `ScriptedBrain`, `FallbackBrain`, `scenes/exemplo-trabalho.ts`, `scenes/dia1-cadastro.ts` (6 cenas com `ID_CAMPO` e `nascimento-conjuge` condicional), `scenes/falas-famosos.ts`, `scenes/falas-signos.ts`.
-  - `src/chat/`: `handleTurn.ts` (~113 linhas) e `complementos.ts` (signo, famoso por injeção, trio após `nascimento-mae`).
+  - `src/chat/`: `handleTurn.ts` (126 linhas) e `complementos.ts` (signo, famoso por injeção, trio após `nascimento-mae`).
   - `src/dev/`: servidor local descartável em `127.0.0.1:3030` (`server.ts` + `index.html`, ADR-0017).
   - `tests/`: **380 testes** em 18 arquivos. Mutação manual: **80 de 80** anteriores + **42 de 42** do cadastro + mutantes de T6, T7, T8, T9, T10, T11, T12 e T14. CI em `.github/workflows/ci.yml`. Rodar testes: `cd web && npm install && npm test`. Rodar protótipo local no navegador (ADR-0017): `cd web && npm install && npm run dev` → `http://127.0.0.1:3030`.
 - **Ainda não existe:** Next.js, login, consentimento, Supabase/RLS (passo 2; testes 1 e 2 do plano dependem disso), interface, LLM real.
