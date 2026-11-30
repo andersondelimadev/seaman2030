@@ -1,10 +1,10 @@
-# ADR-0019 — Signos e conexões no cadastro do Dia 1
+# ADR-0019 — Signos e conexões no cadastro do Dia 1 de jogo
 
 - **Status:** Aceito (2026-11-29)
 - **Decidido por:** Anderson (dono do produto)
 
 ## Contexto
-Depois da coleta de datas no Dia 1 (jogador, pai, mãe e, condicionalmente, cônjuge), o bicho pode comentar o signo de cada pessoa e a conexão entre eles (por elemento do zodíaco), aprofundando o vínculo sem usar LLM.
+Depois da coleta de datas no Dia 1 de jogo (jogador, pai, mãe e, condicionalmente, cônjuge), o bicho pode comentar o signo de cada pessoa e a conexão entre eles (por elemento do zodíaco), aprofundando o vínculo sem usar LLM.
 
 ## Decisão
 1. **Signos por faixas padrão:** `web/src/domain/signos.ts` (puro) mapeia `(dia, mes)` para os 12 signos (`29/02` = Peixes) e seus 4 elementos (`fogo`, `terra`, `ar`, `agua`).
