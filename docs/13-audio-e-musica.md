@@ -1,3 +1,5 @@
+> Aviso: este documento descreve o desenho ANTERIOR (21 dias, Dia 1 = ovo, finais não punitivos). O desenho vigente está nos ADRs 0021 a 0023 e em docs/dias/plano-22-dias.md. Onde houver conflito, valem os ADRs.
+
 # 13 — Direção de Som e Música
 
 Volta para [PLANNING.md](../PLANNING.md). Complementa a direção de arte visual em [09-direcao-de-arte.md](09-direcao-de-arte.md) e a voz do personagem em [12-pipeline-de-voz.md](12-pipeline-de-voz.md).
