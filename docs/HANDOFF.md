@@ -40,17 +40,24 @@ Releitura moderna do conceito **Seaman**: um bicho rabugento que conversa com o 
 | 0015 | **Rancor e tom**: `humor = {raiva, rancor}`; rancor (0 a 9) sobe a cada erro e NÃO zera ao acertar; tabela converte rancor em tom (3+ = passivo-agressivo); falas da cena trazem `tom`; árvore de roteiros por cena (`mapearCena`, `lacunas`, `renderizarArvore`) usa as mesmas funções do motor |
 | 0014 | **Raiva e avanço**: a cena declara `espera` (leituras apropriadas); resposta fora da lista não avança, não chama o `Brain` e o motor repete a pergunta com frase de irritação do nível (raiva 0 a 3, no servidor; zera ao acertar) |
 | 0010 | Roteiro em **cenas**: abertura, leitura (concorda/discorda/pergunta/vago/ofensivo), reação (concordar/discordar/perguntar/opinar/desviar/imprevisível), gancho (fato + retorno). Sorteio com peso feito pelo motor, sem repetir a última fala, com semente registrada. Sem LLM, a leitura só ramifica onde é confiável; o resto vira `vago` |
+| 0017 | **Servidor dev descartável**: `node:http` em `127.0.0.1:3030` + HTML único, `consentimentoSensivel` na sessão do servidor, sem login/banco |
+| 0018 | **Famosos por data**: tabela estática `MM-DD` sem rede em jogo, frase montada por código, só dia e mês, nunca para menor |
+| 0019 | **Signos e conexões**: faixas padrão (`29/02` = Peixes), precedência `opostos > mesmo-elemento > combinam > atrito`, cena condicional `nascimento-conjuge` |
+| 0020 | **Fronteiras dos módulos**: `domain` (puro) ← `brain` (falas/roteiro) ← `chat` (orquestração) ← `dev/` (composição descartável); sem ciclos em `domain/` |
+| 0021 | **Laboratório, estágios e Tailson**: Dia 1 = criação (gramado/umidade, ovo, salamandra, nascimento dos Dogman; cadastro passa para Dia 2); Tailson no menu e assistente por tabela (sem LLM); pistas de mistério por dia |
+| 0022 | **Colônia e reprodução**: múltiplos Dogman, no máximo 1 interlocutor; reprodução a partir do Dia 3 (a definir) com morte de quem pare; sucessor herda ficha/fatos sem humor/rancor; extinção gera novo ovo mantendo ficha |
+| 0023 | **Necessidades, avisos e morte**: luz (medo) e gramado (desconforto) não matam; água (sede) e comida (fome) matam após `N` avisos presenciais salvos; tick/save 1 min; versão otimista; porta `Repositorio`; bloqueio de menor só por sinal |
 
 Stack: Next.js (TypeScript estrito) em `web/`, Vercel, Supabase. Regra de dependência: `domain/` não importa `infra/`. Interface `Brain` com `ScriptedBrain` e `LlmBrain` (fallback roteirizado). Um `Guard` valida falas e fatos da LLM.
 
 ## 4. Estado dos arquivos (o que já está no disco)
-- `docs/adr/0001` a `0016`: escritos. Árvore da cena de exemplo em `docs/roteiro/arvore-exemplo-trabalho.txt`.
-- `docs/fatia-0-plano.md`: plano da Fatia 0, atualizado (limite rígido, tetos aprovados, cão original).
+- `docs/adr/0001` a `0023`: escritos. Árvore da cena de exemplo em `docs/roteiro/arvore-exemplo-trabalho.txt`.
+- `docs/fatia-0-plano.md`: plano organizado em fatias (`0a` a `0f`, cobrindo conversa do Dia 2, vida, colônia, laboratório Dia 1, Tailson e persistência).
 - `docs/roteiro/cena-exemplo-trabalho.md`: **exemplo** de cena para validar o formato; não é o Dia 1 final.
-- `docs/estudo-original/`: fichas de estudo estrutural do jogo original (`README.md`, `dia-01.md` a `dia-30.md`) com validador anti-cópia e agregador em `scripts/estudo-original.ts`:
+- `docs/estudo-original/`: fichas de estudo estrutural do jogo original (`README.md`, `dia-01.md` a `dia-30.md`, `exemplo-ficha.md`) com validador anti-cópia e agregador em `scripts/estudo-original.ts`:
   - Validar: `cd web && npx tsx ../scripts/estudo-original.ts validar`
-  - Resumir (`RESUMO.md`): `cd web && npx tsx ../scripts/estudo-original.ts resumir`
-- `docs/dias/plano-21-dias.md`: rascunho dos 21 dias da campanha (assuntos e marcação de sensíveis 12, 13 e 14).
+  - Resumir (`RESUMO.md`, ignorado pelo Git): `cd web && npx tsx ../scripts/estudo-original.ts resumir`
+- `docs/dias/plano-22-dias.md`: rascunho dos 22 dias da campanha (Dia 1 criação; Dias 2–22 temas; sensíveis 13, 14 e 15).
 - `web/public/stages/`: `ovo`, `larval`, `juvenil`, `quase-adulto` em SVG e PNG. Arte simples, original, feita para validar a interface; vale trocar por ilustração profissional antes de divulgar.
 - `docs/HANDOFF.md`: este arquivo.
 - **Nada foi commitado nem enviado** (`git commit`/`push` não foram feitos). Os arquivos acima estão como arquivos novos no clone.
@@ -60,7 +67,7 @@ Stack: Next.js (TypeScript estrito) em `web/`, Vercel, Supabase. Regra de depend
   - `src/brain/`: `Brain`, `ScriptedBrain`, `FallbackBrain`, `scenes/exemplo-trabalho.ts`, `scenes/dia1-cadastro.ts` (6 cenas com `ID_CAMPO` e `nascimento-conjuge` condicional), `scenes/falas-famosos.ts`, `scenes/falas-signos.ts`.
   - `src/chat/`: `handleTurn.ts` (~113 linhas) e `complementos.ts` (signo, famoso por injeção, trio após `nascimento-mae`).
   - `src/dev/`: servidor local descartável em `127.0.0.1:3030` (`server.ts` + `index.html`, ADR-0017).
-  - `tests/`: **355 testes** em 17 arquivos. Mutação manual: **80 de 80** anteriores + **42 de 42** do cadastro + mutantes de T7, T8 e T9. CI em `.github/workflows/ci.yml`. Rodar testes: `cd web && npm install && npm test`. Rodar protótipo local no navegador (ADR-0017): `cd web && npm install && npm run dev` → `http://127.0.0.1:3030`.
+  - `tests/`: **380 testes** em 18 arquivos. Mutação manual: **80 de 80** anteriores + **42 de 42** do cadastro + mutantes de T6, T7, T8, T9, T10, T11, T12 e T14. CI em `.github/workflows/ci.yml`. Rodar testes: `cd web && npm install && npm test`. Rodar protótipo local no navegador (ADR-0017): `cd web && npm install && npm run dev` → `http://127.0.0.1:3030`.
 - **Ainda não existe:** Next.js, login, consentimento, Supabase/RLS (passo 2; testes 1 e 2 do plano dependem disso), interface, LLM real.
 - Regra de ouro dos testes: todo teste de proteção só vale depois de ser validado quebrando a proteção (mutação).
 
@@ -85,6 +92,10 @@ Login Google, consentimento, apelido, chat com a imagem `ovo`, respostas do `Scr
     - Evitar repetir `abertura` inteira quando a dica de formato já está em `repete` (decisão pendente de aprovação).
     - `web/src/data/famosos.json`: tabela com 20 dias, fatos a conferir pelo dono; 346 dias sem dado.
     - Fronteiras dos módulos formalizadas no ADR-0020 (T7, T8 e T9 concluídos em 2026-11-29).
+11. **Pendências de ADR-0021 a ADR-0023 (T15, 2026-11-30):**
+    - ADR-0021: definir nome definitivo para substituir "Dogman", tempo da salamandra, faixas de gramado/umidade, quantidade inicial de Dogman, tabela de pistas e falas do Tailson.
+    - ADR-0022: confirmar dia de início da reprodução (sugestão: Dia 3), frequência e número de filhotes, falas do sucessor.
+    - ADR-0023: definir `N` avisos presenciais para morte (sugestão: 3), taxas de decaimento/limiares, falas de aviso por nível/tom, implementar módulo de vida e porta `Repositorio` + Supabase.
 
 ## 7. Bugs conhecidos do protótipo antigo (`prototype-fase1`, não corrigidos)
 - Clone novo quebra com `ENOENT` em `data/game-state.json` (falta criar a pasta `data`).
