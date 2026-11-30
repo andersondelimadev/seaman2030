@@ -13,9 +13,13 @@ Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É precis
    - **Escolha ao fim do Dia 1 de jogo:** o interlocutor é **escolhido pelo jogador** ao fim do Dia 1 de jogo, e a escolha vira fato guardado (ADR-0003, ADR-0016).
 2. **Reprodução (duas mortes por ciclo, em dois momentos):**
    - Fica **desligada** no início e liga a partir do **Dia 3 de jogo** (**inicial, ajustável**).
-   - **Um ciclo por vez:** não inicia nova absorção enquanto existir membro vivo gestante (**inicial, ajustável**).
-   - **Ritmo de absorção (agendamento de evento):** ao fim de uma gestação (ou ao ligar a reprodução), sorteia-se com o `Rng` determinístico injetado o instante da próxima absorção: `agora + intervalo`, onde `intervalo` segue distribuição exponencial com média `intervaloMedioAbsorcaoMs` (inicial **`24 h` em tempo real**, ajustável). O instante fica salvo na colônia como `proximaAbsorcaoEmMs`.
-   - **Catch-up após ausência:** ao voltar de uma ausência, o motor processa em **ordem cronológica** todos os eventos vencidos (absorções e partos) até o relógio atual, com **limite máximo de eventos por chamada** (**a definir**). `tickMs` deixa de existir porque o tick só roda com o jogador presente, enquanto a reprodução corre em tempo real com ou sem ele (ao contrário da morte por necessidade, que **não** ocorre na ausência pois o ADR-0023 exige o crítico visto; só a reprodução avança).
+   - **Ciclo como máquina de estados (um ciclo por vez):**
+     1. **Espera da próxima absorção:** sorteia-se com o `Rng` determinístico injetado o instante da próxima absorção (`agora + intervalo`, onde `intervalo` segue distribuição exponencial com média `intervaloMedioAbsorcaoMs`, inicial **`24 h` em tempo real**, **ajustável**). Esse instante fica salvo como `proximaAbsorcaoEmMs` e significa **"não antes de"**.
+     2. **Absorção:** quando o relógio passa de `proximaAbsorcaoEmMs` **e o jogador está presente**, a absorção é aplicada depois do atraso aleatório curto do ADR-0025 (o absorvido morre; o absorvedor entra em gestação).
+     3. **Gestação:** dura **`24 h` reais** (**inicial, ajustável**), contados a partir da **absorção real**.
+     4. **Parto:** quando a gestação vence **e o jogador está presente**, o parto é aplicado depois do atraso aleatório curto do ADR-0025 (a gestante morre e nascem `N = 2` ou `3` filhotes).
+     5. **Novo sorteio:** ao concluir o parto, sorteia-se um novo `proximaAbsorcaoEmMs`.
+   - Substitui o antigo `chancePorTick = 0.25` por tick de `1 min` (que fazia uma colônia absorver tudo nos primeiros `~10 min` e parir junto `24 h` reais depois) e não usa catch-up em lote.
    - **Chave `interlocutorParticipaDaReproducao`:** padrão **`false`** (**inicial, ajustável, decisão do dono ainda a confirmar**).
      - Com **`false`**: o **interlocutor fica fora do sorteio** de absorvido e de absorvedor (no Seaman original a reprodução é um evento de fundo: um terceiro conversa com o jogador enquanto um absorve outro); sem **2 não interlocutores elegíveis**, não há reprodução.
      - Com **`true`**: vale a regra anterior de proteção — o **interlocutor é protegido de ser absorvido** enquanto houver outro membro elegível (com 2 membros elegíveis, o interlocutor fica obrigatoriamente como absorvedor e morre no parto).
@@ -41,7 +45,7 @@ Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É precis
 |---|---|
 | Colônia que se renova com custo real e risco de perder a gestação por descuido | Mais estados (`gestante`, relógio real de `24 h`), acoplamento com necessidades e mais testes |
 | Interlocutor fora da reprodução (`interlocutorParticipaDaReproducao = false`) evita perda abrupta de quem conversa | Exige ao menos 2 não interlocutores elegíveis; com 2 membros no total, não há reprodução |
-| Agendamento de evento (`proximaAbsorcaoEmMs`) garante ritmo independente da presença e teste determinístico por semente | Um campo a mais persistido (`proximaAbsorcaoEmMs`) e regra de catch-up cronológico com teto de eventos |
+| Agendamento de evento (`proximaAbsorcaoEmMs` = "não antes de") e regra de observação (ADR-0025) dão ritmo independente da presença sem rajada | Um campo a mais persistido (`proximaAbsorcaoEmMs`) e eventos não disparam enquanto o jogador estiver ausente |
 | Regra explícita para 1 membro (sem reprodução) evita bloqueio ou autoabsorção | Colônia reduzida a 1 membro não se renova sozinha até morrer e gerar novo ovo |
 | Escolha do sucessor pelo jogador reforça vínculo e vira fato guardado | Exige tela/etapa de escolha antes de retomar a conversa quando o interlocutor morre |
 | Ciclo de vida e consequência real com sucessão contínua | Mais estado para persistir (membros, interlocutor, linhagem, fim da gestação) |
@@ -57,7 +61,6 @@ Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É precis
 ## Pendências
 - Confirmar com o dono a chave **`interlocutorParticipaDaReproducao`** (padrão `false` com interlocutor fora da reprodução vs `true` com proteção apenas contra ser absorvido, que no caso de 2 membros força o interlocutor a absorvedor e morte no parto).
 - Com `interlocutorParticipaDaReproducao = false`, decidir o que fazer se o jogador escolher uma **gestante** como sucessor (viola a regra porque ela morre no parto): **recusar a escolha ou aceitar como drama?**
-- Definir **limite máximo de eventos por chamada** no catch-up ao voltar de uma ausência (**a definir**).
 - Definir se `escolherInterlocutor` com um **interlocutor vivo já definido** deve **trocar à força** (comportamento atual do motor) ou **recusar**.
 - Definir **idade mínima (`X` horas reais)** para um filhote se tornar membro elegível à reprodução (**a definir**).
 - Validar o valor inicial de ritmo (**`intervaloMedioAbsorcaoMs = 24 h` em tempo real**).
