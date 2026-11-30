@@ -1,4 +1,4 @@
-# ADR-0016 — Coleta de dados pessoais em cena (cadastro do Dia 1)
+# ADR-0016 — Coleta de dados pessoais em cena (cadastro do Dia 1 de jogo)
 
 - **Status:** Aceito com pendências (2026-11-29)
 - **Decidido por:** dono do produto (pediu coletar: nascimento do jogador, nascimento do pai, nascimento da mãe, se tem cônjuge, se prefere homens ou mulheres). Os padrões de privacidade abaixo são **escolhas minhas, reversíveis**.
