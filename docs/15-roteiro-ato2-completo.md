@@ -1,3 +1,5 @@
+> Aviso: este documento descreve o desenho ANTERIOR (21 dias, Dia 1 = ovo, finais não punitivos). O desenho vigente está nos ADRs 0021 a 0023 e em docs/dias/plano-22-dias.md. Onde houver conflito, valem os ADRs.
+
 # 15 — Roteiro Completo: Ato 2 (Dias 8–14)
 
 Volta para [PLANNING.md](../PLANNING.md). Continua [14-roteiro-ato1-completo.md](14-roteiro-ato1-completo.md). Segue o calendário de [10-calendario-roteiro-21-dias.md](10-calendario-roteiro-21-dias.md).
