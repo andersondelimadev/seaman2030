@@ -15,11 +15,13 @@ Durante as perguntas de conhecimento sobre o jogador a partir do `Dia 2 de jogo`
    - **Macho:** o Dogman diz que preferiria que o jogador fosse cuidado por uma criatura fêmea, mas não tem o poder de escolher.
    - **Fêmea:** diz que está interessado e feliz de conhecer, mesmo a uma tela de distância.
    - **Não binário:** diz que o Dogman também é um ser similar e que já têm coisas em comum.
-3. **Obrigatoriedade, desistência, retomada e trava de evolução:**
+3. **Obrigatoriedade, desistência, retomada de 3 em 3 minutos e trava de evolução:**
    - `"Outro"`, `"não sei"` e `"prefiro não dizer"` **não** são respostas válidas.
    - O Dogman insiste; sem resposta, pergunta mais uma vez como se o jogador fosse burro; sem resposta, desiste.
-   - Cerca de **`3` minutos** depois, o Dogman tenta contato de novo.
-   - **Sem a resposta, o animal não evolui** (condição obrigatória para a evolução, ADR-0026).
+   - Os **`3` minutos** contam com o jogador **dentro do jogo**, tentando obter respostas. Ele tenta de novo sempre **de `3` em `3` minutos**.
+   - Durante esse intervalo, se o jogador diz `"oi"`, o Dogman responde algo como `"oi"`; se insiste em `"fale comigo"`, às vezes responde `"talvez mais tarde"`, `"um outro momento"` ou `"deixe de ser apressado"`. A intenção é **dar frustração ao jogador** de propósito, pois nem sempre se pode falar com as pessoas quando se quer.
+   - Depois de **`3` tentativas sem resposta**, a pergunta **passa para o próximo dia** e **não há continuidade evolutiva**: o Dogman permanece no mesmo estado evolutivo, com a frustração/raiva (condição obrigatória para a evolução, ADR-0026).
+   - O **Tailson** (ADR-0021) informa que a criatura é extremamente misteriosa e que aparentemente evolui de acordo com as respostas do jogador.
 4. **Tensão com ADR-0016 e exigência no ADR-0007:**
    - **Tensão com ADR-0016:** no ADR-0016 campos sensíveis são opcionais (aceitando recusa) e exigem consentimento específico; nesta cena a resposta é obrigatória para liberar a evolução.
    - **Consentimento (ADR-0007):** o texto de consentimento deve citar explicitamente a pergunta obrigatória de gênero e o caráter filosófico/existencial da experiência.
@@ -38,12 +40,19 @@ Durante as perguntas de conhecimento sobre o jogador a partir do `Dia 2 de jogo`
 - As falas finais (quando redigidas) devem passar pelo `Guard` (ADR-0013).
 
 ## Pendências (EM ABERTO — não decidir)
+- **INTERPRETAÇÃO a confirmar com o dono:**
+  - `3` tentativas = `3` rodadas de (pergunta + repetição);
+  - `"próximo dia"` = próximo `Dia N de jogo` ou dia em tempo real;
+  - se a pergunta repete sem fim nos dias seguintes;
+  - se o Tailson avisa uma vez ou sempre;
+  - se a raiva decai;
+  - se `"oi"` / `"fale comigo"` reiniciam a contagem de `3` minutos;
+  - conversa curta (`"oi"`, `"fale comigo"`) tratada pelo motor antes de contar como resposta inválida.
 - **Texto exato das falas** nos dois tons (`normal` e `passivo-agressivo`).
 - **Palavras aceitas** na leitura determinística.
 - **Ordem da cena** dentro do `Dia 2 de jogo`.
-- **Número de tentativas antes de desistir** (hoje o motor repete em `3` níveis).
-- **Se os `3` minutos contam só com o jogador presente** e se o contato fica pendente quando ele sai (ADR-0025).
-- **Quantas vezes ele tenta de novo** e se o intervalo cresce.
+- **Número de tentativas antes de desistir** em cada rodada (hoje o motor repete em `3` níveis).
+- **Se o contato pendente ao sair do jogo** segue a regra de observação do ADR-0025.
 - **Como o Dogman fala primeiro no cliente.**
 - **Se o Dogman tem gênero próprio.**
 - **Se a LLM pode receber o gênero** (hoje não recebe dados da ficha, ADR-0007 e ADR-0016).
