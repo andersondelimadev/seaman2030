@@ -1,7 +1,7 @@
 # ADR-0023 — Necessidades, avisos, morte e persistência
 
-- **Status:** Aceito com pendências (2026-11-30)
-- **Decidido por:** Anderson (dono do produto)
+- **Status:** Proposto, com decisões do dono e suposições (2026-12-01)
+- **Autoria:** Decidido por: Anderson apenas nos itens em **DECIDIDO** na seção abaixo; os demais são suposições do revisor aguardando OK ou pontos em aberto.
 
 ## Contexto
 O cuidado real com o ambiente e com os Dogman precisa gerar estado físico, avisos justos e persistência segura contra abas duplicadas ou perda de conexão, mantendo as regras de privacidade e arquitetura.
@@ -55,3 +55,16 @@ O cuidado real com o ambiente e com os Dogman precisa gerar estado físico, avis
 - Validar **valores finais dos tempos** (atualmente iniciais ajustáveis: sede `48 h`, fome `120 h`, janela de atividade `5 min`, carência após crítico visto `6 h`, graça de presença antes de aplicar morte `3 min`).
 - Confirmar limiares exatos dos 3 níveis e do crítico como frações do tempo restante até o limite letal: **a definir (sugestão: 60%, 35%, 15% e 0%)**.
 - Escrever falas de aviso por nível e por tom (passando pelo `Guard`).
+
+## Decisões do dono / Suposições / Em aberto
+- **DECIDIDO (Decidido por: Anderson):**
+  - Água e comida matam; luz e gramado assustam ou incomodam e não matam; o bicho avisa várias vezes antes;
+  - O jogador pode deixar o bicho sofrer por dias; o tempo das necessidades é em dias reais;
+  - Contadores (fome, sede, prazo depois do crítico) correm em tempo real com o jogador ausente;
+  - Autosave a cada minuto; aviso salvo conta como entregue.
+- **SUPOSIÇÃO (revisor; aguarda OK do dono):**
+  - Sede `48 h`, fome `120 h` (luz e gramado `24 h`, não letais), carência de `6 h` depois do crítico visto, janela de presença `5 min`, graça da morte `3 min`, limiares `60% / 35% / 15% / 0%`;
+  - Definição de "visto" exigindo atividade recente por nível distinto; versão otimista e porta `Repositorio`.
+- **EM ABERTO:**
+  - Falas de aviso por nível e por tom;
+  - Tabela de sinais de piora por tempo e validação de presença no servidor.
