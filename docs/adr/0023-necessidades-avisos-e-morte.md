@@ -26,6 +26,7 @@ O cuidado real com o ambiente e com os Dogman precisa gerar estado físico, avis
      - **(c)** **carência** desde que o crítico foi visto (**valor inicial, ajustável: `6 h`**).
    - **Caso de retorno após dias fora:** quando o jogador volta depois de dias e vê todos os níveis de uma vez com atividade, a carência **(c)** passa a valer a partir daquele momento — o Dogman não morre instantaneamente ao abrir o jogo.
    - **Aplicação com presença e graça (ADR-0025):** `avaliarMorte` permanece pura em `domain/vida.ts`, mas a morte só é **aplicada** com o **jogador presente** e depois de uma **graça** (`gracaMorteMs`, inicial **`3 min` de presença**, **ajustável**), durante a qual **atender a necessidade cancela a morte**. Mortes cujo prazo venceu na ausência ficam **pendentes** (estado implícito) até haver presença e expirar a graça.
+   - **Estado `"morto"` (DECIDIDO, 2026-12-01):** o estado `"morto"` é **só descrição**, sem animação nem cerimônia (no abandono, o bicho fica morto no chão e o jogador pode escolher reiniciar o save desde o começo, só se quiser; ver ADR-0022).
 4. **Concorrência e persistência (`Repositorio`):**
    - **Número de versão otimista** no estado salvo para proteger contra duas abas ou dois aparelhos simultâneos.
    - **Porta de persistência (`Repositorio`)** no domínio/aplicação, com **versão falsa em memória nos testes** e adaptador **Supabase** na `infra/` (ver ADR-0004 e ADR-0005).
@@ -61,10 +62,12 @@ O cuidado real com o ambiente e com os Dogman precisa gerar estado físico, avis
   - Água e comida matam; luz e gramado assustam ou incomodam e não matam; o bicho avisa várias vezes antes;
   - O jogador pode deixar o bicho sofrer por dias; o tempo das necessidades é em dias reais;
   - Contadores (fome, sede, prazo depois do crítico) correm em tempo real com o jogador ausente;
-  - Autosave a cada minuto; aviso salvo conta como entregue.
+  - Autosave a cada minuto; aviso salvo conta como entregue;
+  - (2026-12-01) O estado `"morto"` é **só descrição**, sem animação nem cerimônia (reinício do save opcional em caso de abandono, ADR-0022).
 - **SUPOSIÇÃO (revisor; aguarda OK do dono):**
   - Sede `48 h`, fome `120 h` (luz e gramado `24 h`, não letais), carência de `6 h` depois do crítico visto, janela de presença `5 min`, graça da morte `3 min`, limiares `60% / 35% / 15% / 0%`;
   - Definição de "visto" exigindo atividade recente por nível distinto; versão otimista e porta `Repositorio`.
 - **EM ABERTO:**
   - Falas de aviso por nível e por tom;
-  - Tabela de sinais de piora por tempo e validação de presença no servidor.
+  - Tabela de sinais de piora por tempo e validação de presença no servidor;
+  - Se `"desde o começo"` no reinício após abandono inclui consentimento e apelido; se o Tailson comenta a morte; como o jogador pede para recomeçar (ver ADR-0022).
