@@ -17,7 +17,7 @@ Os números provisórios do jogo (aprovados pelo dono como valores iniciais em t
      - `atrasoEventoMinMs > 0`, `atrasoEventoMaxMs > 0` e `atrasoEventoMinMs <= atrasoEventoMaxMs` (ADR-0025);
      - `gracaMorteMs > 0` (ADR-0023);
      - `gestacaoMs`, `carenciaMs`, `janelaPresencaMs`, `intervaloMedioAbsorcaoMs` e `elegibilidadeFilhoteMs` `> 0`;
-     - **tabela `dia -> estágio` (ADR-0026):** dias de jogo crescentes, estágios válidos (`ovo | larval | juvenil | quase-adulto`) e cobertura completa dos dias `1` a `22` de jogo.
+     - **evolução (ADR-0026):** `modoEvolucao` apenas `"idade"` ou `"campanha"`; **tabela de fatores** cobrindo os dias `1` a `22` de jogo com valores `> 0` e **não decrescente**; **faixas de `idadeEfetiva`** crescentes; e tabela `dia -> estágio` (modo `"campanha"`) com dias crescentes, estágios válidos e cobertura dos dias `1` a `22` de jogo.
 2. **Rotas de debug apenas em `dev/` (ADR-0017), atrás de flag explícita:**
    - Só existem com flag explícita de ambiente (ex.: `DEBUG_JOGO=1`), **nunca em produção**. Sem a flag, todas as rotas de debug respondem `404`.
    - **Proteção de origem local:** as rotas de debug **recusam `Origin` ou `Host` que não sejam o do próprio servidor dev** (proteção contra página externa aberta no navegador fazendo `POST` em `127.0.0.1`).
