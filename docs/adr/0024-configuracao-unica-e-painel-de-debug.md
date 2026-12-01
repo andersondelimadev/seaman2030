@@ -40,5 +40,6 @@ Os números provisórios do jogo (aprovados pelo dono como valores iniciais em t
 - Testes obrigatórios de propriedade (`fast-check`) para `validarConfig` e `aplicarConfig`, teste de `404` sem a flag e testes com relógio injetável.
 
 ## Pendências
+- Unificar `domain/config.ts` em uma **tabela de campos única** (tipo, padrão e validação) para acrescentar um parâmetro novo em um só lugar, e fazer `DIAS_CAMPANHA` vir da própria configuração.
 - Definir **onde guardar a configuração definitiva** (banco de dados) quando sair do servidor dev.
 - Definir **como o Anderson altera a configuração em produção** (painel administrativo, variáveis ou tabela protegida).
