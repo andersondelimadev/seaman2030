@@ -81,50 +81,51 @@ function contemFrase(frase: string, alvos: readonly string[]): boolean {
   return alvos.some((a) => frase.includes(` ${a} `));
 }
 
-export function lerSimNao(tokens: string[]): LeituraCampo {
-  let temSim = false;
-  let temNao = false;
-  let temComplicado = false;
+type SinalSimNao = "sim" | "nao" | "complicado";
 
+type SinaisSimNao = Record<SinalSimNao, boolean>;
+
+/** "nao" seguido (em ate 2 tokens) de solteiro vira "sim"; de casado/tenho vira "nao". */
+function casarNegacao(tokens: string[], i: number): { sinal: "sim" | "nao"; proximo: number } | null {
+  for (let d = 1; d <= 2 && i + d < tokens.length; d += 1) {
+    const prox = tokens[i + d];
+    if (prox && SOLTEIRO_PALAVRAS.has(prox)) return { sinal: "sim", proximo: i + d + 1 };
+    if (prox && CASADO_NEGAVEL.has(prox)) return { sinal: "nao", proximo: i + d + 1 };
+  }
+  return null;
+}
+
+function sinalDaPalavra(w: string): SinalSimNao | null {
+  if (SIM_PALAVRAS.has(w)) return "sim";
+  if (NAO_PALAVRAS.has(w)) return "nao";
+  if (w === "complicado") return "complicado";
+  return null;
+}
+
+function decidirSimNao(s: SinaisSimNao): LeituraCampo {
+  if (s.sim && s.nao) return { ok: false };
+  if (s.complicado) return s.sim || s.nao ? { ok: false } : { ok: true, valor: "complicado" };
+  if (s.sim) return { ok: true, valor: "sim" };
+  if (s.nao) return { ok: true, valor: "nao" };
+  return { ok: false };
+}
+
+export function lerSimNao(tokens: string[]): LeituraCampo {
+  const sinais: SinaisSimNao = { sim: false, nao: false, complicado: false };
   let i = 0;
   while (i < tokens.length) {
-    const w = tokens[i];
-    if (!w) {
-      i += 1;
+    const w = tokens[i] ?? "";
+    const negacao = w === "nao" ? casarNegacao(tokens, i) : null;
+    if (negacao) {
+      sinais[negacao.sinal] = true;
+      i = negacao.proximo;
       continue;
     }
-    if (w === "nao") {
-      let casou = false;
-      for (let d = 1; d <= 2 && i + d < tokens.length; d += 1) {
-        const prox = tokens[i + d];
-        if (prox && SOLTEIRO_PALAVRAS.has(prox)) {
-          temSim = true;
-          i += d + 1;
-          casou = true;
-          break;
-        }
-        if (prox && CASADO_NEGAVEL.has(prox)) {
-          temNao = true;
-          i += d + 1;
-          casou = true;
-          break;
-        }
-      }
-      if (casou) continue;
-    }
-
-    if (SIM_PALAVRAS.has(w)) temSim = true;
-    else if (NAO_PALAVRAS.has(w)) temNao = true;
-    else if (w === "complicado") temComplicado = true;
+    const sinal = sinalDaPalavra(w);
+    if (sinal) sinais[sinal] = true;
     i += 1;
   }
-
-  if (temSim && temNao) return { ok: false };
-  if (temComplicado && !temSim && !temNao) return { ok: true, valor: "complicado" };
-  if (temComplicado) return { ok: false };
-  if (temSim) return { ok: true, valor: "sim" };
-  if (temNao) return { ok: true, valor: "nao" };
-  return { ok: false };
+  return decidirSimNao(sinais);
 }
 
 function lerPreferencia(tokens: string[], frase: string): LeituraCampo {
