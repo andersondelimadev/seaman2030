@@ -150,3 +150,30 @@ Não há roteiro oficial completo público. Para estudar **estrutura de temas**,
 - `jogar.bat` e `testar.bat` seguem sem versionamento (decisão do dono: versionar ou ignorar).
 
 **Nota sobre a revisão:** os mutantes plantados pelo revisor já acharam 3 lacunas que os testes do agente não pegavam (carência reiniciando a cada visita, `atender` mantendo pendentes, filhote nascendo elegível). Manter a prática.
+
+## 12. Registro de decisões (2026-12-01): o que o dono decidiu x o que o revisor supôs
+**Regra de trabalho (pedido do Anderson):** o software precisa poder mudar conforme as preferências dele, que está aprendendo. **Nunca tratar uma suposição como decisão dele.** Em cada ADR e prompt, marcar cada ponto como **DECIDIDO** (com a frase ou a data dele), **SUPOSIÇÃO** (valor ou regra que a IA propôs; aguarda OK) ou **EM ABERTO**. Valores numéricos viram configuração (ADR-0024), nunca constantes fixas. Um ADR só tem "Decidido por: Anderson" nos pontos DECIDIDOS.
+
+**DECIDIDO pelo dono (palavras dele, resumidas):**
+- Dia 1 de jogo é a criação no laboratório; Tailson é narrador no menu e assistente (sem LLM); criatura provisória "Dogman"; os Dogman têm antena (órgão reprodutor).
+- Reprodução em dois momentos: na absorção pela antena o absorvido morre e o absorvedor continua; no parto quem pare morre.
+- Água e comida matam; luz e gramado assustam ou incomodam e não matam; o bicho avisa várias vezes antes. O jogador pode deixar o bicho sofrer por dias; o tempo das necessidades é em dias reais.
+- Autosave a cada minuto; aviso salvo conta como entregue.
+- O jogador escolhe o interlocutor ("justo que o jogador escolha").
+- Eventos de reprodução, parto e semelhantes acontecem **quando o jogador está assistindo**.
+- Contadores (fome, sede, prazo depois do crítico) correm em tempo real com o jogador ausente.
+- Mudanças de corpo e rosto acontecem fora da tela, **sem animação de evolução**; só há animação de procriação e de parir.
+- O bicho **só evolui de verdade quando absorve as conversas** (evolução ligada às conversas, não ao relógio).
+- Os números iniciais são provisórios e ele quer ajustá-los depois por uma função de debug que mostre os parâmetros.
+
+**SUPOSIÇÃO do revisor (aguarda OK explícito do dono):**
+- Interlocutor fora da reprodução (`interlocutorParticipaDaReproducao = false`); um ciclo por vez; intervalo médio de absorção 24 h com sorteio exponencial; gestação de 24 h; gestante morta por necessidade perde os filhotes; 2 ou 3 filhotes; filhote elegível após 12 h.
+- Sede 48 h, fome 120 h, carência de 6 h depois do crítico visto, janela de presença 5 min, graça da morte 3 min, atraso dos eventos 1 a 5 min, limiares 60/35/15/0 %.
+- Ordem dos eventos pendentes (cronológica; empate: morte, parto, absorção).
+- Sucessor também escolhido pelo jogador; rotas `/debug/estado`, `/debug/config`, `/debug/relogio` e a flag `DEBUG_JOGO`.
+- Evolução: faixas de maturidade 7 e 14; só o interlocutor ganha maturidade e os demais ficam `larval`; o sucessor nasce pequeno e assume o estágio herdado após o primeiro dia de conversa; "1 dia" entendido como 1 dia de conversa de jogo (o dono disse "demoraria 1 dia" sem esclarecer).
+
+**EM ABERTO:** nome definitivo da criatura, animação de morte, falas (Tailson, avisos, sucessor, comentários de evolução), quantidade inicial de Dogman, gestante como sucessor (recusar ou aceitar), o que a colônia faz com 1 membro além do novo ovo, limites de catch-up, provedor de LLM, textos de consentimento.
+
+**Estado do código x docs (2026-12-01):** `domain/config.ts` (T24.1) ainda traz o bloco de evolução por IDADE (`modoEvolucao`, `fatoresPorDia`, `faixasIdadeEfetivaMs`, `tabelaDiaEstagio`), enquanto os ADRs 0024 e 0026 já descrevem evolução por MATURIDADE. Não corrigir o código até o dono confirmar as suposições de evolução acima. O bloco `evolucao` é isolado em `config.ts` (tipo, valor inicial e `validarEvolucao`), então trocar a regra é uma mudança local.
+
