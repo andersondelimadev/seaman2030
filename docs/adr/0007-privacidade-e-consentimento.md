@@ -7,7 +7,7 @@
 O jogo conversa sobre trabalho, saúde e família: dados sensíveis. Parte deles sai para uma API de terceiros.
 
 ## Decisão
-1. **Consentimento obrigatório antes de jogar.** Sem consentir, não há jogo. Guardamos a *versão* do texto aceito e a data. A rota do chat recusa quem não consentiu (checagem no servidor, não só na tela).
+1. **Consentimento obrigatório antes de jogar (confirmado pelo dono em 2026-12-01: o jogador precisa consentir 100% antes de jogar).** Sem consentir, não há jogo. Guardamos a *versão* do texto aceito e a data. A rota do chat recusa quem não consentiu (checagem no servidor, não só na tela).
 2. **Dois níveis de contexto enviado à LLM**, escolhidos por configuração:
    - **Nível A (padrão):** apelido, mensagem atual e 3 a 5 fatos relevantes.
    - **Nível B (opcional, desligado por padrão):** histórico completo.
@@ -25,7 +25,7 @@ O jogo conversa sobre trabalho, saúde e família: dados sensíveis. Parte deles
 - A tela de consentimento entra na Fatia 0.
 
 ## Pendências
-- Redigir o texto do consentimento (rascunho na Fatia 0, a ser validado por pessoa qualificada; isto não é aconselhamento jurídico).
+- **Redigir o texto do consentimento** (pendência principal confirmada em 2026-12-01; rascunho na Fatia 0, a ser validado por pessoa qualificada; isto não é aconselhamento jurídico).
 - Confirmar que "A e B ao mesmo tempo" significa dois níveis configuráveis, não os dois ligados ao mesmo tempo.
 - Verificar retenção e uso de dados do plano gratuito do provedor escolhido.
 
