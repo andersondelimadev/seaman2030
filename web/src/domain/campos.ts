@@ -81,7 +81,7 @@ function contemFrase(frase: string, alvos: readonly string[]): boolean {
   return alvos.some((a) => frase.includes(` ${a} `));
 }
 
-function lerSimNao(tokens: string[]): LeituraCampo {
+export function lerSimNao(tokens: string[]): LeituraCampo {
   let temSim = false;
   let temNao = false;
   let temComplicado = false;
