@@ -165,6 +165,7 @@ Não há roteiro oficial completo público. Para estudar **estrutura de temas**,
 - Mudanças de corpo e rosto acontecem fora da tela, **sem animação de evolução**; só há animação de procriação e de parir.
 - O bicho **só evolui de verdade quando absorve as conversas** (evolução ligada às conversas, não ao relógio).
 - Os números iniciais são provisórios e ele quer ajustá-los depois por uma função de debug que mostre os parâmetros.
+- (2026-12-01, respostas do dono aos pontos em aberto) Nome da criatura por ora: **Dogman**. Morte: **por ora só uma descrição de "morto"**, sem animação. Quantidade inicial: **5 Dogman**. **A gestante pode ser sucessora**: pode sobrar um só Dogman, que bota ovos e logo morre; depois de um tempo os ovos racham e os novos Dogman falam com o jogador. Consentimento: **o jogador precisa consentir 100% antes de jogar** (já era o ADR-0007; falta só redigir o texto).
 
 **SUPOSIÇÃO do revisor (aguarda OK explícito do dono):**
 - Interlocutor fora da reprodução (`interlocutorParticipaDaReproducao = false`); um ciclo por vez; intervalo médio de absorção 24 h com sorteio exponencial; gestação de 24 h; gestante morta por necessidade perde os filhotes; 2 ou 3 filhotes; filhote elegível após 12 h.
@@ -173,7 +174,9 @@ Não há roteiro oficial completo público. Para estudar **estrutura de temas**,
 - Sucessor também escolhido pelo jogador; rotas `/debug/estado`, `/debug/config`, `/debug/relogio` e a flag `DEBUG_JOGO`.
 - Evolução: faixas de maturidade 7 e 14; só o interlocutor ganha maturidade e os demais ficam `larval`; o sucessor nasce pequeno e assume o estágio herdado após o primeiro dia de conversa; "1 dia" entendido como 1 dia de conversa de jogo (o dono disse "demoraria 1 dia" sem esclarecer).
 
-**EM ABERTO:** nome definitivo da criatura, animação de morte, falas (Tailson, avisos, sucessor, comentários de evolução), quantidade inicial de Dogman, gestante como sucessor (recusar ou aceitar), o que a colônia faz com 1 membro além do novo ovo, limites de catch-up, provedor de LLM, textos de consentimento.
+**EM ABERTO:** nome definitivo da criatura; animação de morte (por ora só descrição); falas (Tailson, avisos, sucessor, comentários de evolução) e a **árvore de falas**; tabela de famosos (hoje 20 de 366 datas em `web/src/data/famosos.json`; fonte e licença a decidir); **tempo de incubação dos ovos** (valor inicial a propor pelo dono) e se o jogador vê a morte da mãe ao botar os ovos; ativação da reprodução no "Dia 3 de jogo" (suposição que está só no ADR-0022); limites de catch-up; provedor de LLM (adiado, decidir antes da Fatia 1); texto de consentimento (redigir e validar com pessoa qualificada).
+
+**Consequência técnica da decisão "gestante pode ser sucessora":** o parto deixa de produzir filhotes na hora. Passa a existir o estado **ovo** (fora da tela, com incubação), e colônia com 0 vivos e N ovos **não é extinção**. `colonia.ts` hoje trata 0 vivos como extinção e faz nascer os filhotes no parto; isso muda em T24.3. Os ADRs 0022/0023 ainda não registram essa decisão.
 
 **Estado do código x docs (2026-12-01):** `domain/config.ts` (T24.1) ainda traz o bloco de evolução por IDADE (`modoEvolucao`, `fatoresPorDia`, `faixasIdadeEfetivaMs`, `tabelaDiaEstagio`), enquanto os ADRs 0024 e 0026 já descrevem evolução por MATURIDADE. Não corrigir o código até o dono confirmar as suposições de evolução acima. O bloco `evolucao` é isolado em `config.ts` (tipo, valor inicial e `validarEvolucao`), então trocar a regra é uma mudança local.
 
