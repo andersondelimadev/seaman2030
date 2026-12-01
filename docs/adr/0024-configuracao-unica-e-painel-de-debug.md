@@ -1,7 +1,7 @@
 # ADR-0024 — Configuração única e painel de debug (dev)
 
-- **Status:** Proposto (2026-11-30) — aguardando revisão do dono
-- **Proposto para:** Anderson (dono do produto)
+- **Status:** Proposto, com decisões do dono e suposições (2026-12-01)
+- **Autoria:** Decidido por: Anderson apenas nos itens em **DECIDIDO** na seção abaixo; os demais são suposições do revisor aguardando OK ou pontos em aberto.
 
 ## Contexto
 Os números provisórios do jogo (aprovados pelo dono como valores iniciais em tempo real e em `Dia N de jogo`) hoje ficam espalhados em `CONFIG_VIDA_INICIAL` (`web/src/domain/vida.ts`) e `CONFIG_COLONIA_INICIAL` (`web/src/domain/colonia.ts`), sem validação de entrada. O dono quer **ver** os parâmetros do Dogman e **mudá-los** depois por uma função de debug, além de testar ciclos de horas e dias em tempo real sem esperar o relógio real correr.
@@ -43,3 +43,13 @@ Os números provisórios do jogo (aprovados pelo dono como valores iniciais em t
 - Unificar `domain/config.ts` em uma **tabela de campos única** (tipo, padrão e validação) para acrescentar um parâmetro novo em um só lugar, e fazer `DIAS_CAMPANHA` vir da própria configuração.
 - Definir **onde guardar a configuração definitiva** (banco de dados) quando sair do servidor dev.
 - Definir **como o Anderson altera a configuração em produção** (painel administrativo, variáveis ou tabela protegida).
+
+## Decisões do dono / Suposições / Em aberto
+- **DECIDIDO (Decidido por: Anderson):**
+  - Os números iniciais são provisórios e ele quer ajustá-los depois por uma função de debug que mostre os parâmetros do Dogman.
+- **SUPOSIÇÃO (revisor; aguarda OK do dono):**
+  - Estrutura de `domain/config.ts` (`ConfigJogo`, `validarConfig`, `aplicarConfig` validando configuração mesclada com tipos estritos);
+  - Rotas `/debug/estado`, `/debug/config`, `/debug/relogio`, proteção de `Origin`/`Host` e a flag `DEBUG_JOGO`.
+- **EM ABERTO:**
+  - Onde guardar a configuração definitiva (banco) e como alterar em produção;
+  - Tabela de campos única e `DIAS_CAMPANHA` vindo da configuração.
