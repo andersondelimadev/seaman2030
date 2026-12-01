@@ -9,7 +9,7 @@ O MVP precisa mostrar o bicho. O dono pediu "um cão com rosto de humano no esti
 ## Decisão
 - Personagem **original**: um **vira-lata caramelo** cujo rosto humano vai emergindo a cada estágio.
 - "No estilo de Seaman" é interpretado como **criatura de rosto humano com tom cômico e perturbador**, e **não** como cópia do design do Seaman. A arte não deve imitar as formas, as silhuetas nem os estágios do original.
-- **Quatro imagens estáticas**, uma por chave de estágio: `ovo`, `larval` (filhote), `juvenil`, `quase-adulto`. O código usa a **chave**, nunca um caminho fixo. A transição entre estágios por `Dia N de jogo`, a mudança fora da tela sem animação e o estágio do sucessor estão definidos no **ADR-0026**.
+- **Quatro imagens estáticas**, uma por chave de estágio: `ovo`, `larval` (filhote), `juvenil`, `quase-adulto`. O código usa a **chave**, nunca um caminho fixo. A evolução por idade de cada Dogman (e a mudança fora da tela sem animação) está definida no **ADR-0026**.
 - Arte do MVP em SVG, com exportação em PNG. É **substituível** por ilustração profissional sem mexer no código.
 - Antes de qualquer divulgação: dar ao projeto um **nome de trabalho próprio** (sem "Seaman").
 
