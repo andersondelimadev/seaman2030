@@ -1,7 +1,7 @@
 # ADR-0021 — Laboratório, estágios do Dia 1 de jogo e Tailson Silva
 
-- **Status:** Aceito com pendências (2026-11-30)
-- **Decidido por:** Anderson (dono do produto)
+- **Status:** Proposto, com decisões do dono e suposições (2026-12-01)
+- **Autoria:** Decidido por: Anderson apenas nos itens em **DECIDIDO** na seção abaixo; os demais são suposições do revisor aguardando OK ou pontos em aberto.
 
 ## Contexto
 Antes da conversa com a criatura, o jogador precisa preparar o ambiente no Dia 1 de jogo (criação). Além disso, o jogo conta com um narrador/assistente humano (Tailson Silva) para acolhimento inicial e dicas contextuais, e pistas de mistério liberadas ao longo dos dias de jogo.
@@ -41,3 +41,16 @@ Antes da conversa com a criatura, o jogador precisa preparar o ambiente no Dia 1
 - Definir quantidade inicial de Dogman que saem ao fim do Dia 1 de jogo: **a definir (sugestão: 3 a 5)**.
 - Escolher nome definitivo para substituir "Dogman" antes de divulgação pública.
 - Escrever a tabela de pistas de mistério por dia de jogo e as falas de Tailson.
+
+## Decisões do dono / Suposições / Em aberto
+- **DECIDIDO (Decidido por: Anderson):**
+  - `Dia 1 de jogo` é a criação no laboratório;
+  - Tailson Silva é narrador no menu e assistente (sem LLM);
+  - Criatura com nome provisório `"Dogman"`.
+- **SUPOSIÇÃO (revisor; aguarda OK do dono):**
+  - Campanha de `22 dias de jogo` (`Dia 1 de jogo` = criação; cadastro e temas nos `Dias 2–22 de jogo`);
+  - Máquina de estados pura com ajustes discretos, tabela estática de pistas de mistério e faixas sugeridas (`30 min a 2 h`, níveis `0..10`, `3 a 5` Dogman iniciais).
+- **EM ABERTO:**
+  - Nome definitivo da criatura;
+  - Quantidade inicial de Dogman ao fim do `Dia 1 de jogo`;
+  - Falas de Tailson, pistas de mistério e valores exatos dos estágios do laboratório.
