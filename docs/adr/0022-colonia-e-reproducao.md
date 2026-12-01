@@ -1,7 +1,7 @@
 # ADR-0022 — Colônia e reprodução
 
-- **Status:** Aceito com pendências (2026-11-30)
-- **Decidido por:** Anderson (dono do produto)
+- **Status:** Proposto, com decisões do dono e suposições (2026-12-01)
+- **Autoria:** Decidido por: Anderson apenas nos itens em **DECIDIDO** na seção abaixo; os demais são suposições do revisor aguardando OK ou pontos em aberto.
 
 ## Contexto
 Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É preciso definir quando a reprodução acontece e o que ocorre quando um membro ou toda a colônia morre (ver glossário **Dia de jogo vs tempo real** no ADR-0021).
@@ -59,9 +59,28 @@ Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É precis
 - Sucessor precisa de falas próprias de transição (validadas pelo `Guard`).
 
 ## Pendências
+- **Colapsar `protegerInterlocutor` e `interlocutorParticipaDaReproducao` em uma chave só** assim que o dono confirmar a regra (o dono ainda não confirmou se o interlocutor fica fora da reprodução ou apenas protegido de ser absorvido).
 - Confirmar com o dono a chave **`interlocutorParticipaDaReproducao`** (padrão `false` com interlocutor fora da reprodução vs `true` com proteção apenas contra ser absorvido, que no caso de 2 membros força o interlocutor a absorvedor e morte no parto).
 - Com `interlocutorParticipaDaReproducao = false`, decidir o que fazer se o jogador escolher uma **gestante** como sucessor (viola a regra porque ela morre no parto): **recusar a escolha ou aceitar como drama?**
 - Definir se `escolherInterlocutor` com um **interlocutor vivo já definido** deve **trocar à força** (comportamento atual do motor) ou **recusar**.
 - Definir **idade mínima (`X` horas reais)** para um filhote se tornar membro elegível à reprodução (**a definir**).
 - Validar o valor inicial de ritmo (**`intervaloMedioAbsorcaoMs = 24 h` em tempo real**).
 - Escrever falas de comentário do sucessor sobre o anterior (passando pelo `Guard`).
+
+## Decisões do dono / Suposições / Em aberto
+- **DECIDIDO (Decidido por: Anderson):**
+  - Os Dogman têm antena (órgão reprodutor);
+  - Reprodução em dois momentos: na absorção pela antena o absorvido morre e o absorvedor continua; no parto quem pare morre;
+  - O jogador escolhe o interlocutor (`"justo que o jogador escolha"`);
+  - Eventos de reprodução e parto acontecem quando o jogador está assistindo.
+- **SUPOSIÇÃO (revisor; aguarda OK do dono):**
+  - Interlocutor fora da reprodução (`interlocutorParticipaDaReproducao = false`);
+  - Um ciclo por vez; intervalo médio de absorção `24 h` em tempo real com sorteio exponencial (`proximaAbsorcaoEmMs`);
+  - Gestação de `24 h` reais; `2 ou 3` filhotes no parto; filhote elegível após `12 h` reais; ativação no `Dia 3 de jogo`;
+  - Gestante morta por necessidade perde os filhotes;
+  - Sucessor também escolhido pelo jogador.
+- **EM ABERTO:**
+  - Colapsar `protegerInterlocutor` e `interlocutorParticipaDaReproducao` em uma chave só após confirmação do dono;
+  - Gestante como sucessor (recusar ou aceitar);
+  - O que a colônia faz com `1` membro além do novo ovo;
+  - Quantidade inicial de Dogman e falas do sucessor.
