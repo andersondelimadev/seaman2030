@@ -1,7 +1,7 @@
 # ADR-0025 — Regra de observação (eventos só com presença)
 
-- **Status:** Aceito com pendências (2026-11-30)
-- **Decidido por:** Anderson (dono do produto)
+- **Status:** Proposto, com decisões do dono e suposições (2026-12-01)
+- **Autoria:** Decidido por: Anderson apenas nos itens em **DECIDIDO** na seção abaixo; os demais são suposições do revisor aguardando OK ou pontos em aberto.
 
 ## Contexto
 Se absorções, partos ou mortes por necessidade ocorrerem enquanto o jogador está fora (ou dispararem todos juntos em lote ao voltar), o jogador perde o drama e recebe surpresas fora da tela. É preciso garantir que o jogador testemunhe os eventos que mudam a colônia.
@@ -31,3 +31,13 @@ Se absorções, partos ou mortes por necessidade ocorrerem enquanto o jogador es
 ## Pendências
 - Definir o que o Dogman diz quando cada evento acontece (falas passando pelo `Guard`).
 - **Animação resolvida no ADR-0026** (animações apenas para absorção e parto; animação de morte a definir no ADR-0026); falta definir se há **som** ao fundo durante os eventos.
+
+## Decisões do dono / Suposições / Em aberto
+- **DECIDIDO (Decidido por: Anderson):**
+  - Eventos de reprodução, parto e semelhantes acontecem **quando o jogador está assistindo**.
+- **SUPOSIÇÃO (revisor; aguarda OK do dono):**
+  - Disparo um por vez após atraso aleatório curto de presença (`1 a 5 min`);
+  - Ordem dos eventos pendentes ao voltar (cronológica; empate: `morte`, `parto`, `absorção`).
+- **EM ABERTO:**
+  - Falas do Dogman quando cada evento acontece;
+  - Som ao fundo durante os eventos e animação de morte (ver ADR-0026).
