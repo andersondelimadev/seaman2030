@@ -12,7 +12,7 @@ O personagem possui quatro estágios visuais (`ovo`, `larval`, `juvenil`, `quase
      - `estagioDoDogman(membro, diaDeJogo, agoraMs, cfg)` calcula `idadeEfetiva = (agoraMs - nascidoEmMs) * fatorEvolucao(diaDeJogo)`.
      - O estágio vem de **faixas de `idadeEfetiva`** (`larval` → `juvenil` → `quase-adulto`).
      - A tabela `fatorEvolucao(diaDeJogo)` por dia de jogo é **não decrescente** (a evolução acelera mais tarde na campanha para que um filhote nascido tarde alcance a conversa do dia).
-   - **Invariante:** o rosto **nunca regride** (`idadeEfetiva` e `fator` nunca diminuem).
+   - **Invariante e `estagioMaximo`:** o rosto **nunca regride**. Cada Dogman guarda o **maior estágio já mostrado (`estagioMaximo`)**, e o estágio exibido é sempre `max(salvo, calculado)`, garantindo que não haja regressão mesmo ao trocar `modoEvolucao` ou editar faixas. O **sucessor** do interlocutor é apenas um filhote que evolui pela regra normal.
 2. **Chave `modoEvolucao`:**
    - `modoEvolucao = "idade" | "campanha"`, com padrão **`"idade"`** (ajustável pelo debug, ADR-0024).
    - No modo `"campanha"`, usa `estagioDoDia(diaDeJogo)` por tabela para todos os membros.
@@ -43,4 +43,3 @@ O personagem possui quatro estágios visuais (`ovo`, `larval`, `juvenil`, `quase
 - Definir **tabela de fatores por dia de jogo** (dias `1` a `22` de jogo).
 - Avaliar e escrever **falas de comentário** sobre a mudança de estágio (passando pelo `Guard`).
 - Definir se haverá **animação de morte** (e como representá-la).
-- Definir **como o estágio do interlocutor é salvo ou recalculado** (garantindo não regressão entre sessões).
