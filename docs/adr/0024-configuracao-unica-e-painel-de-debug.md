@@ -16,7 +16,8 @@ Os números provisórios do jogo (aprovados pelo dono como valores iniciais em t
      - `filhotesMin >= 1` e `filhotesMin <= filhotesMax`;
      - `atrasoEventoMinMs > 0`, `atrasoEventoMaxMs > 0` e `atrasoEventoMinMs <= atrasoEventoMaxMs` (ADR-0025);
      - `gracaMorteMs > 0` (ADR-0023);
-     - `gestacaoMs`, `carenciaMs`, `janelaPresencaMs`, `intervaloMedioAbsorcaoMs` e `elegibilidadeFilhoteMs` `> 0`;
+     - `gestacaoMs`, `incubacaoMs` (inicial `5 min` reais, ADR-0022), `carenciaMs`, `janelaPresencaMs`, `intervaloMedioAbsorcaoMs` e `elegibilidadeFilhoteMs` `> 0`;
+     - `perdeOvosSeMaeMorrerAntes` booleano (ADR-0022);
      - **evolução (ADR-0026):** **faixas de maturidade** (`juvenil`, `quaseAdulto`: inteiras `>= 1` e estritamente crescentes, com estágios válidos; `tabelaDiaEstagio`, `fatoresPorDia`, `faixasIdadeEfetivaMs` e `modoEvolucao` descartados) e `maturidadeInicialSucessor = 0` (inteira `>= 0`; a maturidade herdada é guardada à parte no estado do sucessor).
 2. **Rotas de debug apenas em `dev/` (ADR-0017), atrás de flag explícita:**
    - Só existem com flag explícita de ambiente (ex.: `DEBUG_JOGO=1`), **nunca em produção**. Sem a flag, todas as rotas de debug respondem `404`.
