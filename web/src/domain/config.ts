@@ -128,16 +128,25 @@ function isBoolean(v: unknown): v is boolean {
   return typeof v === "boolean";
 }
 
+function definirPropriedade(alvo: Record<string, unknown>, chave: string, valor: unknown): void {
+  Object.defineProperty(alvo, chave, {
+    value: valor,
+    writable: true,
+    enumerable: true,
+    configurable: true,
+  });
+}
+
 function rejeitarChavesDesconhecidas(
   obj: Record<string, unknown>,
   permitidas: readonly string[],
   prefixo: string,
   erros: Record<string, string>,
 ): void {
-  for (const chave of Object.keys(obj)) {
+  for (const chave of Object.getOwnPropertyNames(obj)) {
     if (!permitidas.includes(chave)) {
       const path = prefixo ? `${prefixo}.${chave}` : chave;
-      erros[path] = "chave desconhecida";
+      definirPropriedade(erros, path, "chave desconhecida");
     }
   }
 }
@@ -376,8 +385,8 @@ function clonarObjeto(valor: unknown): unknown {
   if (Array.isArray(valor)) return valor.map(clonarObjeto);
   if (isPlainObject(valor)) {
     const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(valor)) {
-      out[k] = clonarObjeto(v);
+    for (const k of Object.getOwnPropertyNames(valor)) {
+      definirPropriedade(out, k, clonarObjeto(valor[k]));
     }
     return out;
   }
@@ -389,11 +398,16 @@ function mesclarSemMutar(base: unknown, parcial: unknown): unknown {
     return clonarObjeto(parcial);
   }
   const out: Record<string, unknown> = clonarObjeto(base) as Record<string, unknown>;
-  for (const [k, v] of Object.entries(parcial)) {
-    if (isPlainObject(v) && isPlainObject(out[k])) {
-      out[k] = mesclarSemMutar(out[k], v);
+  for (const k of Object.getOwnPropertyNames(parcial)) {
+    const v = parcial[k];
+    const temPropria =
+      k !== "__proto__" &&
+      k !== "constructor" &&
+      Object.prototype.hasOwnProperty.call(out, k);
+    if (temPropria && isPlainObject(v) && isPlainObject(out[k])) {
+      definirPropriedade(out, k, mesclarSemMutar(out[k], v));
     } else {
-      out[k] = clonarObjeto(v);
+      definirPropriedade(out, k, clonarObjeto(v));
     }
   }
   return out;

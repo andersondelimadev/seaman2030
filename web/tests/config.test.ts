@@ -64,6 +64,90 @@ describe("config.ts — configuracao unica e validacao estrita (ADR-0024)", () =
     expect(minUm.ok).toBe(true);
   });
 
+  it("fronteira: limiar 1 passa e 1.01 falha", () => {
+    const ok1 = aplicarConfig(CONFIG_JOGO_INICIAL, { vida: { limiares: [1, 0.35, 0.15, 0.0] } });
+    expect(ok1.ok).toBe(true);
+
+    const falha = aplicarConfig(CONFIG_JOGO_INICIAL, {
+      vida: { limiares: [1.01, 0.35, 0.15, 0.0] },
+    });
+    expect(falha.ok).toBe(false);
+    if (!falha.ok) expect(falha.erros["vida.limiares"]).toBeDefined();
+  });
+
+  it("fronteira: limiar 0 passa e -0.01 falha", () => {
+    const ok0 = aplicarConfig(CONFIG_JOGO_INICIAL, { vida: { limiares: [0.6, 0.35, 0.15, 0] } });
+    expect(ok0.ok).toBe(true);
+
+    const falha = aplicarConfig(CONFIG_JOGO_INICIAL, {
+      vida: { limiares: [0.6, 0.35, 0.15, -0.01] },
+    });
+    expect(falha.ok).toBe(false);
+    if (!falha.ok) expect(falha.erros["vida.limiares"]).toBeDefined();
+  });
+
+  it("fronteira: faixas de idade iguais falham", () => {
+    const igual = aplicarConfig(CONFIG_JOGO_INICIAL, {
+      evolucao: {
+        faixasIdadeEfetivaMs: { juvenil: 120 * 3600_000, quaseAdulto: 120 * 3600_000 },
+      },
+    });
+    expect(igual.ok).toBe(false);
+    if (!igual.ok) {
+      expect(igual.erros["evolucao.faixasIdadeEfetivaMs.juvenil"]).toBeDefined();
+    }
+  });
+
+  it("fronteira: atrasoMin == atrasoMax passa", () => {
+    const igual = aplicarConfig(CONFIG_JOGO_INICIAL, {
+      observacao: { atrasoEventoMinMs: 5 * 60_000, atrasoEventoMaxMs: 5 * 60_000 },
+    });
+    expect(igual.ok).toBe(true);
+  });
+
+  it("fronteira: chancePorTick 1 passa e 1.01 falha", () => {
+    const ok1 = aplicarConfig(CONFIG_JOGO_INICIAL, { colonia: { chancePorTick: 1 } });
+    expect(ok1.ok).toBe(true);
+
+    const falha = aplicarConfig(CONFIG_JOGO_INICIAL, { colonia: { chancePorTick: 1.01 } });
+    expect(falha.ok).toBe(false);
+    if (!falha.ok) expect(falha.erros["colonia.chancePorTick"]).toBeDefined();
+  });
+
+  it("recusa __proto__ e constructor em qualquer nivel com chave desconhecida sem alterar prototipos", () => {
+    const casos: { json: string; caminho: string }[] = [
+      { json: '{"__proto__":{"polluted":1}}', caminho: "__proto__" },
+      { json: '{"colonia":{"__proto__":{"polluted":1}}}', caminho: "colonia.__proto__" },
+      { json: '{"vida":{"porNecessidade":{"__proto__":{"polluted":1}}}}', caminho: "vida.porNecessidade.__proto__" },
+      { json: '{"constructor":{"prototype":{"polluted":1}}}', caminho: "constructor" },
+      { json: '{"observacao":{"constructor":1}}', caminho: "observacao.constructor" },
+    ];
+
+    for (const c of casos) {
+      const payload = JSON.parse(c.json) as unknown;
+      const rAplicar = aplicarConfig(CONFIG_JOGO_INICIAL, payload);
+      expect(rAplicar.ok).toBe(false);
+      if (!rAplicar.ok) {
+        expect(Object.getOwnPropertyDescriptor(rAplicar.erros, c.caminho)?.value).toBe(
+          "chave desconhecida",
+        );
+      }
+      expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+    }
+
+    const direto = JSON.parse(
+      JSON.stringify(CONFIG_JOGO_INICIAL).replace(/\}$/, ',"__proto__":{"polluted":1}}'),
+    ) as unknown;
+    const rValidar = validarConfig(direto);
+    expect(rValidar.ok).toBe(false);
+    if (!rValidar.ok) {
+      expect(Object.getOwnPropertyDescriptor(rValidar.erros, "__proto__")?.value).toBe(
+        "chave desconhecida",
+      );
+    }
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+  });
+
   it("rejeita texto, null, NaN, Infinity, negativos, nao-inteiros e chaves desconhecidas", () => {
     const casos: { parcial: unknown; caminho: string }[] = [
       { parcial: { vida: { carenciaMs: "1000" } }, caminho: "vida.carenciaMs" },
