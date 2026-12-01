@@ -29,11 +29,13 @@ Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É precis
    - **Duração da gestação:** **`24 h` reais** pelo relógio do servidor (**inicial, ajustável**).
    - **Momento 2 — Postura de ovos e incubação:** ao fim da gestação (aplicada só com presença, ADR-0025), a **gestante bota `N = 2` ou `3` ovos** (sorteado via `Rng` injetado, **inicial, ajustável**) **e logo morre** (evento `morteDaMae`); os ovos ficam em **incubação** por `colonia.incubacaoMs` (inicial **`5 min` reais**, provisório e ajustável pelo debug) contados da postura até racharem com presença e gerarem os novos Dogman.
    - **Gestante morta por necessidade antes da postura (`perdeOvosSeMaeMorrerAntes`):** controlado pela chave booleana `colonia.perdeOvosSeMaeMorrerAntes` (padrão **`true` = SUPOSIÇÃO a revisar**): com `true`, os ovos/filhotes se perdem quando a gestante morre de sede ou fome antes da postura; com `false`, ela bota os ovos ao morrer.
-3. **Sucessão, ovos e extinção:**
+3. **Sucessão, ciclo natural, abandono e extinção:**
    - **Qualquer Dogman pode morrer** (gestante ao botar ovos, por necessidade, ou absorvido quando elegível).
    - **Sucessor (incluindo gestante):** se o interlocutor morrer, o sucessor é **escolhido pelo jogador entre os sobreviventes** (**inicial, ajustável**) e a escolha **vira fato guardado** (ADR-0003, ADR-0016). **A gestante PODE ser sucessora** (decidido em 2026-12-01): pode sobrar um só Dogman gestante, que bota ovos e logo morre; depois de um tempo os ovos racham e os novos Dogman falam com o jogador. O sucessor **herda a ficha e os fatos**, **não herda humor nem rancor** (ADR-0014/0015), e comenta o anterior na primeira fala.
-   - **`0` vivos com ovos NÃO é extinção:** enquanto houver ovos incubando, a colônia permanece ativa aguardando a eclosão.
-   - **Colônia extinta (`0` vivos e `0` ovos):** nasce um **novo ovo**, reiniciando o ciclo **mantendo a ficha** do jogador.
+   - **Separação entre (1) ciclo natural e (2) abandono (DECIDIDO, 2026-12-01):**
+     1. **Ciclo natural:** o Dogman deixa ovos, morre, e os ovos racham em novos animais; isso permanece. **`0` vivos com ovos NÃO é extinção.**
+     2. **Abandono** (ex.: uma semana sem atenção, `0` vivos e `0` ovos): o jogador volta e **só há o bicho morto, sem vida, no chão, sem cerimônia**; o jogador **pode escolher reiniciar o save desde o começo, só se quiser**.
+   - **SUPOSIÇÃO SUPERADA (não foi decisão do dono):** a regra anterior *"colônia extinta (`0` vivos e `0` ovos): nasce um novo ovo mantendo a ficha"* é superada pela situação **(2) Abandono**. *(Nota: `reiniciarPorExtincao` em `web/src/domain/colonia.ts` hoje faz o reinício automático e deverá mudar apenas quando o dono pedir — não alterar código agora.)*
 4. **Invariantes obrigatórias (testes de propriedade):**
    - A população viva e a quantidade de ovos nunca são negativas (`populacao >= 0`, `ovos >= 0`).
    - **`0` vivos com `ovos > 0` não é extinção.**
@@ -77,14 +79,18 @@ Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É precis
   - Eventos de reprodução e parto acontecem quando o jogador está assistindo;
   - (2026-12-01) **A gestante PODE ser sucessora:** pode sobrar um só Dogman, que **bota ovos e logo morre**; depois de um tempo **os ovos racham** e os novos Dogman falam com o jogador (cria o estado `"ovo"` fora da tela com incubação, e `0` vivos com ovos **não** é extinção);
   - (2026-12-01) **Incubação inicial de `5 minutos` reais** (*"Ovos demorar cerca de 5 minutos para rachar"*, valor provisório ajustável pelo debug em `colonia.incubacaoMs`, contado da postura);
-  - (2026-12-01) **O jogador vê a morte da mãe na postura** (*"Se a mãe morre botando ovos, o jogador tem que ver isso"* — postura só aplicada com presença, ADR-0025).
+  - (2026-12-01) **O jogador vê a morte da mãe na postura** (*"Se a mãe morre botando ovos, o jogador tem que ver isso"* — postura só aplicada com presença, ADR-0025);
+  - (2026-12-01) **Ciclo natural vs abandono:** no ciclo natural o Dogman deixa ovos, morre, e os ovos racham em novos animais; no abandono (ex.: uma semana sem atenção), o jogador volta e só há o bicho morto, sem vida, no chão, **sem cerimônia**, podendo escolher reiniciar o save desde o começo, **só se quiser**.
 - **SUPOSIÇÃO (revisor; aguarda OK do dono):**
   - Interlocutor fora da reprodução (`interlocutorParticipaDaReproducao = false`);
   - Um ciclo por vez; intervalo médio de absorção `24 h` em tempo real com sorteio exponencial (`proximaAbsorcaoEmMs`);
   - Gestação de `24 h` reais; `2 ou 3` filhotes/ovos; filhote elegível após `12 h` reais; ativação no `Dia 3 de jogo`;
   - **SUPOSIÇÃO a revisar:** `perdeOvosSeMaeMorrerAntes = true` (gestante morta por necessidade antes da postura perde os ovos/filhotes; conflita com o desenho de postura de ovos);
+  - **SUPOSIÇÃO SUPERADA:** reinício automático com novo ovo mantendo a ficha quando `0` vivos e `0` ovos (superada pela decisão de abandono em 2026-12-01);
   - Sucessor também escolhido pelo jogador.
 - **EM ABERTO:**
+  - Se `"desde o começo"` no reinício após abandono inclui consentimento e apelido;
+  - Se o Tailson comenta a morte por abandono;
+  - Como o jogador pede para recomeçar;
   - Colapsar `protegerInterlocutor` e `interlocutorParticipaDaReproducao` em uma chave só após confirmação do dono;
-  - O que a colônia faz com `1` membro não gestante além do novo ovo ao morrer;
   - Falas do sucessor comentando o anterior.
