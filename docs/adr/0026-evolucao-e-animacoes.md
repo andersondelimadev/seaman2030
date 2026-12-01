@@ -1,7 +1,7 @@
 # ADR-0026 — Evolução por maturidade de conversas e escopo de animações
 
-- **Status:** Aceito com pendências (2026-12-01 — decisão corrigida pelo dono)
-- **Decidido por:** Anderson (dono do produto)
+- **Status:** Proposto, com decisões do dono e suposições (2026-12-01)
+- **Autoria:** Decidido por: Anderson apenas nos itens em **DECIDIDO** na seção abaixo; os demais são suposições do revisor aguardando OK ou pontos em aberto.
 
 ## Contexto
 O personagem possui quatro estágios visuais (`ovo`, `larval`, `juvenil`, `quase-adulto`, ADR-0008) ao longo da campanha de `22 dias de jogo` (ADR-0021). Pela decisão do dono, o Dogman **só evolui quando absorve conversas**: tempo real corrido não faz o rosto crescer.
@@ -42,3 +42,17 @@ O personagem possui quatro estágios visuais (`ovo`, `larval`, `juvenil`, `quase
 - Validar as faixas iniciais de maturidade (`juvenil >= 7`, `quase-adulto >= 14`).
 - Avaliar e escrever **falas de comentário** sobre a mudança de estágio (passando pelo `Guard`).
 - Definir se haverá **animação de morte** (e como representá-la).
+
+## Decisões do dono / Suposições / Em aberto
+- **DECIDIDO (Decidido por: Anderson):**
+  - Mudanças de corpo e rosto acontecem fora da tela, **sem animação de evolução**; só há animação de procriação (absorção) e de parir;
+  - O bicho **só evolui de verdade quando absorve as conversas** (evolução ligada às conversas, não ao relógio).
+- **SUPOSIÇÃO (revisor; aguarda OK do dono):**
+  - Faixas de maturidade `7` (`juvenil`) e `14` (`quase-adulto`);
+  - Só o interlocutor ganha maturidade e os demais ficam `larval`;
+  - O sucessor nasce pequeno (`larval`) e assume o estágio herdado (`maturidadeHerdada`) após o primeiro dia de conversa (`"1 dia"` entendido como `1` dia de conversa de jogo);
+  - `estagioMaximo` guardado por Dogman para impedir regressão.
+- **EM ABERTO:**
+  - Animação de morte;
+  - Falas de comentário sobre a evolução;
+  - Confirmação do sentido de `"1 dia"` pelo dono.
