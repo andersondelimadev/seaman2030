@@ -17,8 +17,8 @@ Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É precis
      1. **Espera da próxima absorção:** sorteia-se com o `Rng` determinístico injetado o instante da próxima absorção (`agora + intervalo`, onde `intervalo` segue distribuição exponencial com média `intervaloMedioAbsorcaoMs`, inicial **`24 h` em tempo real**, **ajustável**). Esse instante fica salvo como `proximaAbsorcaoEmMs` e significa **"não antes de"**.
      2. **Absorção:** quando o relógio passa de `proximaAbsorcaoEmMs` **e o jogador está presente**, a absorção é aplicada depois do atraso aleatório curto do ADR-0025 (o absorvido morre; o absorvedor entra em gestação).
      3. **Gestação:** dura **`24 h` reais** (**inicial, ajustável**), contados a partir da **absorção real**.
-     4. **Parto:** quando a gestação vence **e o jogador está presente**, o parto é aplicado depois do atraso aleatório curto do ADR-0025 (a gestante morre e nascem `N = 2` ou `3` filhotes).
-     5. **Novo sorteio:** ao concluir o parto, sorteia-se um novo `proximaAbsorcaoEmMs`.
+     4. **Postura de ovos e morte da mãe (parto):** quando a gestação vence, a gestante **bota `N = 2` ou `3` ovos e logo morre**; os ovos entram no **estado `"ovo"`** (fora da tela, com **incubação** cujo tempo ainda está **em aberto**, sem valor definido). Depois do tempo de incubação, **os ovos racham** e nascem os novos Dogman, que passam a poder falar com o jogador (com presença, ADR-0025).
+     5. **Novo sorteio:** ao concluir o ciclo, sorteia-se um novo `proximaAbsorcaoEmMs`.
    - Substitui o antigo `chancePorTick = 0.25` por tick de `1 min` (que fazia uma colônia absorver tudo nos primeiros `~10 min` e parir junto `24 h` reais depois) e não usa catch-up em lote.
    - **Chave `interlocutorParticipaDaReproducao`:** padrão **`false`** (**inicial, ajustável, decisão do dono ainda a confirmar**).
      - Com **`false`**: o **interlocutor fica fora do sorteio** de absorvido e de absorvedor (no Seaman original a reprodução é um evento de fundo: um terceiro conversa com o jogador enquanto um absorve outro); sem **2 não interlocutores elegíveis**, não há reprodução.
@@ -27,17 +27,19 @@ Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É precis
    - **Caso de 1 membro (ou menos de 2 elegíveis para a chave ativa):** **sem reprodução**, colônia estável; se esse único membro morrer (por necessidade), nasce um **novo ovo** (**padrão inicial, ajustável**).
    - **Momento 1 — Absorção de nutrientes pela antena:** o **absorvido morre**; o absorvedor continua vivo e passa ao estado **gestante**.
    - **Duração da gestação:** **`24 h` reais** pelo relógio do servidor (**inicial, ajustável**).
-   - **Momento 2 — Parto:** ao fim da gestação, a **gestante** (o absorvedor) **morre** e nascem `N = 2` ou `3` filhotes, sorteado via `Rng` injetado (**inicial, ajustável**).
-   - **Gestante morta por necessidade antes do parto:** se a gestante morrer por sede ou fome (ADR-0023) antes de completar a gestação, **os filhotes se perdem** (**inicial, ajustável**).
-3. **Sucessão e extinção:**
-   - **Qualquer Dogman pode morrer** (gestante no parto, por necessidade, ou absorvido quando não for o interlocutor protegido).
-   - **Sucessor:** se o interlocutor morrer, o sucessor é **escolhido pelo jogador entre os sobreviventes** (**inicial, ajustável**) e a escolha **vira fato guardado** (ADR-0003, ADR-0016); o sucessor **herda a ficha e os fatos**, **não herda humor nem rancor** (ADR-0014/0015), e comenta o anterior na primeira fala.
-   - **Colônia extinta:** nasce um **novo ovo**, reiniciando o ciclo **mantendo a ficha** do jogador.
+   - **Momento 2 — Postura de ovos e incubação:** ao fim da gestação, a **gestante bota `N = 2` ou `3` ovos** (sorteado via `Rng` injetado, **inicial, ajustável**) **e logo morre**; os ovos ficam em **incubação** (duração **em aberto**) até racharem e gerarem os novos Dogman.
+   - **Gestante morta por necessidade antes do parto:** se a gestante morrer por sede ou fome (ADR-0023) antes de completar a gestação, **os filhotes se perdem** (**SUPOSIÇÃO a revisar**, pois conflita com o novo desenho em que a gestante bota ovos antes de morrer).
+3. **Sucessão, ovos e extinção:**
+   - **Qualquer Dogman pode morrer** (gestante ao botar ovos, por necessidade, ou absorvido quando elegível).
+   - **Sucessor (incluindo gestante):** se o interlocutor morrer, o sucessor é **escolhido pelo jogador entre os sobreviventes** (**inicial, ajustável**) e a escolha **vira fato guardado** (ADR-0003, ADR-0016). **A gestante PODE ser sucessora** (decidido em 2026-12-01): pode sobrar um só Dogman gestante, que bota ovos e logo morre; depois de um tempo os ovos racham e os novos Dogman falam com o jogador. O sucessor **herda a ficha e os fatos**, **não herda humor nem rancor** (ADR-0014/0015), e comenta o anterior na primeira fala.
+   - **`0` vivos com ovos NÃO é extinção:** enquanto houver ovos incubando, a colônia permanece ativa aguardando a eclosão.
+   - **Colônia extinta (`0` vivos e `0` ovos):** nasce um **novo ovo**, reiniciando o ciclo **mantendo a ficha** do jogador.
 4. **Invariantes obrigatórias (testes de propriedade):**
-   - A população nunca é negativa (`populacao >= 0`).
-   - Sempre há **no máximo um interlocutor** (0 se extinta, 1 se ativa).
-   - **Gestante não absorve de novo até parir.**
-   - **Membro morto nunca mantém `interlocutor = true` nem `gestacao` definida** (limpo na absorção, no parto e na morte por necessidade).
+   - A população viva e a quantidade de ovos nunca são negativas (`populacao >= 0`, `ovos >= 0`).
+   - **`0` vivos com `ovos > 0` não é extinção.**
+   - Sempre há **no máximo um interlocutor** (0 se sem vivos, 1 se houver interlocutor vivo).
+   - **Gestante não absorve de novo até botar os ovos.**
+   - **Membro morto nunca mantém `interlocutor = true` nem `gestacao` definida** (limpo na absorção, na postura/parto e na morte por necessidade).
 
 ## Concessões
 
@@ -59,9 +61,11 @@ Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É precis
 - Sucessor precisa de falas próprias de transição (validadas pelo `Guard`).
 
 ## Pendências
+- Definir o **tempo de incubação dos ovos** (em aberto: o dono ainda não definiu valor).
+- Definir **se o jogador vê a morte da mãe ao botar os ovos** (em aberto).
+- Revisar a suposição **"gestante morta por necessidade perde os filhotes"**, pois conflita com o desenho de postura de ovos.
 - **Colapsar `protegerInterlocutor` e `interlocutorParticipaDaReproducao` em uma chave só** assim que o dono confirmar a regra (o dono ainda não confirmou se o interlocutor fica fora da reprodução ou apenas protegido de ser absorvido).
-- Confirmar com o dono a chave **`interlocutorParticipaDaReproducao`** (padrão `false` com interlocutor fora da reprodução vs `true` com proteção apenas contra ser absorvido, que no caso de 2 membros força o interlocutor a absorvedor e morte no parto).
-- Com `interlocutorParticipaDaReproducao = false`, decidir o que fazer se o jogador escolher uma **gestante** como sucessor (viola a regra porque ela morre no parto): **recusar a escolha ou aceitar como drama?**
+- Confirmar com o dono a chave **`interlocutorParticipaDaReproducao`** (padrão `false` com interlocutor fora da reprodução vs `true` com proteção apenas contra ser absorvido).
 - Definir se `escolherInterlocutor` com um **interlocutor vivo já definido** deve **trocar à força** (comportamento atual do motor) ou **recusar**.
 - Definir **idade mínima (`X` horas reais)** para um filhote se tornar membro elegível à reprodução (**a definir**).
 - Validar o valor inicial de ritmo (**`intervaloMedioAbsorcaoMs = 24 h` em tempo real**).
@@ -69,18 +73,20 @@ Ao final do Dia 1 de jogo nascem vários Dogman formando uma colônia. É precis
 
 ## Decisões do dono / Suposições / Em aberto
 - **DECIDIDO (Decidido por: Anderson):**
-  - Os Dogman têm antena (órgão reprodutor);
+  - Os Dogman têm antena (órgão reprodutor); quantidade inicial ao fim do `Dia 1 de jogo`: **`5` Dogman** (2026-12-01);
   - Reprodução em dois momentos: na absorção pela antena o absorvido morre e o absorvedor continua; no parto quem pare morre;
   - O jogador escolhe o interlocutor (`"justo que o jogador escolha"`);
-  - Eventos de reprodução e parto acontecem quando o jogador está assistindo.
+  - Eventos de reprodução e parto acontecem quando o jogador está assistindo;
+  - (2026-12-01) **A gestante PODE ser sucessora:** pode sobrar um só Dogman, que **bota ovos e logo morre**; depois de um tempo **os ovos racham** e os novos Dogman falam com o jogador (cria o estado `"ovo"` fora da tela com incubação, e `0` vivos com ovos **não** é extinção).
 - **SUPOSIÇÃO (revisor; aguarda OK do dono):**
   - Interlocutor fora da reprodução (`interlocutorParticipaDaReproducao = false`);
   - Um ciclo por vez; intervalo médio de absorção `24 h` em tempo real com sorteio exponencial (`proximaAbsorcaoEmMs`);
-  - Gestação de `24 h` reais; `2 ou 3` filhotes no parto; filhote elegível após `12 h` reais; ativação no `Dia 3 de jogo`;
-  - Gestante morta por necessidade perde os filhotes;
+  - Gestação de `24 h` reais; `2 ou 3` filhotes/ovos; filhote elegível após `12 h` reais; ativação no `Dia 3 de jogo`;
+  - **SUPOSIÇÃO a revisar:** gestante morta por necessidade perde os filhotes (conflita com o novo desenho de postura de ovos);
   - Sucessor também escolhido pelo jogador.
 - **EM ABERTO:**
+  - **Tempo de incubação dos ovos** (o dono ainda não deu valor);
+  - **Se o jogador vê a morte da mãe ao botar os ovos**;
   - Colapsar `protegerInterlocutor` e `interlocutorParticipaDaReproducao` em uma chave só após confirmação do dono;
-  - Gestante como sucessor (recusar ou aceitar);
-  - O que a colônia faz com `1` membro além do novo ovo;
-  - Quantidade inicial de Dogman e falas do sucessor.
+  - O que a colônia faz com `1` membro não gestante além do novo ovo ao morrer;
+  - Falas do sucessor comentando o anterior.
