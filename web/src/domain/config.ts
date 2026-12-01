@@ -6,12 +6,7 @@ import { CONFIG_VIDA_INICIAL, type ConfigVida, type Necessidade } from "./vida";
 export type EstagioJogo = "ovo" | "larval" | "juvenil" | "quase-adulto";
 export type ModoEvolucao = "idade" | "campanha";
 
-export type ConfigColoniaJogo = ConfigColonia & {
-  /** Suposicao inicial, ajustavel (ADR-0022). */
-  intervaloMedioAbsorcaoMs: number;
-  /** Suposicao inicial, ajustavel (ADR-0022). */
-  interlocutorParticipaDaReproducao: boolean;
-};
+export type ConfigColoniaJogo = ConfigColonia;
 
 export type ConfigObservacao = {
   /** Suposicao inicial, ajustavel (ADR-0025). */
@@ -81,10 +76,6 @@ export const CONFIG_JOGO_INICIAL: ConfigJogo = {
   },
   colonia: {
     ...CONFIG_COLONIA_INICIAL,
-    // Suposicao inicial, ajustavel (ADR-0022): 24 h reais de intervalo medio.
-    intervaloMedioAbsorcaoMs: 24 * HORA_MS,
-    // Suposicao inicial, ajustavel (ADR-0022): interlocutor fora da reproducao.
-    interlocutorParticipaDaReproducao: false,
   },
   observacao: {
     // Suposicao inicial, ajustavel (ADR-0025): 1 a 5 min de presenca.
@@ -220,14 +211,15 @@ function validarColonia(raw: unknown, erros: Record<string, string>): void {
     raw,
     [
       "protegerInterlocutor",
+      "interlocutorParticipaDaReproducao",
       "gestacaoMs",
+      "incubacaoMs",
       "elegibilidadeFilhoteMs",
       "filhotesMin",
       "filhotesMax",
       "reproducaoDesdeDiaDeJogo",
-      "chancePorTick",
       "intervaloMedioAbsorcaoMs",
-      "interlocutorParticipaDaReproducao",
+      "perdeOvosSeMaeMorrerAntes",
     ],
     "colonia",
     erros,
@@ -239,22 +231,20 @@ function validarColonia(raw: unknown, erros: Record<string, string>): void {
   if (!isBoolean(raw.interlocutorParticipaDaReproducao)) {
     erros["colonia.interlocutorParticipaDaReproducao"] = "deve ser booleano";
   }
+  if (!isBoolean(raw.perdeOvosSeMaeMorrerAntes)) {
+    erros["colonia.perdeOvosSeMaeMorrerAntes"] = "deve ser booleano";
+  }
   if (!isFinitePositive(raw.gestacaoMs)) {
     erros["colonia.gestacaoMs"] = "deve ser numero finito > 0";
+  }
+  if (!isFinitePositive(raw.incubacaoMs)) {
+    erros["colonia.incubacaoMs"] = "deve ser numero finito > 0";
   }
   if (!isFinitePositive(raw.elegibilidadeFilhoteMs)) {
     erros["colonia.elegibilidadeFilhoteMs"] = "deve ser numero finito > 0";
   }
   if (!isFinitePositive(raw.intervaloMedioAbsorcaoMs)) {
     erros["colonia.intervaloMedioAbsorcaoMs"] = "deve ser numero finito > 0";
-  }
-  if (
-    typeof raw.chancePorTick !== "number" ||
-    !Number.isFinite(raw.chancePorTick) ||
-    raw.chancePorTick < 0 ||
-    raw.chancePorTick > 1
-  ) {
-    erros["colonia.chancePorTick"] = "deve ser numero finito em [0, 1]";
   }
   if (!isPositiveInt(raw.reproducaoDesdeDiaDeJogo)) {
     erros["colonia.reproducaoDesdeDiaDeJogo"] = "deve ser inteiro >= 1";

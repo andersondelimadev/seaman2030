@@ -105,13 +105,26 @@ describe("config.ts — configuracao unica e validacao estrita (ADR-0024)", () =
     expect(igual.ok).toBe(true);
   });
 
-  it("fronteira: chancePorTick 1 passa e 1.01 falha", () => {
-    const ok1 = aplicarConfig(CONFIG_JOGO_INICIAL, { colonia: { chancePorTick: 1 } });
-    expect(ok1.ok).toBe(true);
+  it("fronteira: incubacaoMs 0 falha e 1 passa; perdeOvosSeMaeMorrerAntes exige booleano", () => {
+    const zero = aplicarConfig(CONFIG_JOGO_INICIAL, { colonia: { incubacaoMs: 0 } });
+    expect(zero.ok).toBe(false);
+    if (!zero.ok) expect(zero.erros["colonia.incubacaoMs"]).toBeDefined();
 
-    const falha = aplicarConfig(CONFIG_JOGO_INICIAL, { colonia: { chancePorTick: 1.01 } });
-    expect(falha.ok).toBe(false);
-    if (!falha.ok) expect(falha.erros["colonia.chancePorTick"]).toBeDefined();
+    const um = aplicarConfig(CONFIG_JOGO_INICIAL, { colonia: { incubacaoMs: 1 } });
+    expect(um.ok).toBe(true);
+
+    const boolOk = aplicarConfig(CONFIG_JOGO_INICIAL, {
+      colonia: { perdeOvosSeMaeMorrerAntes: false },
+    });
+    expect(boolOk.ok).toBe(true);
+
+    const boolInvalido = aplicarConfig(CONFIG_JOGO_INICIAL, {
+      colonia: { perdeOvosSeMaeMorrerAntes: "sim" },
+    });
+    expect(boolInvalido.ok).toBe(false);
+    if (!boolInvalido.ok) {
+      expect(boolInvalido.erros["colonia.perdeOvosSeMaeMorrerAntes"]).toBeDefined();
+    }
   });
 
   it("recusa __proto__ e constructor em qualquer nivel com chave desconhecida sem alterar prototipos", () => {
