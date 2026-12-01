@@ -64,6 +64,9 @@ const opArb: fc.Arbitrary<Op> = fc.oneof(
       raw: JSON.stringify({ sessao, apelido, mensagem }),
     })),
   fc.constantFrom("/turn", "/consentimento", "/reset").map<Op>((url) => ({ method: "POST", url, raw: "{nao-json" })),
+  fc
+    .tuple(fc.constantFrom("/turn", "/consentimento", "/reset"), fc.constantFrom("null", "5", "[]", "\"texto\"", "{}"))
+    .map<Op>(([url, raw]) => ({ method: "POST", url, raw })),
   fc.constantFrom("/turn", "/consentimento", "/reset").map<Op>((url) => ({ method: "POST", url, raw: "x".repeat(16 * 1024 + 1) })),
   fc.constantFrom<Op>(
     { method: "GET", url: "/turn" },
