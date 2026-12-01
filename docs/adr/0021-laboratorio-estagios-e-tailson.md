@@ -12,9 +12,10 @@ Antes da conversa com a criatura, o jogador precisa preparar o ambiente no Dia 1
 
 ## Decisão
 1. **Dia 1 de jogo é a criação (cadastro passa para o Dia 2 de jogo):**
-   - Estágios em sequência: preparar o local (gramado e umidade) → colocar o ovo → uma salamandra comum engole o ovo → a salamandra sofre por um tempo → a salamandra morre e vários **Dogman** saem, com sons de bebê (representação sugerida, não detalhada) → fim do Dia 1 de jogo.
+   - Estágios em sequência: preparar o local (gramado e umidade) → colocar o ovo → uma salamandra comum engole o ovo → a salamandra sofre por um tempo → a salamandra morre e saem **`5` Dogman iniciais** (decidido em 2026-12-01; configurável), com sons de bebê (representação sugerida, não detalhada) → fim do Dia 1 de jogo.
    - Do **Dia 2 de jogo em diante**, o jogador conversa com um Dogman; o fluxo de cadastro (ADR-0016/0018/0019) passa para o Dia 2 de jogo.
-   - O nome **"Dogman"** é provisório (possível conflito com obras existentes; revisar antes de divulgação).
+   - O nome **"Dogman"** é mantido por ora como provisório (decidido em 2026-12-01; revisar nome definitivo antes de divulgação).
+   - **Morte:** por ora representada **apenas por uma descrição de `"morto"`**, sem animação (decidido em 2026-12-01).
 2. **Máquina de estados pura:** os estágios e transições do laboratório rodam em função pura no domínio, com **relógio injetado** (nunca `Date` dentro de `domain/`). As entradas do jogador no Dia 1 de jogo são **ajustes discretos** (ex.: gramado, umidade) validados no servidor, com testes de fronteira.
 3. **Tailson Silva (narrador/assistente):**
    - Aparece no menu ao iniciar (boas-vindas e agradecimento).
@@ -38,7 +39,6 @@ Antes da conversa com a criatura, o jogador precisa preparar o ambiente no Dia 1
 ## Pendências
 - Definir tempo exato de sofrimento da salamandra até a morte: **a definir (sugestão: 30 minutos a 2 horas ou N ticks)**.
 - Definir faixas/valores exatos dos ajustes discretos de gramado e umidade: **a definir (sugestão: níveis inteiros de 0 a 10)**.
-- Definir quantidade inicial de Dogman que saem ao fim do Dia 1 de jogo: **a definir (sugestão: 3 a 5)**.
 - Escolher nome definitivo para substituir "Dogman" antes de divulgação pública.
 - Escrever a tabela de pistas de mistério por dia de jogo e as falas de Tailson.
 
@@ -46,11 +46,12 @@ Antes da conversa com a criatura, o jogador precisa preparar o ambiente no Dia 1
 - **DECIDIDO (Decidido por: Anderson):**
   - `Dia 1 de jogo` é a criação no laboratório;
   - Tailson Silva é narrador no menu e assistente (sem LLM);
-  - Criatura com nome provisório `"Dogman"`.
+  - (2026-12-01) Nome da criatura por ora: **`"Dogman"`**;
+  - (2026-12-01) Morte: **por ora só uma descrição de `"morto"`**, sem animação;
+  - (2026-12-01) Quantidade inicial ao fim do `Dia 1 de jogo`: **`5` Dogman**.
 - **SUPOSIÇÃO (revisor; aguarda OK do dono):**
   - Campanha de `22 dias de jogo` (`Dia 1 de jogo` = criação; cadastro e temas nos `Dias 2–22 de jogo`);
-  - Máquina de estados pura com ajustes discretos, tabela estática de pistas de mistério e faixas sugeridas (`30 min a 2 h`, níveis `0..10`, `3 a 5` Dogman iniciais).
+  - Máquina de estados pura com ajustes discretos, tabela estática de pistas de mistério e faixas sugeridas (`30 min a 2 h`, níveis `0..10`).
 - **EM ABERTO:**
-  - Nome definitivo da criatura;
-  - Quantidade inicial de Dogman ao fim do `Dia 1 de jogo`;
+  - Nome definitivo da criatura (para divulgação);
   - Falas de Tailson, pistas de mistério e valores exatos dos estágios do laboratório.
