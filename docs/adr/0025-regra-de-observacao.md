@@ -8,12 +8,12 @@ Se absorções, partos ou mortes por necessidade ocorrerem enquanto o jogador es
 
 ## Decisão
 1. **Eventos que mudam a população só são aplicados com o jogador presente:**
-   - Aplica-se a **absorção**, **parto** e **morte por necessidade**.
+   - Aplica-se a **absorção**, **postura de ovos com morte da mãe**, **eclosão dos ovos** e **morte por necessidade**.
    - A definição de **presença** é a mesma do ADR-0023 (atividade recente na janela configurada).
 2. **Pendentes na ausência, disparo um por vez após atraso curto:**
    - Na ausência, o evento fica **pendente** (estado implícito: o relógio em tempo real já passou do instante previsto no ADR-0022 ou ADR-0023).
    - Ao o jogador voltar e ficar presente, os eventos pendentes disparam **um por vez**, **nunca em rajada**, cada um depois de um **atraso aleatório curto de presença** (`atrasoEventoMinMs` a `atrasoEventoMaxMs`, inicial **`1 a 5 min` de presença**, **ajustável**, sorteado com `Rng` injetado).
-   - **Ordem dos eventos pendentes ao voltar:** ordenados em **ordem cronológica pelo instante de vencimento**; em caso de **empate**, aplica-se **morte antes de parto antes de absorção** (`morte > parto > absorção`, **padrão inicial, ajustável**).
+   - **Ordem dos eventos pendentes ao voltar (SUPOSIÇÃO):** ordenados em **ordem cronológica pelo instante de vencimento**; em caso de **empate**, aplica-se **morte antes de postura antes de eclosão antes de absorção** (`morte > postura > eclosão > absorção`, **padrão inicial, ajustável, suposição do revisor**).
    - Para morte por necessidade, aplica-se também a graça de reação prevista no ADR-0023 (`gracaMorteMs`).
 
 ## Concessões
@@ -34,10 +34,11 @@ Se absorções, partos ou mortes por necessidade ocorrerem enquanto o jogador es
 
 ## Decisões do dono / Suposições / Em aberto
 - **DECIDIDO (Decidido por: Anderson):**
-  - Eventos de reprodução, parto e semelhantes acontecem **quando o jogador está assistindo**.
+  - Eventos de reprodução, parto e semelhantes acontecem **quando o jogador está assistindo**;
+  - (2026-12-01) **Postura com morte da mãe testemunhada:** *"Se a mãe morre botando ovos, o jogador tem que ver isso"* (postura e eclosão entram nos eventos aplicados só com presença).
 - **SUPOSIÇÃO (revisor; aguarda OK do dono):**
   - Disparo um por vez após atraso aleatório curto de presença (`1 a 5 min`);
-  - Ordem dos eventos pendentes ao voltar (cronológica; empate: `morte`, `parto`, `absorção`).
+  - Ordem dos eventos pendentes ao voltar (cronológica; empate: `morte > postura > eclosão > absorção`).
 - **EM ABERTO:**
   - Falas do Dogman quando cada evento acontece;
-  - Som ao fundo durante os eventos e animação de morte (ver ADR-0026).
+  - Som ao fundo durante os eventos e animação de morte (por ora só descrição, ADR-0021/0026).
