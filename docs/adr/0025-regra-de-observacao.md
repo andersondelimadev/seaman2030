@@ -13,6 +13,7 @@ Se absorções, partos ou mortes por necessidade ocorrerem enquanto o jogador es
 2. **Pendentes na ausência, disparo um por vez após atraso curto:**
    - Na ausência, o evento fica **pendente** (estado implícito: o relógio em tempo real já passou do instante previsto no ADR-0022 ou ADR-0023).
    - Ao o jogador voltar e ficar presente, os eventos pendentes disparam **um por vez**, **nunca em rajada**, cada um depois de um **atraso aleatório curto de presença** (`atrasoEventoMinMs` a `atrasoEventoMaxMs`, inicial **`1 a 5 min` de presença**, **ajustável**, sorteado com `Rng` injetado).
+   - **Ordem dos eventos pendentes ao voltar:** ordenados em **ordem cronológica pelo instante de vencimento**; em caso de **empate**, aplica-se **morte antes de parto antes de absorção** (`morte > parto > absorção`, **padrão inicial, ajustável**).
    - Para morte por necessidade, aplica-se também a graça de reação prevista no ADR-0023 (`gracaMorteMs`).
 
 ## Concessões
@@ -29,4 +30,4 @@ Se absorções, partos ou mortes por necessidade ocorrerem enquanto o jogador es
 
 ## Pendências
 - Definir o que o Dogman diz quando cada evento acontece (falas passando pelo `Guard`).
-- Definir se há som ou animação ao fundo durante absorção, parto e morte.
+- **Animação resolvida no ADR-0026** (animações apenas para absorção e parto; animação de morte a definir no ADR-0026); falta definir se há **som** ao fundo durante os eventos.
