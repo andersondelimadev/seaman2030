@@ -85,6 +85,124 @@ function lerHtml(): string {
   return readFileSync(join(dir, "index.html"), "utf8");
 }
 
+const LIMITE_SESSAO = 80;
+const LIMITE_APELIDO = 40;
+
+type ResultadoTurno = Awaited<ReturnType<typeof handleTurn>>;
+type EntradaTurno = { sessaoId: string; apelido: string; mensagem: string };
+type LeituraJson = { falhou: true } | { falhou: false; body: Record<string, unknown> };
+
+function sessaoValida(sessaoId: string): boolean {
+  return sessaoId !== "" && sessaoId.length <= LIMITE_SESSAO;
+}
+
+function sessaoDoBody(body: Record<string, unknown>): string {
+  return typeof body.sessao === "string" ? body.sessao.trim() : "";
+}
+
+async function lerJson(req: IncomingMessage, res: ServerResponse): Promise<LeituraJson> {
+  try {
+    return { falhou: false, body: JSON.parse(await lerBody(req)) as Record<string, unknown> };
+  } catch {
+    responderJson(res, 400, { erro: "JSON invalido" });
+    return { falhou: true };
+  }
+}
+
+function validarTurno(body: Record<string, unknown>): EntradaTurno | { erro: string } {
+  const sessaoId = sessaoDoBody(body);
+  const apelido = typeof body.apelido === "string" ? body.apelido.trim() : "";
+  const mensagem = body.mensagem;
+  if (!sessaoValida(sessaoId)) return { erro: "sessao invalida" };
+  if (typeof body.apelido !== "string" || Array.from(apelido).length > LIMITE_APELIDO) {
+    return { erro: "apelido invalido (max 40 caracteres)" };
+  }
+  if (typeof mensagem !== "string") return { erro: "mensagem deve ser texto" };
+  return { sessaoId, apelido, mensagem };
+}
+
+function corpoAbertura(st: SessaoEstado): Record<string, unknown> {
+  if (st.bloqueado) {
+    return {
+      cena: ROTEIRO[st.indice]?.id ?? null,
+      abertura: st.falaBloqueio ?? "",
+      fim: false,
+      bloqueado: true,
+      sensivel: false,
+      humor: st.humor,
+    };
+  }
+  const cena = ROTEIRO[st.indice];
+  if (!cena) {
+    return { cena: null, abertura: FALA_FIM, fim: true, bloqueado: false, sensivel: false, humor: st.humor };
+  }
+  return {
+    cena: cena.id,
+    abertura: cena.abertura,
+    fim: false,
+    bloqueado: false,
+    sensivel: Boolean(cena.campo?.sensivel),
+    consentimentoSensivel: st.consentimentoSensivel,
+    humor: st.humor,
+  };
+}
+
+/** Sessao bloqueada ou roteiro terminado: nao ha turno a executar. */
+function resolverCena(st: SessaoEstado): { cena: Scene } | { parada: Record<string, unknown> } {
+  if (st.bloqueado) {
+    return {
+      parada: {
+        fala: st.falaBloqueio ?? "",
+        humor: st.humor,
+        avancou: false,
+        bloqueado: true,
+        cena: ROTEIRO[st.indice]?.id ?? null,
+        fim: false,
+      },
+    };
+  }
+  const cena = ROTEIRO[st.indice];
+  if (!cena) {
+    return {
+      parada: { fala: FALA_FIM, humor: st.humor, avancou: false, bloqueado: false, cena: null, fim: true },
+    };
+  }
+  return { cena };
+}
+
+function registrarColeta(st: SessaoEstado, coletado: Coletado | undefined): void {
+  if (coletado && (coletado.valor !== null || coletado.motivo)) {
+    st.ficha[coletado.campo] = coletado;
+  }
+}
+
+function aplicarResultado(st: SessaoEstado, result: ResultadoTurno): void {
+  st.humor = result.humor;
+  st.ultimaFala = result.fala;
+  if (result.famosoUsado) st.famososUsados.push(result.famosoUsado);
+  if (result.bloqueado) {
+    st.bloqueado = true;
+    st.falaBloqueio = result.fala;
+  } else if (result.avancou) {
+    registrarColeta(st, result.coletado);
+    st.indice = proximaCena(ROTEIRO, st.indice + 1, st.ficha);
+  }
+}
+
+function corpoTurno(st: SessaoEstado, result: ResultadoTurno): Record<string, unknown> {
+  const fim = st.indice >= ROTEIRO.length;
+  const proxCena = ROTEIRO[st.indice];
+  return {
+    fala: result.fala,
+    humor: st.humor,
+    avancou: result.avancou,
+    bloqueado: Boolean(result.bloqueado),
+    cena: fim ? null : (proxCena?.id ?? null),
+    sensivel: fim || result.bloqueado ? false : Boolean(proxCena?.campo?.sensivel),
+    fim,
+  };
+}
+
 export function criarApp(opcoes: AppOpcoes = {}) {
   validarRoteiro(ROTEIRO);
   const sessoes = new Map<string, SessaoEstado>();
@@ -101,201 +219,109 @@ export function criarApp(opcoes: AppOpcoes = {}) {
     return st;
   }
 
+  type Ctx = { req: IncomingMessage; res: ServerResponse; url: URL };
+
+  async function rotaRaiz({ res }: Ctx): Promise<void> {
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    res.end(lerHtml());
+  }
+
+  async function rotaAbertura({ res, url }: Ctx): Promise<void> {
+    const sessaoId = url.searchParams.get("sessao")?.trim() ?? "";
+    if (!sessaoValida(sessaoId)) {
+      responderJson(res, 400, { erro: "sessao invalida" });
+      return;
+    }
+    responderJson(res, 200, corpoAbertura(obterOuCriar(sessaoId)));
+  }
+
+  async function rotaConsentimento({ req, res }: Ctx): Promise<void> {
+    const leitura = await lerJson(req, res);
+    if (leitura.falhou) return;
+    const body = leitura.body;
+    const sessaoId = sessaoDoBody(body);
+    if (!sessaoValida(sessaoId)) {
+      responderJson(res, 400, { erro: "sessao invalida" });
+      return;
+    }
+    if (typeof body.consentimentoSensivel !== "boolean") {
+      responderJson(res, 400, { erro: "consentimentoSensivel deve ser booleano" });
+      return;
+    }
+    const st = obterOuCriar(sessaoId);
+    st.consentimentoSensivel = body.consentimentoSensivel;
+    responderJson(res, 200, { ok: true, consentimentoSensivel: st.consentimentoSensivel });
+  }
+
+  async function rotaReset({ req, res }: Ctx): Promise<void> {
+    const leitura = await lerJson(req, res);
+    if (leitura.falhou) return;
+    const sessaoId = sessaoDoBody(leitura.body);
+    if (!sessaoValida(sessaoId)) {
+      responderJson(res, 400, { erro: "sessao invalida" });
+      return;
+    }
+    sessoes.delete(sessaoId);
+    responderJson(res, 200, { ok: true });
+  }
+
+  async function executarTurno(st: SessaoEstado, cena: Scene, entrada: EntradaTurno): Promise<ResultadoTurno> {
+    return handleTurn(
+      {
+        brain: criarBrain(cena, rng),
+        scene: cena,
+        rng,
+        hoje: obterHoje(),
+        tabelaFamosos: famososJson,
+      },
+      { apelido: entrada.apelido || "Jogador", mensagem: entrada.mensagem },
+      {
+        ultimaFala: st.ultimaFala,
+        fatos: st.fatos,
+        humor: st.humor,
+        consentimentoSensivel: st.consentimentoSensivel,
+        famososUsados: st.famososUsados,
+        ficha: st.ficha,
+      },
+    );
+  }
+
+  async function rotaTurn({ req, res }: Ctx): Promise<void> {
+    const leitura = await lerJson(req, res);
+    if (leitura.falhou) return;
+    const entrada = validarTurno(leitura.body);
+    if ("erro" in entrada) {
+      responderJson(res, 400, { erro: entrada.erro });
+      return;
+    }
+    const st = obterOuCriar(entrada.sessaoId);
+    const alvo = resolverCena(st);
+    if ("parada" in alvo) {
+      responderJson(res, 200, alvo.parada);
+      return;
+    }
+    const result = await executarTurno(st, alvo.cena, entrada);
+    aplicarResultado(st, result);
+    responderJson(res, 200, corpoTurno(st, result));
+  }
+
+  const rotas = new Map<string, (ctx: Ctx) => Promise<void>>([
+    ["GET /", rotaRaiz],
+    ["GET /abertura", rotaAbertura],
+    ["POST /consentimento", rotaConsentimento],
+    ["POST /reset", rotaReset],
+    ["POST /turn", rotaTurn],
+  ]);
+
   async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
     try {
-      const urlObj = new URL(req.url ?? "/", "http://127.0.0.1:3030");
-      const path = urlObj.pathname;
-
-      if (req.method === "GET" && path === "/") {
-        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-        res.end(lerHtml());
+      const url = new URL(req.url ?? "/", "http://127.0.0.1:3030");
+      const rota = rotas.get(`${req.method} ${url.pathname}`);
+      if (!rota) {
+        responderJson(res, 404, { erro: "nao encontrado" });
         return;
       }
-
-      if (req.method === "GET" && path === "/abertura") {
-        const sessaoId = urlObj.searchParams.get("sessao")?.trim() ?? "";
-        if (!sessaoId || sessaoId.length > 80) {
-          responderJson(res, 400, { erro: "sessao invalida" });
-          return;
-        }
-        const st = obterOuCriar(sessaoId);
-        if (st.bloqueado) {
-          const cena = ROTEIRO[st.indice]?.id ?? null;
-          responderJson(res, 200, {
-            cena,
-            abertura: st.falaBloqueio ?? "",
-            fim: false,
-            bloqueado: true,
-            sensivel: false,
-            humor: st.humor,
-          });
-          return;
-        }
-        const cena = ROTEIRO[st.indice];
-        if (!cena) {
-          responderJson(res, 200, {
-            cena: null,
-            abertura: FALA_FIM,
-            fim: true,
-            bloqueado: false,
-            sensivel: false,
-            humor: st.humor,
-          });
-          return;
-        }
-        responderJson(res, 200, {
-          cena: cena.id,
-          abertura: cena.abertura,
-          fim: false,
-          bloqueado: false,
-          sensivel: Boolean(cena.campo?.sensivel),
-          consentimentoSensivel: st.consentimentoSensivel,
-          humor: st.humor,
-        });
-        return;
-      }
-
-      if (req.method === "POST" && path === "/consentimento") {
-        let body: Record<string, unknown>;
-        try {
-          body = JSON.parse(await lerBody(req)) as Record<string, unknown>;
-        } catch {
-          responderJson(res, 400, { erro: "JSON invalido" });
-          return;
-        }
-        const sessaoId = typeof body.sessao === "string" ? body.sessao.trim() : "";
-        if (!sessaoId || sessaoId.length > 80) {
-          responderJson(res, 400, { erro: "sessao invalida" });
-          return;
-        }
-        if (typeof body.consentimentoSensivel !== "boolean") {
-          responderJson(res, 400, { erro: "consentimentoSensivel deve ser booleano" });
-          return;
-        }
-        const st = obterOuCriar(sessaoId);
-        st.consentimentoSensivel = body.consentimentoSensivel;
-        responderJson(res, 200, { ok: true, consentimentoSensivel: st.consentimentoSensivel });
-        return;
-      }
-
-      if (req.method === "POST" && path === "/reset") {
-        let body: Record<string, unknown>;
-        try {
-          body = JSON.parse(await lerBody(req)) as Record<string, unknown>;
-        } catch {
-          responderJson(res, 400, { erro: "JSON invalido" });
-          return;
-        }
-        const sessaoId = typeof body.sessao === "string" ? body.sessao.trim() : "";
-        if (!sessaoId || sessaoId.length > 80) {
-          responderJson(res, 400, { erro: "sessao invalida" });
-          return;
-        }
-        sessoes.delete(sessaoId);
-        responderJson(res, 200, { ok: true });
-        return;
-      }
-
-      if (req.method === "POST" && path === "/turn") {
-        let body: Record<string, unknown>;
-        try {
-          body = JSON.parse(await lerBody(req)) as Record<string, unknown>;
-        } catch {
-          responderJson(res, 400, { erro: "JSON invalido" });
-          return;
-        }
-
-        const sessaoId = typeof body.sessao === "string" ? body.sessao.trim() : "";
-        const apelido = typeof body.apelido === "string" ? body.apelido.trim() : "";
-        const mensagem = body.mensagem;
-
-        if (!sessaoId || sessaoId.length > 80) {
-          responderJson(res, 400, { erro: "sessao invalida" });
-          return;
-        }
-        if (typeof body.apelido !== "string" || Array.from(apelido).length > 40) {
-          responderJson(res, 400, { erro: "apelido invalido (max 40 caracteres)" });
-          return;
-        }
-        if (typeof mensagem !== "string") {
-          responderJson(res, 400, { erro: "mensagem deve ser texto" });
-          return;
-        }
-
-        const st = obterOuCriar(sessaoId);
-        if (st.bloqueado) {
-          responderJson(res, 200, {
-            fala: st.falaBloqueio ?? "",
-            humor: st.humor,
-            avancou: false,
-            bloqueado: true,
-            cena: ROTEIRO[st.indice]?.id ?? null,
-            fim: false,
-          });
-          return;
-        }
-
-        const cenaAtual = ROTEIRO[st.indice];
-        if (!cenaAtual) {
-          responderJson(res, 200, {
-            fala: FALA_FIM,
-            humor: st.humor,
-            avancou: false,
-            bloqueado: false,
-            cena: null,
-            fim: true,
-          });
-          return;
-        }
-
-        const result = await handleTurn(
-          {
-            brain: criarBrain(cenaAtual, rng),
-            scene: cenaAtual,
-            rng,
-            hoje: obterHoje(),
-            tabelaFamosos: famososJson,
-          },
-          { apelido: apelido || "Jogador", mensagem },
-          {
-            ultimaFala: st.ultimaFala,
-            fatos: st.fatos,
-            humor: st.humor,
-            consentimentoSensivel: st.consentimentoSensivel,
-            famososUsados: st.famososUsados,
-            ficha: st.ficha,
-          },
-        );
-
-        st.humor = result.humor;
-        st.ultimaFala = result.fala;
-        if (result.famosoUsado) st.famososUsados.push(result.famosoUsado);
-
-        if (result.bloqueado) {
-          st.bloqueado = true;
-          st.falaBloqueio = result.fala;
-        } else if (result.avancou) {
-          if (result.coletado && (result.coletado.valor !== null || result.coletado.motivo)) {
-            st.ficha[result.coletado.campo] = result.coletado;
-          }
-          st.indice = proximaCena(ROTEIRO, st.indice + 1, st.ficha);
-        }
-
-        const fim = st.indice >= ROTEIRO.length;
-        const proxCena = ROTEIRO[st.indice];
-        responderJson(res, 200, {
-          fala: result.fala,
-          humor: st.humor,
-          avancou: result.avancou,
-          bloqueado: Boolean(result.bloqueado),
-          cena: fim ? null : (proxCena?.id ?? null),
-          sensivel: fim || result.bloqueado ? false : Boolean(proxCena?.campo?.sensivel),
-          fim,
-        });
-        return;
-      }
-
-      responderJson(res, 404, { erro: "nao encontrado" });
+      await rota({ req, res, url });
     } catch (err) {
       console.error("Erro no servidor dev:", err);
       responderJson(res, 500, { erro: "erro interno" });
