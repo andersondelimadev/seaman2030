@@ -17,7 +17,10 @@ As falas e perguntas precisam equilibrar personalidade marcante com o andamento 
    - O Dogman comenta **álbuns e atores lançados recentemente**, no mesmo estilo.
    - *"Ele vai ter um contexto das coisas principais"*: o Dogman conhece apenas um **conjunto limitado de coisas principais**, não tudo — a LLM só fala sobre o que o servidor entregar no contexto.
    - Fora desse contexto, ele responde *"isso eu não escuto"* e promete falar o que acha em outro momento, porque *"ele procura saber de tudo, mas não sabe de absolutamente tudo"*. A promessa vira **fato guardado** (**tópico pendente de opinião**), **decidido pelo motor**; a LLM só dá voz (ADR-0002).
-4. **Ligação com ADRs existentes:**
+4. **Palavras relativamente desconhecidas (sem regra no roteiro):**
+   - Para palavras relativamente desconhecidas e sem regra no roteiro, o Dogman responde provocações curtas — direção dada pelo dono (2026-12-01; exemplos de **direção, não lista final**): `"Allooooooo"`, `"o que você quer"`, `"vindo, vossa majestade"`, `"Espero que seja importante"`, `"O que você realmente quer"`, `"Você é mesmo um chato"`, `"Simm?"` e coisas assim.
+   - O dono enviará depois **palavras específicas com respostas específicas** para compor a tabela do roteiro.
+5. **Ligação com ADRs existentes:**
    - **ADR-0002 (papel híbrido da LLM):** a LLM **só fala**; o motor continua responsável por estado, regras, progressão de cenas, tópicos pendentes e fatos.
    - **ADR-0009 (entrada curta):** o limite de `10` palavras / `120` caracteres antes do `Brain` continua como regra base, ficando **em aberto** se vale igual na conversa livre.
    - **ADR-0013 (fronteira e `Guard`):** toda fala devolvida ao jogador passa pelo `Guard`, e o `Brain` recebe apenas o envelope `{apelido, mensagem, fatos}`.
@@ -45,4 +48,5 @@ As falas e perguntas precisam equilibrar personalidade marcante com o andamento 
 - **Se o limite de `10` palavras e `120` caracteres vale na conversa livre** (ADR-0009).
 - **Se a conversa livre cobra resposta como as cenas** (ex.: raiva/rancor ou avanço de passo).
 - **Consentimento (ADR-0007):** texto precisa citar o envio do texto do jogador ao provedor de LLM.
+- **Palavras desconhecidas e tabela específica:** se a lista vale também dentro de cena com pergunta pendente; se muda com tom e raiva; como o motor reconhece `"palavra desconhecida"`; tamanho mínimo da lista para não repetir; e tabela de palavras específicas com respostas específicas (a chegar do dono).
 - **Árvore de falas por dia de jogo** e **tabela de famosos** (hoje `20` de `366` datas).
