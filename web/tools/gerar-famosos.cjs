@@ -1,10 +1,17 @@
 // Gerador offline de web/src/data/famosos.json a partir da Wikidata (SPARQL, CC0).
-// Uso: node web/tools/gerar-famosos.cjs
+// Aplica filtro de figuras nao controversas (web/tools/lib/filtro-famosos.cjs) antes do corte em 3.
 const fs = require("node:fs");
 const path = require("node:path");
+const {
+  CANDIDATOS_POR_DATA,
+  EXCLUIR_AREAS,
+  avaliarFamoso,
+  selecionarFamosos,
+} = require("./lib/filtro-famosos.cjs");
 
 const RAIZ = path.resolve(__dirname, "../..");
 const CAMINHO_JSON = path.join(RAIZ, "web/src/data/famosos.json");
+const CAMINHO_BLOQUEADOS = path.join(RAIZ, "web/src/data/famosos-bloqueados.json");
 const CAMINHO_CACHE = path.join(RAIZ, "web/tools/.cache-famosos");
 const CAMINHO_RELATORIO = path.join(RAIZ, "docs/roteiro/famosos-revisao.md");
 
@@ -28,112 +35,53 @@ const FAIXAS_ANO = [
   [1990, 2001],
 ];
 
+const CURADAS_CHAVES = new Set([
+  "01-01", "01-08", "01-15", "02-11", "02-12", "02-29", "03-12", "03-14",
+  "03-15", "04-15", "04-19", "05-10", "06-21", "06-23", "07-06", "08-07",
+  "09-07", "10-23", "11-29", "12-10",
+]);
+
 const QID_PARA_AREA = {
-  Q639669: "musica",
-  Q177220: "musica",
-  Q36834: "musica",
-  Q753110: "musica",
-  Q486748: "musica",
-  Q855091: "musica",
-  Q158852: "musica",
-  Q2252262: "musica",
-  Q130857: "musica",
-  Q183945: "musica",
+  Q639669: "musica", Q177220: "musica", Q36834: "musica", Q753110: "musica",
+  Q486748: "musica", Q855091: "musica", Q158852: "musica", Q2252262: "musica",
+  Q130857: "musica", Q183945: "musica",
 
-  Q33999: "cinema-tv",
-  Q10800557: "cinema-tv",
-  Q10798782: "cinema-tv",
-  Q2526255: "cinema-tv",
-  Q28389: "cinema-tv",
-  Q3282637: "cinema-tv",
-  Q947873: "cinema-tv",
-  Q2405480: "cinema-tv",
+  Q33999: "cinema-tv", Q10800557: "cinema-tv", Q10798782: "cinema-tv", Q2526255: "cinema-tv",
+  Q28389: "cinema-tv", Q3282637: "cinema-tv", Q947873: "cinema-tv", Q2405480: "cinema-tv",
 
-  Q1028181: "desenho-artes",
-  Q1281618: "desenho-artes",
-  Q644687: "desenho-artes",
-  Q1114448: "desenho-artes",
-  Q42973: "desenho-artes",
-  Q5322166: "desenho-artes",
-  Q33231: "desenho-artes",
-  Q3391743: "desenho-artes",
+  Q1028181: "desenho-artes", Q1281618: "desenho-artes", Q644687: "desenho-artes",
+  Q1114448: "desenho-artes", Q42973: "desenho-artes", Q5322166: "desenho-artes",
+  Q33231: "desenho-artes", Q3391743: "desenho-artes",
 
-  Q3499072: "culinaria",
-  Q156839: "culinaria",
-  Q16062369: "culinaria",
+  Q3499072: "culinaria", Q156839: "culinaria", Q16062369: "culinaria",
 
-  Q937857: "esporte",
-  Q3665646: "esporte",
-  Q10833314: "esporte",
-  Q10841764: "esporte",
-  Q2066131: "esporte",
-  Q10843402: "esporte",
-  Q11338576: "esporte",
-  Q41583: "esporte",
-  Q12299841: "esporte",
-  Q10871364: "esporte",
-  Q19204627: "esporte",
-  Q11774891: "esporte",
+  Q937857: "esporte", Q3665646: "esporte", Q10833314: "esporte", Q10841764: "esporte",
+  Q2066131: "esporte", Q10843402: "esporte", Q11338576: "esporte", Q41583: "esporte",
+  Q12299841: "esporte", Q10871364: "esporte", Q19204627: "esporte", Q11774891: "esporte",
 
-  Q169470: "ciencia",
-  Q593644: "ciencia",
-  Q864503: "ciencia",
-  Q170790: "ciencia",
-  Q11063: "ciencia",
-  Q82594: "ciencia",
-  Q39631: "ciencia",
-  Q205375: "ciencia",
-  Q81096: "ciencia",
-  Q212980: "ciencia",
-  Q4964182: "ciencia",
-  Q901: "ciencia",
-  Q18805: "ciencia",
+  Q169470: "ciencia", Q593644: "ciencia", Q864503: "ciencia", Q170790: "ciencia",
+  Q11063: "ciencia", Q82594: "ciencia", Q39631: "ciencia", Q205375: "ciencia",
+  Q81096: "ciencia", Q212980: "ciencia", Q4964182: "ciencia", Q901: "ciencia", Q18805: "ciencia",
 
-  Q36180: "literatura",
-  Q6625963: "literatura",
-  Q49757: "literatura",
-  Q1930187: "literatura",
-  Q214917: "literatura",
-  Q201788: "literatura",
+  Q36180: "literatura", Q6625963: "literatura", Q49757: "literatura",
+  Q1930187: "literatura", Q214917: "literatura", Q201788: "literatura",
 
-  Q82955: "politica",
-  Q372436: "politica",
-  Q193391: "politica",
-  Q40348: "politica",
-  Q15253558: "politica",
-  Q116: "politica",
-  Q30461: "politica",
+  Q82955: "politica", Q372436: "politica", Q193391: "politica", Q40348: "politica",
+  Q15253558: "politica", Q116: "politica", Q30461: "politica",
 };
 
 const OCUPACAO_CURADA_PARA_AREA = {
-  escritor: "literatura",
-  escritora: "literatura",
-  romancista: "literatura",
-  dramaturgo: "literatura",
-  poeta: "literatura",
-  "fisico teorico": "ciencia",
-  fisico: "ciencia",
-  inventor: "ciencia",
-  naturalista: "ciencia",
-  matematico: "ciencia",
-  matematica: "ciencia",
-  "cientista da computacao": "ciencia",
-  filosofo: "ciencia",
-  musico: "musica",
-  cantor: "musica",
-  cantora: "musica",
-  compositor: "musica",
-  "produtor musical": "musica",
-  atriz: "cinema-tv",
-  ator: "cinema-tv",
-  cineasta: "cinema-tv",
+  escritor: "literatura", escritora: "literatura", romancista: "literatura",
+  dramaturgo: "literatura", poeta: "literatura",
+  "fisico teorico": "ciencia", fisico: "ciencia", inventor: "ciencia",
+  naturalista: "ciencia", matematico: "ciencia", matematica: "ciencia",
+  "cientista da computacao": "ciencia", filosofo: "ciencia",
+  musico: "musica", cantor: "musica", cantora: "musica",
+  compositor: "musica", "produtor musical": "musica",
+  atriz: "cinema-tv", ator: "cinema-tv", cineasta: "cinema-tv",
   pintora: "desenho-artes",
-  futebolista: "esporte",
-  tenista: "esporte",
-  treinador: "esporte",
-  ativista: "politica",
-  politico: "politica",
-  monarca: "politica",
+  futebolista: "esporte", tenista: "esporte", treinador: "esporte",
+  ativista: "politica", politico: "politica", monarca: "politica",
 };
 
 function todasAsDatas() {
@@ -167,12 +115,8 @@ async function consultarSparqlComRetry(query) {
         signal: controller.signal,
       });
       clearTimeout(timer);
-      if (res.ok) {
-        return await res.json();
-      }
-      if (res.status !== 429 && res.status < 500) {
-        throw new Error(`HTTP ${res.status}`);
-      }
+      if (res.ok) return await res.json();
+      if (res.status !== 429 && res.status < 500) throw new Error(`HTTP ${res.status}`);
     } catch (err) {
       clearTimeout(timer);
       if (tentativa === 4) throw err;
@@ -252,8 +196,8 @@ SELECT ?item ?dob ?sitelinks WHERE {
 async function completarDatasComPoucos(porData) {
   for (const { mes, dia, chave } of todasAsDatas()) {
     const mapa = porData.get(chave);
-    if (mapa.size >= 5) continue;
-    console.log(`Completando data rara ${chave} (atual ${mapa.size})...`);
+    if (mapa.size >= CANDIDATOS_POR_DATA) continue;
+    console.log(`Completando data ${chave} (atual ${mapa.size})...`);
     const raw = await carregarComCache(`rara-${chave}.json`, () =>
       `
 SELECT ?item ?dob ?sitelinks WHERE {
@@ -282,14 +226,14 @@ LIMIT 15
 
 async function buscarDetalhesEmLote(qids) {
   const detalhes = new Map();
-  const tamanhoLote = 120;
+  const tamanhoLote = 100;
   for (let i = 0; i < qids.length; i += tamanhoLote) {
     const lote = qids.slice(i, i + tamanhoLote);
     const values = lote.map((q) => `wd:${q}`).join(" ");
-    console.log(`Buscando detalhes lote ${i / tamanhoLote + 1}/${Math.ceil(qids.length / tamanhoLote)}...`);
-    const raw = await carregarComCache(`detalhes-${i}.json`, () =>
+    console.log(`Buscando detalhes v2 lote ${i / tamanhoLote + 1}/${Math.ceil(qids.length / tamanhoLote)}...`);
+    const raw = await carregarComCache(`detalhes-v2-${i}.json`, () =>
       `
-SELECT ?item ?itemLabelPt ?itemLabelEn ?occ ?occLabelPt ?occLabelEn ?isBr WHERE {
+SELECT ?item ?itemLabelPt ?itemLabelEn ?occ ?occLabelPt ?occLabelEn ?cargo ?condenacao ?isBr WHERE {
   VALUES ?item { ${values} }
   OPTIONAL { ?item rdfs:label ?itemLabelPt FILTER(LANG(?itemLabelPt) = 'pt') }
   OPTIONAL { ?item rdfs:label ?itemLabelEn FILTER(LANG(?itemLabelEn) = 'en') }
@@ -298,6 +242,8 @@ SELECT ?item ?itemLabelPt ?itemLabelEn ?occ ?occLabelPt ?occLabelEn ?isBr WHERE 
     OPTIONAL { ?occ rdfs:label ?occLabelPt FILTER(LANG(?occLabelPt) = 'pt') }
     OPTIONAL { ?occ rdfs:label ?occLabelEn FILTER(LANG(?occLabelEn) = 'en') }
   }
+  OPTIONAL { ?item wdt:P39 ?cargo . }
+  OPTIONAL { ?item wdt:P1399 ?condenacao . }
   BIND(EXISTS { ?item wdt:P27 wd:Q155 } AS ?isBr)
 }
 `.trim(),
@@ -311,13 +257,22 @@ SELECT ?item ?itemLabelPt ?itemLabelEn ?occ ?occLabelPt ?occLabelEn ?isBr WHERE 
           nome: limparTexto(b.itemLabelPt?.value || b.itemLabelEn?.value || ""),
           brasil: b.isBr?.value === "true",
           ocupacoes: [],
+          ocupacoesQids: new Set(),
+          cargosQids: new Set(),
+          condenacoes: new Set(),
         });
       }
+      const det = detalhes.get(qid);
       const occQid = extrairQid(b.occ?.value);
       const occNome = limparTexto(b.occLabelPt?.value || b.occLabelEn?.value || "");
-      if (occQid || occNome) {
-        detalhes.get(qid).ocupacoes.push({ qid: occQid, nome: occNome });
+      if (occQid && !det.ocupacoesQids.has(occQid)) {
+        det.ocupacoesQids.add(occQid);
+        det.ocupacoes.push({ qid: occQid, nome: occNome });
       }
+      const cargoQid = extrairQid(b.cargo?.value);
+      if (cargoQid) det.cargosQids.add(cargoQid);
+      const condQid = extrairQid(b.condenacao?.value);
+      if (condQid) det.condenacoes.add(condQid);
     }
   }
   return detalhes;
@@ -356,7 +311,7 @@ function normalizarCurada(lista) {
   }));
 }
 
-function gerarRelatorio(tabela, curadasChaves, divergencias) {
+function gerarRelatorio(tabela, excluidosTodos, curadasRejeitadas, divergencias) {
   const chaves = Object.keys(tabela).sort();
   let totalPessoas = 0;
   let brasileiros = 0;
@@ -377,21 +332,36 @@ function gerarRelatorio(tabela, curadasChaves, divergencias) {
     if (dom) dominantes.push(`${ch} -> ${dom}`);
   }
 
-  const linhas = [
-    "# Revisao da tabela de famosos (366 datas)",
+  return [
+    "# Revisao da tabela de famosos (366 datas, com filtro de controversia)",
     "",
     `- **Total de datas:** ${chaves.length}`,
     `- **Total de pessoas:** ${totalPessoas}`,
-    `- **Datas curadas preservadas:** ${curadasChaves.size}`,
+    `- **Datas curadas preservadas:** ${CURADAS_CHAVES.size}`,
     `- **Brasileiros (\`brasil: true\`):** ${brasileiros}`,
-    `- **Datas com menos de 3 pessoas:** ${menosDe3.length > 0 ? menosDe3.join(", ") : "nenhuma"}`,
+    `- **Datas com menos de 3 pessoas apos filtro:** ${menosDe3.length} (${menosDe3.length > 0 ? menosDe3.join(", ") : "nenhuma"})`,
     `- **Datas com area dominante (>= ${MINIMO_AREA}):** ${dominantes.length}`,
+    `- **Total de candidatos excluidos pelo filtro:** ${excluidosTodos.length}`,
     "",
     "## Distribuicao por area",
     "",
     "| Area | Quantidade |",
     "|---|---|",
     ...[...porArea.entries()].sort((a, b) => b[1] - a[1]).map(([a, n]) => `| ${a} | ${n} |`),
+    "",
+    "## Entradas curadas que seriam rejeitadas pelo filtro (nao alteradas; decisao do dono)",
+    "",
+    "| Data | Nome | Area | Motivo |",
+    "|---|---|---|---|",
+    ...(curadasRejeitadas.length > 0
+      ? curadasRejeitadas.map((c) => `| ${c.data} | ${c.nome} | ${c.area} | ${c.motivo} |`)
+      : ["| - | Nenhuma | - | - |"]),
+    "",
+    "## EXCLUIDOS pelo filtro automatico",
+    "",
+    "| Data | Nome | QID | Motivo |",
+    "|---|---|---|---|",
+    ...excluidosTodos.map((e) => `| ${e.data} | ${e.nome} | ${e.qid} | ${e.motivo} |`),
     "",
     "## Datas com area dominante",
     "",
@@ -412,8 +382,7 @@ function gerarRelatorio(tabela, curadasChaves, divergencias) {
       return `| ${ch} | ${desc} |`;
     }),
     "",
-  ];
-  return linhas.join("\n");
+  ].join("\n");
 }
 
 async function main() {
@@ -423,7 +392,9 @@ async function main() {
   const existentes = fs.existsSync(CAMINHO_JSON)
     ? JSON.parse(fs.readFileSync(CAMINHO_JSON, "utf8"))
     : {};
-  const curadasChaves = new Set(Object.keys(existentes));
+  const bloqueados = fs.existsSync(CAMINHO_BLOQUEADOS)
+    ? JSON.parse(fs.readFileSync(CAMINHO_BLOQUEADOS, "utf8"))
+    : [];
 
   const porData = await coletarCandidatosPorFaixa();
   await completarDatasComPoucos(porData);
@@ -434,17 +405,19 @@ async function main() {
     const ordenados = [...porData.get(chave).values()].sort(
       (a, b) => b.sitelinks - a.sitelinks || a.qid.localeCompare(b.qid),
     );
-    const top = ordenados.slice(0, 6);
+    const top = ordenados.slice(0, CANDIDATOS_POR_DATA);
     topPorData.set(chave, top);
     for (const c of top) todosQids.add(c.qid);
   }
 
   const detalhes = await buscarDetalhesEmLote([...todosQids].sort());
   const tabelaOrdenada = {};
+  const excluidosTodos = [];
+  const curadasRejeitadas = [];
   const divergencias = [];
 
   for (const { chave } of todasAsDatas()) {
-    const daWikidata = [];
+    const candidatos = [];
     const nomesVistos = new Set();
     for (const cand of topPorData.get(chave)) {
       const det = detalhes.get(cand.qid);
@@ -453,31 +426,59 @@ async function main() {
       nomesVistos.add(det.nome.toLowerCase());
       const ocupacao = (det.ocupacoes[0] && det.ocupacoes[0].nome) || "personalidade";
       const area = det.ocupacoes.map((o) => QID_PARA_AREA[o.qid]).find(Boolean) || "outros";
-      const reg = { nome: det.nome, ano: cand.ano, ocupacao, area };
-      if (det.brasil) reg.brasil = true;
-      daWikidata.push(reg);
-      if (daWikidata.length === 3) break;
+      candidatos.push({
+        qid: cand.qid,
+        nome: det.nome,
+        ano: cand.ano,
+        ocupacao,
+        area,
+        ...(det.brasil ? { brasil: true } : {}),
+        ocupacoesQids: [...det.ocupacoesQids],
+        cargosQids: [...det.cargosQids],
+        condenacoes: [...det.condenacoes],
+      });
     }
 
-    if (curadasChaves.has(chave)) {
-      tabelaOrdenada[chave] = normalizarCurada(existentes[chave]);
-      const nomesCurados = existentes[chave].map((p) => p.nome).join(", ");
+    const { aceitos, excluidos } = selecionarFamosos(candidatos, bloqueados, 3, EXCLUIR_AREAS);
+    const daWikidata = aceitos.map((p) => ({
+      nome: p.nome,
+      ano: p.ano,
+      ocupacao: p.ocupacao,
+      ...(p.brasil ? { brasil: true } : {}),
+      area: p.area,
+    }));
+
+    if (CURADAS_CHAVES.has(chave)) {
+      const curada = normalizarCurada(existentes[chave]);
+      tabelaOrdenada[chave] = curada;
+      for (const p of curada) {
+        const aval = avaliarFamoso(p, bloqueados, EXCLUIR_AREAS);
+        if (!aval.aceito) {
+          curadasRejeitadas.push({ data: chave, nome: p.nome, area: p.area, motivo: aval.motivo });
+        }
+      }
+      const nomesCurados = curada.map((p) => p.nome).join(", ");
       const nomesWd = daWikidata.map((p) => p.nome).join(", ");
       if (nomesCurados !== nomesWd) {
         divergencias.push(`${chave}: curada [${nomesCurados}] vs Wikidata [${nomesWd}]`);
       }
     } else {
       tabelaOrdenada[chave] = daWikidata;
+      for (const ex of excluidos) {
+        excluidosTodos.push({ data: chave, ...ex });
+      }
     }
   }
 
   fs.writeFileSync(CAMINHO_JSON, JSON.stringify(tabelaOrdenada, null, 2) + "\n", "utf8");
   fs.writeFileSync(
     CAMINHO_RELATORIO,
-    gerarRelatorio(tabelaOrdenada, curadasChaves, divergencias),
+    gerarRelatorio(tabelaOrdenada, excluidosTodos, curadasRejeitadas, divergencias),
     "utf8",
   );
-  console.log(`Concluido: ${Object.keys(tabelaOrdenada).length} datas geradas.`);
+  console.log(
+    `Concluido: ${Object.keys(tabelaOrdenada).length} datas, ${excluidosTodos.length} excluidos.`,
+  );
 }
 
 main().catch((err) => {
