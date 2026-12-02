@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import type { Brain, BrainInput } from "../src/brain/brain";
@@ -11,7 +12,28 @@ import {
 } from "../src/brain/scenes/falas-famosos";
 import { montarComplemento } from "../src/chat/complementos";
 import { handleTurn } from "../src/chat/handleTurn";
+import bloqueadosJson from "../src/data/famosos-bloqueados.json";
 import famososJson from "../src/data/famosos.json";
+
+const require = createRequire(import.meta.url);
+const {
+  EXCLUIR_AREAS,
+  avaliarFamoso,
+  selecionarFamosos,
+} = require("../tools/lib/filtro-famosos.cjs") as {
+  EXCLUIR_AREAS: readonly string[];
+  avaliarFamoso: (
+    c: Record<string, unknown>,
+    b: readonly { qid?: string; nome?: string; motivo?: string }[],
+    e?: readonly string[],
+  ) => { aceito: boolean; motivo?: string };
+  selecionarFamosos: (
+    c: readonly Record<string, unknown>[],
+    b: readonly { qid?: string; nome?: string; motivo?: string }[],
+    limite?: number,
+    e?: readonly string[],
+  ) => { aceitos: Record<string, unknown>[]; excluidos: { qid: string; nome: string; motivo: string }[] };
+};
 import { MINIMO_AREA } from "../src/domain/config";
 import { areaDominante, escolherFamoso, type Area, type Pessoa, type TabelaFamosos } from "../src/domain/famosos";
 import { validarFala } from "../src/domain/guard";
@@ -388,5 +410,95 @@ describe("areaDominante — fronteiras e propriedade (fast-check)", () => {
       ),
       { numRuns: 200, seed: 20261202 },
     );
+  });
+});
+
+describe("filtro de figuras nao controversas (offline com fixtures, ADR-0029)", () => {
+  const limpo = (id: number) => ({
+    qid: `Q${id}`,
+    nome: `Pessoa Limpa ${id}`,
+    ano: 1970,
+    ocupacao: "cientista",
+    area: "ciencia",
+    ocupacoesQids: ["Q901"],
+    cargosQids: [],
+    condenacoes: [],
+  });
+
+  it("rejeita P1399, cargo/ocupacao de ditador, area politica (quando em EXCLUIR_AREAS) e bloqueados pelo dono (QID ou nome)", () => {
+    expect(avaliarFamoso(limpo(1), [])).toEqual({ aceito: true });
+
+    const condenado = { ...limpo(2), condenacoes: ["Q83267"] };
+    expect(avaliarFamoso(condenado, [])).toEqual({ aceito: false, motivo: "condenacao-P1399" });
+
+    const ditadorOcc = { ...limpo(3), ocupacoesQids: ["Q183318"] };
+    expect(avaliarFamoso(ditadorOcc, [])).toEqual({
+      aceito: false,
+      motivo: "cargo-ou-ocupacao-bloqueada",
+    });
+
+    const ditadorCargo = { ...limpo(4), cargosQids: ["Q183318"] };
+    expect(avaliarFamoso(ditadorCargo, [])).toEqual({
+      aceito: false,
+      motivo: "cargo-ou-ocupacao-bloqueada",
+    });
+
+    const politico = { ...limpo(5), area: "politica" };
+    expect(avaliarFamoso(politico, [])).toEqual({ aceito: false, motivo: "area-excluida" });
+    expect(avaliarFamoso(politico, [], [])).toEqual({ aceito: true });
+
+    // Lista do dono por QID ou nome vence regra que aceitaria
+    const bloqueados = [
+      { qid: "Q10", nome: "Outro Nome", motivo: "teste qid" },
+      { qid: "Q999", nome: "Pessoa Limpa 11", motivo: "teste nome" },
+    ];
+    expect(avaliarFamoso(limpo(10), bloqueados)).toEqual({
+      aceito: false,
+      motivo: "bloqueado-pelo-dono",
+    });
+    expect(avaliarFamoso(limpo(11), bloqueados)).toEqual({
+      aceito: false,
+      motivo: "bloqueado-pelo-dono",
+    });
+  });
+
+  it("fronteira: 15 candidatos com 12 primeiros rejeitados -> 3 ultimos entram; 14 rejeitados -> sai 1 so (nunca completa com rejeitado)", () => {
+    const rejeitado = (id: number) => ({ ...limpo(id), area: "politica" });
+    const c12 = [
+      ...Array.from({ length: 12 }, (_, i) => rejeitado(i + 1)),
+      limpo(13),
+      limpo(14),
+      limpo(15),
+    ];
+    const r12 = selecionarFamosos(c12, [], 3);
+    expect(r12.aceitos.map((p) => p.qid)).toEqual(["Q13", "Q14", "Q15"]);
+    expect(r12.excluidos).toHaveLength(12);
+
+    const c14 = [...Array.from({ length: 14 }, (_, i) => rejeitado(i + 1)), limpo(15)];
+    const r14 = selecionarFamosos(c14, [], 3);
+    expect(r14.aceitos.map((p) => p.qid)).toEqual(["Q15"]);
+    expect(r14.excluidos).toHaveLength(14);
+  });
+
+  it("dados reais: nenhum registro de famosos.json casa com famosos-bloqueados.json e nenhum gerado tem area excluida", () => {
+    const CURADAS = new Set([
+      "01-01", "01-08", "01-15", "02-11", "02-12", "02-29", "03-12", "03-14",
+      "03-15", "04-15", "04-19", "05-10", "06-21", "06-23", "07-06", "08-07",
+      "09-07", "10-23", "11-29", "12-10",
+    ]);
+    const nomesBloq = new Set(
+      (bloqueadosJson as { nome?: string }[])
+        .map((b) => (b.nome ?? "").trim().toLowerCase())
+        .filter(Boolean),
+    );
+
+    for (const [chave, lista] of Object.entries(TABELA)) {
+      for (const p of lista) {
+        expect(nomesBloq.has(p.nome.trim().toLowerCase())).toBe(false);
+        if (!CURADAS.has(chave)) {
+          expect(EXCLUIR_AREAS).not.toContain(p.area);
+        }
+      }
+    }
   });
 });
