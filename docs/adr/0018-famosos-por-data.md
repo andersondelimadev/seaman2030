@@ -7,7 +7,7 @@
 Quando o jogador informa uma data de nascimento (dele, do pai ou da mãe) nas cenas de campo do Dia 1 de jogo, o bicho pode comentar que alguém famoso também nasceu naquele dia e mês. Isso dá personalidade e memória sem custo de LLM e sem chamadas externas em tempo de jogo.
 
 ## Decisão
-1. **Tabela estática por dia e mês:** armazenar em `web/src/data/famosos.json` uma tabela indexada por `"MM-DD"` (366 chaves, incluindo `"02-29"`), com lista de pessoas `{ nome, ano, ocupacao, brasil? }` gerada offline por `scripts/gerar-famosos.ts` (Wikidata SPARQL). Nenhuma chamada de rede ocorre durante o jogo.
+1. **Tabela estática por dia e mês:** armazenar em `web/src/data/famosos.json` uma tabela indexada por `"MM-DD"` (366 chaves, incluindo `"02-29"`), com lista de pessoas `{ nome, ano, ocupacao, brasil?, area? }` gerada offline por `web/tools/gerar-famosos.cjs` (Wikidata SPARQL, CC0 — detalhes, mapa de áreas e comentário por área dominante no **ADR-0029**). Nenhuma chamada de rede ocorre durante o jogo.
 2. **Frase montada por código (nunca pela LLM, ADR-0013):** modelos fixos em `web/src/brain/scenes/falas-famosos.ts` por tom (`normal` e `passivo-agressivo`), usando `{nome}`, `{ano}`, `{ocupacao}` e `{dono}` (`"o seu pai"`, `"a sua mãe"`, `"você"`). Toda fala montada passa no `Guard`.
 3. **Privacidade e portão de idade:** a busca usa **só dia e mês** (o ano do jogador nunca entra na busca); menor bloqueado (`bloqueado: true`) **não gera fala de famoso**, e `recusou`/`desconhecido` também não. O `Brain` nunca recebe o nome do famoso nem a data.
 4. **Sem repetição na sessão:** `escolherFamoso(dia, mes, rng, jaUsados)` evita repetir nomes já citados na mesma sessão enquanto houver opção disponível.
