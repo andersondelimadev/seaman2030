@@ -11,10 +11,17 @@ O jogo comenta aniversariantes famosos com base na data de nascimento informada 
    - **Máximo `3` famosos por data**, cobrindo **todas as datas**.
    - **Fonte:** Wikipedia.
    - **Comentário de área:** quando vários famosos da data são da mesma área, o Dogman faz um comentário de brincadeira sugerindo que o jogador talvez devesse seguir naquela área.
-2. **Coleta offline via Wikidata (CC0):**
+   - **Sem ditadores / figuras não controversas (DECIDIDO pelo dono):** nada de ditadores; apenas figuras famosas não controversas.
+2. **Coleta offline via Wikidata (CC0) e filtro de controvérsia:**
    - O script offline `web/tools/gerar-famosos.cjs` consulta o endpoint SPARQL da **Wikidata** (dados estruturados da Wikipedia sob licença **CC0**), uma vez na geração.
    - O jogo **não** consulta rede em tempo de execução (`domain/` permanece puro e determinístico).
-   - As `20` datas já curadas pelo dono em `web/src/data/famosos.json` têm `nome`, `ano` e `ocupacao` preservados intactos; o script apenas acrescenta `area` (e `brasil`, se faltar) e registra eventuais divergências no relatório `docs/roteiro/famosos-revisao.md`.
+   - **Candidatos e corte (`CANDIDATOS_POR_DATA = 15`, SUPOSIÇÃO):** o script busca até **`15` candidatos** mais notórios por data (ordenados por sitelinks decrescente, desempate por QID crescente) e aplica o filtro (`web/tools/lib/filtro-famosos.cjs`) **antes** de cortar em `3`. Se sobrarem menos de `3`, a data fica menor (nunca preenche com rejeitados).
+   - **Critérios automáticos do filtro (`avaliarFamoso`, SUPOSIÇÃO):** rejeita quando:
+     - **(a)** possui qualquer valor em `convicted of` (`P1399`);
+     - **(b)** alguma ocupação (`P106`) ou cargo (`P39`) está no mapa fixo de QIDs de ditador (`Q183318`), terrorista (`Q18074503`), criminoso (`Q2159907`), serial killer (`Q484188`), criminoso de guerra (`Q10715740`), líder nazista/fascista ou cargos ditatoriais (`Q48352` chefe de Estado não usado sozinho; QIDs específicos: `Q183318` ditador, `Q1049365` líder supremo, `Q154549` Führer, `Q207978` Duce, `Q2354032` caudilho, `Q18074503` terrorista, `Q2159907` criminoso, `Q484188` assassino em série, `Q10715740` criminoso de guerra);
+     - **(c)** a área está em **`EXCLUIR_AREAS = ["politica"]`** (SUPOSIÇÃO configurável);
+     - **(d)** o `QID` ou o `nome` está em `web/src/data/famosos-bloqueados.json` (lista mantida pelo dono; **vence qualquer outra regra**).
+   - As `20` datas já curadas pelo dono em `web/src/data/famosos.json` têm `nome`, `ano` e `ocupacao` preservados intactos; o script passa cada entrada curada pelo filtro e lista no relatório `docs/roteiro/famosos-revisao.md` as que seriam rejeitadas (com motivo) para o dono decidir.
 3. **Mapa fixo de áreas (por QID de ocupação `P106`):**
    - As áreas válidas são: `"musica"`, `"cinema-tv"`, `"desenho-artes"`, `"culinaria"`, `"esporte"`, `"ciencia"`, `"literatura"`, `"politica"`, `"outros"`.
    - Ocupações mapeadas (exemplos principais de QIDs no gerador):
@@ -32,7 +39,7 @@ O jogo comenta aniversariantes famosos com base na data de nascimento informada 
    - **SUPOSIÇÃO:** `"vários"` = ao menos `2` pessoas da data na mesma área (`MINIMO_AREA = 2` em `web/src/domain/config.ts`).
    - **SUPOSIÇÃO:** comentário de área dispara apenas quando o dono da data é o jogador (`"voce"`), usando a lista completa da data (`tabela[chave]`), e uma vez por data/sessão.
    - **SUPOSIÇÃO:** ano de nascimento entre `1600` e `2000`.
-   - **SUPOSIÇÃO (EM ABERTO):** nenhum filtro de controvérsia aplicado automaticamente.
+   - **SUPOSIÇÃO:** `EXCLUIR_AREAS = ["politica"]` e `CANDIDATOS_POR_DATA = 15` (constantes configuráveis).
 
 ## Concessões
 
@@ -41,14 +48,15 @@ O jogo comenta aniversariantes famosos com base na data de nascimento informada 
 | `366` datas populadas sem digitação manual | Dados da Wikidata podem estar errados ou incompletos (a conferir pelo dono no relatório) |
 | Licença CC0 da Wikidata sem exigência de atribuição | Dependência de um serviço externo apenas no script de geração offline |
 | Comentário de área determinístico e puro (`areaDominante`) | Viés de notoriedade: ordenação por número de sitelinks favorece anglófonos |
-| Lista completa da data usada na área dominante | Nenhum filtro automático de controvérsia |
+| Bloqueio automático de ditadores, condenados (`P1399`) e área política antes do corte em 3 | Filtro é heurístico (não garante ausência total de controvérsia); algumas datas podem ficar com menos de 3 nomes e o dono precisa manter `famosos-bloqueados.json` |
 
 ## Consequências
-- `web/tools/gerar-famosos.cjs` gera `web/src/data/famosos.json` (com cache bruto em `web/tools/.cache-famosos/`, ignorado no Git) e `docs/roteiro/famosos-revisao.md`.
+- `web/tools/gerar-famosos.cjs` e `web/tools/lib/filtro-famosos.cjs` geram `web/src/data/famosos.json` (com cache bruto em `web/tools/.cache-famosos/`, ignorado no Git) e `docs/roteiro/famosos-revisao.md` (incluindo tabela de excluídos).
+- `web/src/data/famosos-bloqueados.json` guarda bloqueios explícitos do dono.
 - `web/src/domain/famosos.ts` ganha `Area`, `Pessoa.area` e `areaDominante(lista, minimo)`.
 - `web/src/domain/config.ts` define `MINIMO_AREA = 2`.
 - `web/src/brain/scenes/falas-famosos.ts` ganha falas propostas por área e tom (validadas pelo `Guard`), integradas em `web/src/chat/complementos.ts`.
 
 ## Pendências (EM ABERTO)
-- **Filtro de controvérsia:** decidir se pessoas polêmicas devem ser filtradas na curadoria.
-- **Revisão humana:** conferência pelo dono de `docs/roteiro/famosos-revisao.md` e aprovação das falas propostas em `falas-famosos.ts`.
+- **Filtro heurístico:** o filtro automático não garante ausência de controvérsia; **a revisão do dono em `docs/roteiro/famosos-revisao.md` continua obrigatória**, inclusive sobre as entradas curadas que caem na área `"politica"`.
+- **Aprovação de falas:** aprovação das falas propostas em `falas-famosos.ts`.
