@@ -45,6 +45,9 @@ export type ResultadoValidacaoConfig =
 const MIN_MS = 60 * 1000;
 const HORA_MS = 60 * MIN_MS;
 
+/** Suposicao inicial, ajustavel (ADR-0029): minimo de famosos na mesma area para comentario. */
+export const MINIMO_AREA = 2;
+
 function criarFatoresIniciais(): Record<number, number> {
   const fatores: Record<number, number> = {};
   for (let d = 1; d <= 22; d++) {
