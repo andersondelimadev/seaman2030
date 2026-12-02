@@ -1,9 +1,19 @@
+import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import type { Brain, BrainInput } from "../src/brain/brain";
-import { MODELOS_FAMOSOS, montarFalaFamoso, textoDono } from "../src/brain/scenes/falas-famosos";
+import {
+  MODELOS_AREA,
+  MODELOS_FAMOSOS,
+  montarFalaArea,
+  montarFalaFamoso,
+  textoDono,
+  type AreaComFala,
+} from "../src/brain/scenes/falas-famosos";
+import { montarComplemento } from "../src/chat/complementos";
 import { handleTurn } from "../src/chat/handleTurn";
 import famososJson from "../src/data/famosos.json";
-import { escolherFamoso, type TabelaFamosos } from "../src/domain/famosos";
+import { MINIMO_AREA } from "../src/domain/config";
+import { areaDominante, escolherFamoso, type Area, type Pessoa, type TabelaFamosos } from "../src/domain/famosos";
 import { validarFala } from "../src/domain/guard";
 import { mulberry32 } from "../src/domain/rng";
 
@@ -192,5 +202,191 @@ describe("integracao de famosos no handleTurn", () => {
       { apelido: "D", mensagem: "15/03/1995" },
     );
     expect(reply).not.toHaveBeenCalled();
+  });
+
+  it("aniversario do jogador em data com area dominante (08/01 musica) gera comentario de area; em data sem dominante nao gera", async () => {
+    const { brain } = espiao();
+    const comDom = await handleTurn(
+      { brain, scene: cenaJogador, hoje: HOJE, rng: mulberry32(1), tabelaFamosos: TABELA },
+      { apelido: "D", mensagem: "08/01/1995" },
+    );
+    expect(comDom.avancou).toBe(true);
+    const falasMusica = MODELOS_AREA.normal.musica.map((fn) => fn("você"));
+    expect(falasMusica.some((f) => comDom.fala.includes(f))).toBe(true);
+    expect(validarFala(comDom.fala).ok).toBe(true);
+
+    // 01/01 tem literatura=2? Vamos usar uma data sem dominante da tabela (ex.: 15/03 tem cinema-tv=1, musica=1 -> null? Vamos verificar 15/03)
+    const semDomTabela: TabelaFamosos = {
+      "15-03": [],
+      "03-15": [
+        { nome: "Pessoa A", ano: 1970, ocupacao: "atriz", area: "cinema-tv" },
+        { nome: "Pessoa B", ano: 1975, ocupacao: "musico", area: "musica" },
+        { nome: "Pessoa C", ano: 1980, ocupacao: "escritor", area: "literatura" },
+      ],
+    };
+    const semDom = await handleTurn(
+      { brain, scene: cenaJogador, hoje: HOJE, rng: mulberry32(1), tabelaFamosos: semDomTabela },
+      { apelido: "D", mensagem: "15/03/1995" },
+    );
+    const todasFalasArea = Object.values(MODELOS_AREA.normal)
+      .flat()
+      .map((fn) => fn("você"));
+    expect(todasFalasArea.some((f) => semDom.fala.includes(f))).toBe(false);
+  });
+
+  it("dono pai/mae/conjuge nao gera comentario de area; nao repete na mesma sessao; deterministico", async () => {
+    const { brain } = espiao();
+    const pai = await handleTurn(
+      { brain, scene: cenaPai, hoje: HOJE, rng: mulberry32(1), tabelaFamosos: TABELA },
+      { apelido: "D", mensagem: "08/01/1960" },
+    );
+    const falasMusicaPai = MODELOS_AREA.normal.musica.map((fn) => fn("o seu pai"));
+    expect(falasMusicaPai.some((f) => pai.fala.includes(f))).toBe(false);
+
+    // Nao repete na mesma sessao quando famososUsados ja contem pessoa da data
+    const segunda = await handleTurn(
+      { brain, scene: cenaJogador, hoje: HOJE, rng: mulberry32(1), tabelaFamosos: TABELA },
+      { apelido: "D", mensagem: "08/01/1995" },
+      { famososUsados: [TABELA["01-08"]![0]!.nome] },
+    );
+    const falasMusicaJog = MODELOS_AREA.normal.musica.map((fn) => fn("você"));
+    expect(falasMusicaJog.some((f) => segunda.fala.includes(f))).toBe(false);
+
+    // Usa lista COMPLETA da data (nao so disponiveis em jaUsados) quando jaComentouArea=false
+    const compListaCompleta = montarComplemento({
+      falaBase: "Anotado.",
+      campo: cenaJogador.campo,
+      valor: { dia: 8, mes: 1, ano: 1995 },
+      tom: "normal",
+      rng: mulberry32(1),
+      tabelaFamosos: TABELA,
+      famososUsados: ["David Bowie"],
+      jaComentouArea: false,
+    });
+    expect(falasMusicaJog.some((f) => compListaCompleta.fala.includes(f))).toBe(true);
+
+    // Determinismo para mesma semente
+    const d1 = await handleTurn(
+      { brain, scene: cenaJogador, hoje: HOJE, rng: mulberry32(7), tabelaFamosos: TABELA },
+      { apelido: "D", mensagem: "08/01/1995" },
+    );
+    const d2 = await handleTurn(
+      { brain, scene: cenaJogador, hoje: HOJE, rng: mulberry32(7), tabelaFamosos: TABELA },
+      { apelido: "D", mensagem: "08/01/1995" },
+    );
+    expect(d1.fala).toBe(d2.fala);
+  });
+});
+
+describe("dados reais de famosos.json (366 datas) e Guard completo", () => {
+  const CURADAS = new Set([
+    "01-01", "01-08", "01-15", "02-11", "02-12", "02-29", "03-12", "03-14",
+    "03-15", "04-15", "04-19", "05-10", "06-21", "06-23", "07-06", "08-07",
+    "09-07", "10-23", "11-29", "12-10",
+  ]);
+  const DIAS_MES = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+  it("tem exatamente 366 chaves MM-DD validas (inclui 02-29, sem 02-30/04-31), 1 a 3 pessoas, nomes unicos e anos validos", () => {
+    const chavesEsperadas: string[] = [];
+    for (let m = 1; m <= 12; m++) {
+      for (let d = 1; d <= DIAS_MES[m - 1]!; d++) {
+        chavesEsperadas.push(`${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`);
+      }
+    }
+    const chavesReais = Object.keys(TABELA).sort();
+    expect(chavesReais).toHaveLength(366);
+    expect(chavesReais).toEqual(chavesEsperadas);
+    expect(TABELA["02-29"]).toBeDefined();
+    expect(TABELA["02-30"]).toBeUndefined();
+    expect(TABELA["04-31"]).toBeUndefined();
+
+    for (const ch of chavesReais) {
+      const lista = TABELA[ch]!;
+      expect(lista.length).toBeGreaterThanOrEqual(1);
+      expect(lista.length).toBeLessThanOrEqual(3);
+      const nomes = lista.map((p) => p.nome);
+      expect(new Set(nomes).size).toBe(nomes.length);
+
+      for (const p of lista) {
+        expect(p.nome.trim().length).toBeGreaterThan(0);
+        expect(p.ocupacao.trim().length).toBeGreaterThan(0);
+        if (CURADAS.has(ch)) {
+          expect(p.ano).toBeGreaterThanOrEqual(1400);
+          expect(p.ano).toBeLessThanOrEqual(2000);
+        } else {
+          expect(p.ano).toBeGreaterThanOrEqual(1600);
+          expect(p.ano).toBeLessThanOrEqual(2000);
+        }
+      }
+    }
+  });
+
+  it("toda fala gerada (todas as pessoas x tons x modelos, mais falas de area) passa pelo Guard", () => {
+    const tons = ["normal", "passivo-agressivo"] as const;
+    for (const lista of Object.values(TABELA)) {
+      for (const p of lista) {
+        for (const tom of tons) {
+          for (let i = 0; i < MODELOS_FAMOSOS[tom].length; i++) {
+            const fala = montarFalaFamoso(p, "você", tom, () => i / MODELOS_FAMOSOS[tom].length);
+            expect(validarFala(fala).ok).toBe(true);
+          }
+        }
+      }
+    }
+
+    const areas: AreaComFala[] = [
+      "musica", "cinema-tv", "desenho-artes", "culinaria",
+      "esporte", "ciencia", "literatura", "politica",
+    ];
+    for (const area of areas) {
+      for (const tom of tons) {
+        expect(MODELOS_AREA[tom][area]).toHaveLength(3);
+        for (let i = 0; i < 3; i++) {
+          const fala = montarFalaArea(area, "você", tom, () => i / 3);
+          expect(validarFala(fala).ok).toBe(true);
+        }
+      }
+    }
+  });
+});
+
+describe("areaDominante — fronteiras e propriedade (fast-check)", () => {
+  it("fronteiras: 1 -> null, 2 -> area, 3 -> area, empate -> null, outros ignorado", () => {
+    const p = (area: Area): Pessoa => ({ nome: area, ano: 1980, ocupacao: "x", area });
+    expect(areaDominante([p("musica"), p("outros"), p("outros")], MINIMO_AREA)).toBeNull();
+    expect(areaDominante([p("musica"), p("musica"), p("ciencia")], MINIMO_AREA)).toBe("musica");
+    expect(areaDominante([p("ciencia"), p("ciencia"), p("ciencia")], MINIMO_AREA)).toBe("ciencia");
+    expect(areaDominante([p("musica"), p("musica"), p("ciencia"), p("ciencia")], MINIMO_AREA)).toBeNull();
+    expect(areaDominante([p("outros"), p("outros"), p("outros")], MINIMO_AREA)).toBeNull();
+  });
+
+  it("propriedade: nunca devolve outros, respeita minimo e e invariante a ordem", () => {
+    const genArea = fc.constantFrom<Area>(
+      "musica", "cinema-tv", "desenho-artes", "culinaria",
+      "esporte", "ciencia", "literatura", "politica", "outros",
+    );
+    fc.assert(
+      fc.property(
+        fc.array(genArea, { minLength: 0, maxLength: 8 }),
+        fc.integer({ min: 1, max: 4 }),
+        (areas, minimo) => {
+          const lista: Pessoa[] = areas.map((area, i) => ({
+            nome: `P${i}`,
+            ano: 1980,
+            ocupacao: "x",
+            area,
+          }));
+          const res = areaDominante(lista, minimo);
+          expect(res).not.toBe("outros");
+          if (res !== null) {
+            const qtd = areas.filter((a) => a === res).length;
+            expect(qtd).toBeGreaterThanOrEqual(minimo);
+          }
+          const invertida = [...lista].reverse();
+          expect(areaDominante(invertida, minimo)).toBe(res);
+        },
+      ),
+      { numRuns: 200, seed: 20261202 },
+    );
   });
 });

@@ -18,6 +18,7 @@ export type ComplementoInput = {
   rng: Rng;
   tabelaFamosos?: TabelaFamosos;
   famososUsados?: readonly string[];
+  jaComentouArea?: boolean;
 };
 
 type DiaMesValor = { dia: number; mes: number };
@@ -53,6 +54,12 @@ function anexarSigno(falaAtual: string, input: ComplementoInput, dm: DiaMesValor
   return anexarSeValida(falaAtual, falaSigno);
 }
 
+function jaUsouDataNaSessao(input: ComplementoInput, lista: readonly { nome: string }[]): boolean {
+  if (input.jaComentouArea !== undefined) return input.jaComentouArea;
+  const usados = new Set(input.famososUsados ?? []);
+  return lista.some((p) => usados.has(p.nome));
+}
+
 function anexarComentarioArea(
   falaAtual: string,
   input: ComplementoInput,
@@ -62,10 +69,7 @@ function anexarComentarioArea(
 ): string {
   if (input.campo.dono !== "jogador") return falaAtual;
   const lista = tabelaFamosos[chaveDiaMes(dm.dia, dm.mes)];
-  if (!lista || lista.length === 0) return falaAtual;
-
-  const usados = new Set(input.famososUsados ?? []);
-  if (lista.some((p) => usados.has(p.nome))) return falaAtual;
+  if (!lista || jaUsouDataNaSessao(input, lista)) return falaAtual;
 
   const area = areaDominante(lista, MINIMO_AREA);
   if (!area || area === "outros") return falaAtual;
