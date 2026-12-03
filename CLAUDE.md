@@ -33,7 +33,7 @@ Novo ADR em `docs/adr/NNNN-titulo.md` com: Status, Contexto, Decisão, **Concess
 ## Comandos
 `cd web && npm install && npm test` (Vitest) e `npm run typecheck`.
 
-## Ambiente (resumo; detalhe no HANDOFF)
-- A sessão em nuvem não enxerga o disco do usuário: gravar via `device_commit_files`.
-- `git push` pelo dispositivo é bloqueado. Caminho que funciona: criar um `git bundle` no disco, trazer com `device_stage_files`, clonar com `add_repo` (acesso de push) e fazer fast-forward + push de lá, mantendo os mesmos códigos de commit.
-- Commit no disco precisa de permissão de exclusão (`device_request_delete_permission`), senão o git deixa `.lock`. Identidade de commit: a dos commits existentes do repositório.
+## Ambiente (resumo; detalhe no HANDOFF, seções 8 e 14)
+- **Claude Code rodando na pasta do projeto (caso normal desde 2026-12-03):** use `npm`, `git` e o shell direto; ignore as regras da nuvem abaixo. Veja `docs/HANDOFF.md` seção 14 (comandos, mutação manual, segredos). **Nunca `git push` sem o Anderson dizer "push".**
+- Só na sessão em nuvem (chat, sem acesso ao disco): gravar via `device_commit_files`; `git push` pelo dispositivo é bloqueado (caminho: `git bundle` no disco, `device_stage_files`, `add_repo` com push e fast-forward de lá, mantendo os mesmos códigos de commit); commit no disco precisa de `device_request_delete_permission`, senão o git deixa `.lock`.
+- Identidade de commit: a dos commits existentes do repositório.
