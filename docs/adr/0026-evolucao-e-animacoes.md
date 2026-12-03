@@ -56,3 +56,6 @@ O personagem possui quatro estágios visuais (`ovo`, `larval`, `juvenil`, `quase
   - Animação de morte;
   - Falas de comentário sobre a evolução;
   - Confirmação do sentido de `"1 dia"` pelo dono.
+
+## Referências
+- ADR-0030 (2026-12-03): o visual passa a ser 3D com three.js. Este ADR segue valendo sem mudança: evolução **sem animação**, animações só de absorção e parto, animação de morte a definir. O ADR-0030 apenas propõe (suposição S4) animações novas de ocioso, fala e reação, que pedem OK do dono.

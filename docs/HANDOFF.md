@@ -207,12 +207,15 @@ A fila completa e o status de cada tarefa estão na **seção 13.5**. Ordem suge
 - **O jogo só aguenta a repetição:** o jogador é que precisa estar interessado; o jogo não deve prender a atenção dele nem reagir ao tédio. **Ainda NÃO registrado no ADR-0027.**
 - **Morte:** negligência (ex.: uma semana sem atenção) leva a um estado novo, **bicho morto no chão, sem cerimônia**; o jogador pode **recomeçar o save desde o começo, se quiser**. O ciclo natural (a mãe põe ovos e morre, os ovos racham) é **outra situação**. Registrado nos ADRs 0022 e 0023 (T24.0p).
 - **Famosos (ADR-0029):** no máximo **3** por data, **todas** as datas, fonte Wikipedia (via Wikidata), e comentário de brincadeira quando vários famosos da data são da mesma área, sugerindo que o jogador siga naquela área. **Nada de ditadores: só figuras famosas não controversas.** O dono disse também que não importa se o Dogman falar de alguém que o jogador detesta.
+- **Visual em 3D (2026-12-03):** o visual do jogo será em **three.js**, com animações, "para ficar mais fiel ao jogo", "tudo feito por IA". Registrado no ADR-0030 (proposto); só esta frase é decisão do dono, o resto do ADR é suposição.
 - Já registradas na seção 12: Dogman provisório, 5 iniciais, gestante pode ser sucessora, incubação de 5 min, mãe morre na postura à vista do jogador, consentimento 100% obrigatório.
 
 ### 13.4 Suposições novas (aguardam OK do dono; valores configuráveis)
 - ADR-0029: `MINIMO_AREA = 2` (2 de 3 na mesma área); comentário de área só quando a data é a do próprio jogador, uma vez por data/sessão; 366 datas incluindo 29/02; ano de nascimento entre 1600 e 2000; `EXCLUIR_AREAS = ["politica"]`; `CANDIDATOS_POR_DATA = 15`; critérios automáticos do filtro de controvérsia.
 - ADR-0028 (interpretações a confirmar): "3 tentativas" = 3 rodadas de pergunta + repetição; "próximo dia" = próximo Dia N de jogo ou dia real; se a pergunta repete sem fim; se o Tailson avisa uma vez ou sempre; se a raiva decai; se "oi"/"fale comigo" reiniciam a contagem de 3 min.
 - As da seção 12 continuam valendo como suposição (interlocutor fora da reprodução, números de gestação/necessidades, evolução por maturidade, etc.).
+
+- **ADR-0030 (suposições S1 a S7, aguardam OK):** camada `web/src/render/` sem importação reversa; porta `Renderizador` com adaptadores three.js, 2D de reserva e nulo; "feito por IA" = geometria procedural em código; animações novas (ocioso, fala, reação, sinais de necessidade) pedem OK; three.js direto, `import()` tardio; fidelidade = sensação, não visual; testes por função pura, sem pixels.
 
 ### 13.5 Fila de tarefas e status
 | Tarefa | O que é | Status |
@@ -243,6 +246,7 @@ Código e testes: `tsc` limpo, 436 testes passando; as 20 datas curadas originai
 - Provedor de LLM (decidir antes de testar conversa livre) e **como a chave de API fica fora do repositório público** (ver 14.4); texto de consentimento (deve citar a pergunta de gênero obrigatória e o envio do texto ao provedor); contexto das "coisas principais" (quem cura, tamanho, atualização); regra editorial para humor sobre pessoas reais; teto de mensagens por dia; se o limite de 10 palavras/120 caracteres vale na conversa livre.
 - Morte/abandono: a descrição do bicho morto deve dizer a causa (sede/fome) ou ficar calada? O que um save novo mantém (consentimento, apelido)? O Tailson comenta a morte? Como o jogador pede para recomeçar?
 - ADR-0028: interpretações listadas em 13.4 e "texto exato das falas".
+- **Render 3D (ADR-0030):** plataforma-alvo e orçamento de desempenho; estilo visual; design do rosto humano; sincronia da boca com a voz; acessibilidade (reduzir movimento, alternativa 2D); se o laboratório do Dia 1 também vai em 3D; licença e procedência de ativos gerados; divisão do trabalho entre Claude Code e Antigravity; teste de fumaça sem GPU. Spike planejado em `docs/tarefas/fatia-0h-spike-render.md` (depende de aprovação).
 - Evolução: suposições da seção 12 (faixas 7 e 14, só o interlocutor amadurece, "1 dia").
 
 ## 14. Ambiente local: como o Claude Code trabalha neste repositório
