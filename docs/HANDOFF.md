@@ -1,6 +1,6 @@
 # HANDOFF — seaman2030 (passagem para a próxima IA)
 
-Atualizado em 2026-11-30 (fim do dia). A seção 11 tem o estado de hoje; as demais foram corrigidas onde estavam velhas. Leia este arquivo inteiro antes de qualquer ação.
+Atualizado em 2026-12-03 para a **passagem ao Claude Code local** (agente que roda direto na pasta do projeto, no disco do Anderson). **Leia primeiro as seções 13 (estado e fila) e 14 (como trabalhar localmente)**; as seções 11 e 12 são o histórico de 2026-11-30 e 2026-12-01; a seção 8 vale só para a sessão em nuvem. Leia este arquivo inteiro antes de qualquer ação.
 
 ## 1. Quem é o dono e como trabalhar com ele
 - **Anderson**, estudante de Ciência da Computação (UNIFOR, Fortaleza). Ele é o **revisor e dono do produto**. A IA escreve o código; ele decide e revisa.
@@ -51,7 +51,7 @@ Releitura moderna do conceito **Seaman**: um bicho rabugento que conversa com o 
 Stack: Next.js (TypeScript estrito) em `web/`, Vercel, Supabase. Regra de dependência: `domain/` não importa `infra/`. Interface `Brain` com `ScriptedBrain` e `LlmBrain` (fallback roteirizado). Um `Guard` valida falas e fatos da LLM.
 
 ## 4. Estado dos arquivos (o que já está no disco)
-- `docs/adr/0001` a `0023`: escritos. Árvore da cena de exemplo em `docs/roteiro/arvore-exemplo-trabalho.txt`.
+- `docs/adr/0001` a `0029`: escritos (0024 a 0029 em 2026-11-30 a 2026-12-02). Árvore da cena de exemplo em `docs/roteiro/arvore-exemplo-trabalho.txt`.
 - `docs/fatia-0-plano.md`: plano organizado em fatias (`0a` a `0f`, cobrindo conversa do Dia 2, vida, colônia, laboratório Dia 1, Tailson e persistência).
 - `docs/roteiro/cena-exemplo-trabalho.md`: **exemplo** de cena para validar o formato; não é o Dia 1 final.
 - `docs/estudo-original/`: fichas de estudo estrutural do jogo original (`README.md`, `dia-01.md` a `dia-30.md`, `exemplo-ficha.md`) com validador anti-cópia e agregador em `scripts/estudo-original.ts`:
@@ -67,7 +67,7 @@ Stack: Next.js (TypeScript estrito) em `web/`, Vercel, Supabase. Regra de depend
   - `src/brain/`: `Brain`, `ScriptedBrain`, `FallbackBrain`, `scenes/exemplo-trabalho.ts`, `scenes/dia1-cadastro.ts` (6 cenas com `ID_CAMPO` e `nascimento-conjuge` condicional), `scenes/falas-famosos.ts`, `scenes/falas-signos.ts`.
   - `src/chat/`: `handleTurn.ts` (126 linhas) e `complementos.ts` (signo, famoso por injeção, trio após `nascimento-mae`).
   - `src/dev/`: servidor local descartável em `127.0.0.1:3030` (`server.ts` + `index.html`, ADR-0017).
-  - `tests/`: **406 testes** em 20 arquivos (`vida.test.ts` e `colonia.test.ts` entraram em T20 e T23). Mutação manual: **80 de 80** anteriores + **42 de 42** do cadastro + mutantes de T6, T7, T8, T9, T10, T11, T12, T14, T20 (vida) e T23 (colônia); o revisor planta mutantes próprios além dos do agente. CI em `.github/workflows/ci.yml`. Rodar testes: `cd web && npm install && npm test`. Rodar protótipo local no navegador (ADR-0017): `cd web && npm install && npm run dev` → `http://127.0.0.1:3030`.
+  - `tests/`: **406 testes** em 20 arquivos em 2026-11-30 (**436 testes em 23 arquivos em 2026-12-03**, ver seção 13) (`vida.test.ts` e `colonia.test.ts` entraram em T20 e T23). Mutação manual: **80 de 80** anteriores + **42 de 42** do cadastro + mutantes de T6, T7, T8, T9, T10, T11, T12, T14, T20 (vida) e T23 (colônia); o revisor planta mutantes próprios além dos do agente. CI em `.github/workflows/ci.yml`. Rodar testes: `cd web && npm install && npm test`. Rodar protótipo local no navegador (ADR-0017): `cd web && npm install && npm run dev` → `http://127.0.0.1:3030`.
 - **Ainda não existe:** Next.js, login, consentimento, Supabase/RLS (passo 2; testes 1 e 2 do plano dependem disso), interface, LLM real.
 - Regra de ouro dos testes: todo teste de proteção só vale depois de ser validado quebrando a proteção (mutação).
 
@@ -105,6 +105,7 @@ Login Google, consentimento, apelido, chat com a imagem `ovo`, respostas do `Scr
 - A auditoria SOLID/GRASP apontou o motor acoplado a persistência em arquivo e classificadores por palavra-chave. Recomendação: testes de caracterização/simulação dos 21 dias antes de migrar.
 
 ## 8. Armadilhas do ambiente (importante)
+**Esta seção descreve a sessão em nuvem (Claude no chat, sem acesso direto ao disco). Se você é o Claude Code rodando na pasta do projeto, nada daqui se aplica: use a seção 14.**
 - A sessão em nuvem (`Bash`) **não enxerga o disco do usuário**. O disco do Anderson é acessado pelas ferramentas `mcp__remote-devices__*`:
   - `device_bash` roda numa VM Linux com as pastas conectadas montadas em `$HOME/mnt/<pasta>`.
   - Para gravar arquivos no disco: escrever em `/mnt/user-data/outputs/...` e usar `device_commit_files` com caminho Windows (ex.: `D:\UNIFOR\Clones Github\seaman2030\...`).
@@ -124,13 +125,16 @@ Não há roteiro oficial completo público. Para estudar **estrutura de temas**,
 - Regra: não copiar nem parafrasear de perto as falas; o roteiro do projeto é original.
 
 ## 9b. Como trabalhamos agora (desde 2026-11-29)
-**Claude planeja e revisa; o Antigravity escreve o código; o Anderson aprova.** Cada tarefa tem uma especificação em `docs/tarefas/` (testes primeiro, mutantes a plantar, critério de pronto) e o agente de código segue `AGENTS.md`. Tarefa concluída: `docs/tarefas/dia1-cadastro.md` (ADR-0016, T1–T5). As tarefas T6 a T23.1 foram passadas por prompt na conversa e não estão em `docs/tarefas/`; o histórico delas está nos commits (`T12`, `T14`, `T20`, `T23`...). Claude revisa o resultado a partir da seção `## Resultado`.
+**Claude planeja e revisa; o Antigravity escreve o código; o Anderson aprova.** Cada tarefa tem uma especificação em `docs/tarefas/` (testes primeiro, mutantes a plantar, critério de pronto) e o agente de código segue `AGENTS.md`. Tarefa concluída: `docs/tarefas/dia1-cadastro.md` (ADR-0016, T1–T5). As tarefas T6 a T23.1 foram passadas por prompt na conversa e não estão em `docs/tarefas/`; o histórico delas está nos commits (`T12`, `T14`, `T20`, `T23`...). Claude revisa o resultado a partir da seção `## Resultado`. **Desde 2026-12-03** o revisor e executor local passa a ser o Claude Code (seção 14); o Antigravity continua escrevendo código e docs quando o Anderson o acionar; o Anderson decide. Quem escreve não deve ser o único a revisar.
 
-## 10. Próximo passo sugerido
-1. **T24 (em preparo, depende do OK do Anderson):** configuração única do jogo, função de debug e ritmo da reprodução (seção 11). Começa por documentação (ADR-0024) e só depois código.
-2. Depois: módulo de laboratório/Dia 1 de jogo (máquina de estados pura, ADR-0021), Tailson por tabela, escolha do interlocutor e sucessão (cena), integração de `vida` + `colonia` no servidor dev.
-3. Mais adiante (continua valendo): passo 2 da Fatia 0 (Next.js, login Google, consentimento, apelido, `profiles` com RLS). O Anderson precisa criar o projeto Supabase e o OAuth do Google; guiá-lo com o porquê de cada configuração. O critério de sucesso da Fatia 0 (dele, por escrito) segue em aberto.
-4. Ele usa o projeto para **estudar arquitetura**: explicar sempre o que se ganha e o que se paga, registrar nos ADRs, sem encher de perguntas.
+## 10. Próximo passo sugerido (atualizado em 2026-12-03)
+A fila completa e o status de cada tarefa estão na **seção 13.5**. Ordem sugerida:
+1. Enviar/rodar **T26.5** (`docs/tarefas/t26-5-correcoes-famosos.md`): a tabela de famosos vazou Himmler e bin Laden e tem datas e ocupações erradas. Revisar o resultado com mutantes próprios.
+2. Docs pendentes: **T24.0n** (falas do ADR-0028 quando a pergunta passa ao próximo dia) e o registro da decisão "o jogo só aguenta a repetição" no ADR-0027.
+3. **T24.3.1** (testes que fecham 3 mutantes sobreviventes de `colonia.ts`).
+4. Só quando o Anderson pedir: o código do estado final de morte (substitui `reiniciarPorExtincao`) e a refatoração de `handleTurn` (CC 22).
+5. Mais adiante: T24.2 (`evolucao.ts`, depois que ele confirmar as suposições de evolução), T24.4 (`vida.ts` com morte só com presença e `gracaMorteMs`), T24.5 (rotas `/debug/*`), passo 2 da Fatia 0 (Next.js, login, consentimento, Supabase) e a escolha do provedor de LLM (necessária antes de testar conversa livre).
+6. Ele usa o projeto para **estudar arquitetura**: explicar sempre o que se ganha e o que se paga, registrar nos ADRs, sem encher de perguntas.
 
 ## 11. Estado em 2026-11-30 (fim do dia)
 **Entregue hoje (T16 a T23.1):** correções dos ADRs 0020 a 0023; glossário dia de jogo vs tempo real e `Dia N de jogo` em todos os ADRs e no plano; aviso de desenho anterior em `docs/01` a `docs/15`; módulos puros `domain/vida.ts` (necessidades, avisos e morte justa) e `domain/colonia.ts` (absorção, gestação, parto, interlocutor, sucessão); 406 testes; push do remoto até `f2ad8c2` (81 commits sobre `851d233`). Commits locais depois do push: `8b47f28` e `fb98b34` (T23.1), mais o desta atualização do HANDOFF.
@@ -180,3 +184,93 @@ Não há roteiro oficial completo público. Para estudar **estrutura de temas**,
 
 **Estado do código x docs (2026-12-01):** `domain/config.ts` (T24.1) ainda traz o bloco de evolução por IDADE (`modoEvolucao`, `fatoresPorDia`, `faixasIdadeEfetivaMs`, `tabelaDiaEstagio`), enquanto os ADRs 0024 e 0026 já descrevem evolução por MATURIDADE. Não corrigir o código até o dono confirmar as suposições de evolução acima. O bloco `evolucao` é isolado em `config.ts` (tipo, valor inicial e `validarEvolucao`), então trocar a regra é uma mudança local.
 
+
+## 13. Estado em 2026-12-03 (passagem para o Claude Code)
+
+### 13.1 Onde estamos
+- HEAD local: `e23d83a`. O remoto (GitHub `main`) está em `f2ad8c2`; **66 commits locais ainda não foram enviados**. Push só quando o Anderson disser "push".
+- Verificado em 2026-12-03 num clone limpo: `tsc --noEmit` limpo e **436 testes em 23 arquivos passando**.
+- `jogar.bat` e `testar.bat` seguem sem versionamento (decisão do dono: versionar ou ignorar). Não usar `git add -A` sem conferir.
+- Modelo de trabalho: o Anderson decide; o Antigravity escreve código e docs a partir de prompts; o revisor (até aqui o Claude do chat, daqui em diante o Claude Code local) confere com mutantes próprios. Os prompts das tarefas T6 a T26 foram passados na conversa e **não estão em `docs/tarefas/`**; o histórico está nos commits. A exceção é a T26.5, que já está em arquivo.
+
+### 13.2 Entregue desde 2026-12-01
+- **T24.0g a T24.0p (só docs):** ADRs 0021 a 0026 reclassificados em DECIDIDO / SUPOSIÇÃO / EM ABERTO; ADR-0007, 0021, 0022, 0023, 0024, 0025 atualizados; **ADR-0027** (estilo e modos de conversa); **ADR-0028** (cena de gênero); morte por abandono separada do ciclo natural dos ovos (ADR-0022 e 0023).
+- **T24.1 e T24.1.1:** `domain/config.ts` (configuração única, validação estrita, proteção contra `__proto__`/`constructor`). Os validadores seguem triplicados (pendência do ADR-0024: tabela única de campos e `DIAS_CAMPANHA` vindo da config).
+- **T24.3:** `domain/colonia.ts` com ovos (`Ovo`), postura com `morteDaMae`, incubação, regra de observação (evento só com jogador presente, um por vez, atraso aleatório) e `avancarColonia` (empate: postura, depois eclosão, depois absorção). 12 mutantes do agente mortos. O revisor achou **3 sobreviventes** (atraso aleatório, eclosão uma ninhada por vez, ordem de empate): vão para a T24.3.1.
+- **T25 (complexidade ciclomática, feito pelo Claude do chat a pedido do dono):** `web/tools/complexidade.cjs` (contador próprio, rodar `node tools/complexidade.cjs` dentro de `web/`; não conta `?.` nem valores padrão). Baseline: 245 funções, máximo 52. `lerSimNao` (CC 22→6, `domain/campos.ts`) e o handler do servidor dev (CC 52→4, `dev/server.ts`) foram refatorados com **oráculo de caracterização** (cópia congelada do código antigo + comparação por propriedade/exaustivo) e mutação manual. **Máximo restante: `handleTurn` com CC 22; o dono vai decidir depois se refatora.** O andaime `web/tests/_oraculo/server-antigo.ts` (cópia congelada do servidor antigo) pode ser removido quando o dono quiser.
+- **T26 (famosos, ADR-0029):** `web/tools/gerar-famosos.cjs` (SPARQL na Wikidata, cache ignorado pelo git), `web/tools/lib/filtro-famosos.cjs`, `web/src/data/famosos.json` (366 datas, 1098 pessoas), `web/src/data/famosos-bloqueados.json` (vazio), `docs/roteiro/famosos-revisao.md`, `areaDominante` em `domain/famosos.ts`, `MINIMO_AREA` em `config.ts`, falas de área (PROPOSTAS) em `brain/scenes/falas-famosos.ts` e integração em `chat/complementos.ts`. **Revisão do Claude em 2026-12-03: REPROVADO nos dados** (ver 13.6).
+
+### 13.3 Decisões novas do dono (DECIDIDO, 2026-12-01 e 2026-12-02)
+- **Estilo das falas (ADR-0027):** ácido, sarcástico, filosófico e informativo, ligado ao tema de cada dia de jogo. Conversa livre (o Dogman responde ao que o jogador falar) mais conversa puxada pelo Dogman (perguntas de sim/não, números e datas, trabalho). Comenta álbuns e atores recentes a partir de um **contexto limitado de coisas principais**; fora dele diz "isso eu não escuto" e promete opinar depois (a promessa é um fato guardado pelo motor).
+- **Palavras desconhecidas sem regra no roteiro:** respostas curtas de provocação (direção: "Allooooooo", "o que você quer", "vindo, vossa majestade", "Espero que seja importante", "O que você realmente quer", "Você é mesmo um chato", "Simm?"). O dono enviará **depois** as palavras específicas com respostas específicas ("Depois estabeleço palavras novas de roteiro"). Quando chegarem: montar tabela de palavras (resposta única ou grupo; depende de tom/raiva?) e só depois pedir ao Antigravity.
+- **Cena de gênero (ADR-0028), a partir do Dia 2:** pergunta macho/fêmea/não binário; "outro", "não sei" e "prefiro não dizer" **não** são válidos; o Dogman insiste, repete uma vez "como se o jogador fosse burro", desiste e volta a tentar de 3 em 3 minutos (jogador dentro do jogo); frustração proposital ("talvez mais tarde", "um outro momento", "deixe de ser apressado" para "oi"/"fale comigo"); após 3 tentativas a pergunta passa ao dia seguinte, **sem evolução**, e o Tailson explica que a criatura é misteriosa e evolui conforme as respostas; o jogo julga o jogador por ser homem de propósito. **Ainda NÃO registrado no ADR-0028 (T24.0n):** quando a pergunta passa ao dia seguinte, o Dogman diz coisas como "saia daqui", "vamos falar amanhã" e "deixe para um outro momento".
+- **O jogo só aguenta a repetição:** o jogador é que precisa estar interessado; o jogo não deve prender a atenção dele nem reagir ao tédio. **Ainda NÃO registrado no ADR-0027.**
+- **Morte:** negligência (ex.: uma semana sem atenção) leva a um estado novo, **bicho morto no chão, sem cerimônia**; o jogador pode **recomeçar o save desde o começo, se quiser**. O ciclo natural (a mãe põe ovos e morre, os ovos racham) é **outra situação**. Registrado nos ADRs 0022 e 0023 (T24.0p).
+- **Famosos (ADR-0029):** no máximo **3** por data, **todas** as datas, fonte Wikipedia (via Wikidata), e comentário de brincadeira quando vários famosos da data são da mesma área, sugerindo que o jogador siga naquela área. **Nada de ditadores: só figuras famosas não controversas.** O dono disse também que não importa se o Dogman falar de alguém que o jogador detesta.
+- Já registradas na seção 12: Dogman provisório, 5 iniciais, gestante pode ser sucessora, incubação de 5 min, mãe morre na postura à vista do jogador, consentimento 100% obrigatório.
+
+### 13.4 Suposições novas (aguardam OK do dono; valores configuráveis)
+- ADR-0029: `MINIMO_AREA = 2` (2 de 3 na mesma área); comentário de área só quando a data é a do próprio jogador, uma vez por data/sessão; 366 datas incluindo 29/02; ano de nascimento entre 1600 e 2000; `EXCLUIR_AREAS = ["politica"]`; `CANDIDATOS_POR_DATA = 15`; critérios automáticos do filtro de controvérsia.
+- ADR-0028 (interpretações a confirmar): "3 tentativas" = 3 rodadas de pergunta + repetição; "próximo dia" = próximo Dia N de jogo ou dia real; se a pergunta repete sem fim; se o Tailson avisa uma vez ou sempre; se a raiva decai; se "oi"/"fale comigo" reiniciam a contagem de 3 min.
+- As da seção 12 continuam valendo como suposição (interlocutor fora da reprodução, números de gestação/necessidades, evolução por maturidade, etc.).
+
+### 13.5 Fila de tarefas e status
+| Tarefa | O que é | Status |
+|---|---|---|
+| **T26.5** | Correção dos dados de famosos (filtro vazando, datas duplicadas, ocupação/área, acentos) | Especificação em `docs/tarefas/t26-5-correcoes-famosos.md`. **Ainda não enviada ao Antigravity.** |
+| T24.0n | Docs: falas "saia daqui / vamos falar amanhã / deixe para um outro momento" no ADR-0028; decisão "só aguenta a repetição" no ADR-0027 | Prompt dado ao Antigravity; **nenhum relatório visto**; o ADR-0028 ainda não tem essas falas |
+| T24.3.1 | Testes de `colonia.ts` que matem 3 mutantes: atraso aleatório da presença, eclosão uma ninhada por vez, ordem de empate postura > eclosão > absorção | Prompt dado; **sem relatório** |
+| Estado final de morte | Trocar `reiniciarPorExtincao` (hoje cria um ovo novo quando 0 vivos e 0 ovos, o que **contradiz** a decisão de abandono) por estado "morto" final com reinício só a pedido do jogador | **Não enviar até o dono pedir** |
+| `handleTurn` (CC 22) | Refatorar com oráculo de caracterização | Decisão do dono ("depois eu decido") |
+| T24.2 | `evolucao.ts` (maturidade) | Depois que o dono confirmar as suposições de evolução; `config.ts` ainda traz o bloco antigo por idade |
+| T24.4 / T24.5 | `vida.ts` com morte só com presença e `gracaMorteMs`; rotas `/debug/*` com `DEBUG_JOGO` | Futuro |
+| Limpezas | Tabela única de validadores em `config.ts`; colapsar `protegerInterlocutor` (obsoleto) e `interlocutorParticipaDaReproducao` quando o dono confirmar; remover `tests/_oraculo/server-antigo.ts` | Pendente (decisão do dono) |
+
+### 13.6 Revisão do T26 (Claude, 2026-12-03): reprovado nos dados
+Código e testes: `tsc` limpo, 436 testes passando; as 20 datas curadas originais ficaram idênticas ao commit `f2ad8c2`; mutantes plantados em `areaDominante` morreram (um sobreviveu e é equivalente: guarda redundante de "outros" em `complementos.ts`). Problemas:
+1. **O filtro vazou:** Heinrich Himmler (10-07) e Osama bin Laden (03-10) estão na tabela. Himmler tem a ocupação Q134499738 ("Holocaust perpetrator"), que não estava no mapa fechado de QIDs, e nenhum dos dois tem condenação (P1399). Os 9 QIDs do mapa **não foram conferidos** pelo revisor (sem acesso à Wikidata); a T26.5 manda imprimir os rótulos ao vivo.
+2. O teste "dados x bloqueados" **passa vazio** (a lista do dono é `[]`).
+3. **46 pessoas aparecem em duas datas** (ex.: Che Guevara 05-14 e 06-14; Woody Allen 11-30 e 12-01): a consulta aceita datas alternativas de nascimento.
+4. **A ocupação é a primeira que a Wikidata devolve, sem critério** (Dalí "guionista", Nadal "modelo", Stephen King "realizador"). Isso distorce a área: `cinema-tv` tem 363 de 1098 entradas e `culinaria` tem 1; o comentário de área dispara em 195 de 366 datas (53%) com `MINIMO_AREA = 2`.
+5. Acentos perdidos ("Moliere", "Francois") de forma inconsistente e ocupações em inglês ("Holocaust perpetrator", "women letter writer").
+6. Das 5 curadas de política, **Getúlio Vargas (ditador do Estado Novo) e Chirac (condenado em 2011)** não foram reconhecidos pelo filtro; só saem por `area-excluida`.
+7. Só um relatório chegou (o da alteração do filtro); os das etapas T26.1 a T26.4 e a tabela de mutação de `areaDominante` não vieram.
+**Candidatos a bloqueio na minha leitura de "controverso" (decisão do dono, nada bloqueado ainda além de Himmler e bin Laden na T26.5):** Michael Jackson, Woody Allen, Mel Gibson, Johnny Depp, Heidegger, Ezra Pound, Charles Lindbergh, Henry Ford, Richard Wagner, William Shockley, Che Guevara. Nenhum script pega isso de forma confiável; o relatório com os 1098 nomes é para o dono revisar.
+**Decisões que o dono ainda precisa tomar:** bloquear mais algum nome; trocar as 5 curadas de política; `MINIMO_AREA` (2 ou 3).
+
+### 13.7 Em aberto consolidado (não decidir sem o dono)
+- Falas e **árvore de falas por dia**; palavras específicas do roteiro (a chegar); tabela de famosos (revisão humana).
+- Provedor de LLM (decidir antes de testar conversa livre) e **como a chave de API fica fora do repositório público** (ver 14.4); texto de consentimento (deve citar a pergunta de gênero obrigatória e o envio do texto ao provedor); contexto das "coisas principais" (quem cura, tamanho, atualização); regra editorial para humor sobre pessoas reais; teto de mensagens por dia; se o limite de 10 palavras/120 caracteres vale na conversa livre.
+- Morte/abandono: a descrição do bicho morto deve dizer a causa (sede/fome) ou ficar calada? O que um save novo mantém (consentimento, apelido)? O Tailson comenta a morte? Como o jogador pede para recomeçar?
+- ADR-0028: interpretações listadas em 13.4 e "texto exato das falas".
+- Evolução: suposições da seção 12 (faixas 7 e 14, só o interlocutor amadurece, "1 dia").
+
+## 14. Ambiente local: como o Claude Code trabalha neste repositório
+
+### 14.1 Antes de qualquer ação
+- Ler `CLAUDE.md`, este arquivo inteiro e o ADR da área em que for mexer. Em dúvida entre decisão do dono e suposição, tratar como **suposição** e perguntar só se a resposta mudar o que será feito.
+- Não escrever código além do plano aprovado (`docs/fatia-0-plano.md`) sem aprovação do dono.
+
+### 14.2 Comandos (rodar dentro de `web/`)
+- `npm install && npm test` (Vitest, 436 testes) e `npm run typecheck`.
+- `node tools/complexidade.cjs` (tabela de complexidade ciclomática; nenhuma função nova deve passar de CC 8).
+- `npm run dev` (servidor local descartável em `http://127.0.0.1:3030`, ADR-0017).
+- `node tools/gerar-famosos.cjs` (precisa de rede para a Wikidata; usa cache em `tools/.cache-famosos/`, ignorado pelo git).
+- `npx tsx ../scripts/estudo-original.ts validar` (anti-cópia das fichas do jogo original).
+
+### 14.3 Git e revisão
+- **Nunca `git push` sem o dono dizer "push".** O repositório é público: antes de qualquer push, varrer segredos, `.env`, `.bat` e dados pessoais.
+- Commits com a identidade dos commits existentes (`git log`), mensagem no estilo `Txx.y: o que mudou`, e a linha `Co-Authored-By` do agente que escreveu. Um commit por etapa.
+- **Mutação manual é obrigatória** para todo teste de proteção: plantar a violação, rodar e mostrar o teste falhando, restaurar e conferir o `md5` contra `git show HEAD:arquivo`. Fazer isso numa cópia (ex.: `git worktree add ../rev HEAD`) para não sujar a árvore principal. Já houve teste que passava com a violação plantada. Relatar o mutante sobrevivente e dizer se é equivalente.
+- **Teste que passa vazio não vale:** conferir que cada teste de dados tem entrada real (ex.: lista de bloqueio não vazia).
+- Para refatorar: oráculo de caracterização (cópia congelada do código antigo, comparação por propriedade com `fast-check` de semente fixa e, se o espaço for pequeno, exaustivo), depois mutação manual.
+- `fast-check`: usar bloco com chaves no predicado (`(x) => { expect(...) }`).
+- Rodar de verdade e mostrar a saída; não afirmar que passa sem rodar.
+
+### 14.4 Segredos e dados (repositório público)
+- **Nenhuma chave de API, token ou `.env` entra no Git.** Antes da primeira integração com LLM: criar `.env.local` ignorado pelo `.gitignore`, ler a chave só de variável de ambiente no servidor, e acrescentar uma checagem automática de segredos no CI (ex.: `gitleaks`; escolha em aberto). O `Brain` só recebe o envelope `{apelido, mensagem, fatos}` (ADR-0007 e 0013); nada de e-mail, link ou nome do Google.
+- Personagem original (cão vira-lata com rosto humano); não usar imagens, falas ou nomes do Seaman original.
+
+### 14.5 Formato das respostas ao dono
+- Português do Brasil, crítica direta sem elogio genérico, **explicar antes de avançar** com "ganhamos / pagamos", separar DECIDIDO / SUPOSIÇÃO / EM ABERTO, não encher de perguntas, e terminar respostas técnicas complexas com uma pergunta provocativa ou desafio de implementação. Nunca analogias ou sugestões de modelagem/renderização 3D arquitetônica.
+- Ele ainda não "bateu o martelo" em vários números: manter tudo configurável.
