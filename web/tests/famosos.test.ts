@@ -17,12 +17,15 @@ import famososJson from "../src/data/famosos.json";
 
 const require = createRequire(import.meta.url);
 const {
+  AREAS_PERMITIDAS,
   EXCLUIR_AREAS,
   PALAVRAS_BLOQUEADAS_CARGO_OCUPACAO,
   QIDS_PARTIDOS_ORG_BLOQUEADOS,
   avaliarFamoso,
   selecionarFamosos,
+  validarTabelaFamososFinal,
 } = require("../tools/lib/filtro-famosos.cjs") as {
+  AREAS_PERMITIDAS: ReadonlySet<string>;
   EXCLUIR_AREAS: readonly string[];
   PALAVRAS_BLOQUEADAS_CARGO_OCUPACAO: readonly string[];
   QIDS_PARTIDOS_ORG_BLOQUEADOS: ReadonlySet<string>;
@@ -37,6 +40,10 @@ const {
     limite?: number,
     e?: readonly string[],
   ) => { aceitos: Record<string, unknown>[]; excluidos: { qid: string; nome: string; motivo: string }[] };
+  validarTabelaFamososFinal: (
+    tabela: Record<string, readonly Record<string, unknown>[]>,
+    bloqueados: readonly { qid?: string; nome?: string }[],
+  ) => string[];
 };
 const {
   areaDaOcupacao,
@@ -674,5 +681,72 @@ describe("filtro de figuras nao controversas (offline com fixtures, ADR-0029)", 
     expect(
       escolherOcupacao([{ qid: "Q1", labelEn: "actor", rank: "normal", sitelinks: 100 }]),
     ).toBeNull();
+  });
+
+  it("(A1) dominio de area em famosos.json e validado (area invalida falha)", () => {
+    expect(AREAS_PERMITIDAS.size).toBe(9);
+    const errosReais = validarTabelaFamososFinal(TABELA, bloqueadosJson);
+    expect(errosReais).toEqual([]);
+
+    const comAreaInvalida = {
+      "01-01": [{ nome: "Teste Valido", ano: 1980, area: "inexistente" }],
+    };
+    expect(validarTabelaFamososFinal(comAreaInvalida, bloqueadosJson).length).toBeGreaterThan(0);
+  });
+
+  it("(A2) tabela final e conferida contra famosos-bloqueados.json (QID e nome), palavras-chave e ditadores", () => {
+    const listaBloq = bloqueadosJson as { qid?: string; nome?: string }[];
+    expect(listaBloq.length).toBeGreaterThanOrEqual(12);
+    for (const item of listaBloq) {
+      expect(item.qid).toMatch(/^Q\d+$/);
+      expect((item.nome ?? "").trim().length).toBeGreaterThan(0);
+    }
+
+    expect(
+      validarTabelaFamososFinal(
+        { "01-01": [{ nome: "Adolf Hitler", ano: 1889, area: "outros" }] },
+        listaBloq,
+      ).length,
+    ).toBeGreaterThan(0);
+    expect(
+      validarTabelaFamososFinal(
+        { "01-01": [{ nome: "Joseph Stalin", ano: 1878, area: "outros" }] },
+        listaBloq,
+      ).length,
+    ).toBeGreaterThan(0);
+    expect(
+      validarTabelaFamososFinal(
+        { "01-01": [{ qid: "Q18637166", nome: "Alias Qualquer", ano: 1986, area: "outros" }] },
+        listaBloq,
+      ).length,
+    ).toBeGreaterThan(0);
+  });
+
+  it("(A3) os 10 bloqueados do dono nao aparecem na tabela final famosos.json", () => {
+    const proibidos = [
+      "andrew tate",
+      "mao tse-tung",
+      "mao zedong",
+      "muammar al-gaddafi",
+      "muammar gaddafi",
+      "ruhollah khomeini",
+      "robert mugabe",
+      "aleksandr lukashenko",
+      "alexander lukashenka",
+      "gurbanguly berdimuhamedow",
+      "gurbanguly berdimuhammedow",
+      "qassem soleimani",
+      "qasem soleimani",
+      "leni riefenstahl",
+      "mia khalifa",
+    ];
+    const encontrados: string[] = [];
+    for (const [chave, lista] of Object.entries(TABELA)) {
+      for (const p of lista) {
+        const norm = p.nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+        if (proibidos.includes(norm)) encontrados.push(`${chave}:${p.nome}`);
+      }
+    }
+    expect(encontrados).toEqual([]);
   });
 });
