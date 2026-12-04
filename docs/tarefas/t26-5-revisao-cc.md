@@ -43,3 +43,70 @@ F) Ocupação sai (decisão do dono: "só a area"): remova `ocupacao` de web/src
 
 NÃO FAÇA: mexer nas outras listas de risco (decisão do dono em aberto); código além disto. Se algo contradisser um ADR ou ficar ambíguo, PARE e pergunte.
 ```
+
+## Resultado T26.5.1
+
+### Commits (`ag/t26-5-1`, base `ag/t26-5` `cc4e79e`)
+- `0c7ddaa` — `T26.5.1.0: traz revisao t26-5-revisao-cc.md da branch claude/seaman2030-orientation-5049fd`
+- `f77e28b` — `T26.5.1.A: testes vermelhos para dominio de area, tabela final contra filtro e 10 bloqueados`
+- `28ed29a` — `T26.5.1.B: bloqueia os 10 nomes do dono com QIDs conferidos ao vivo e valida tabela final`
+- `0d6a79e` — `T26.5.1.C: regera famosos.json e famosos-revisao.md sem os 10 bloqueados`
+- `841f1c8` — `T26.5.1.F: remove ocupacao, adota expressoes por area validadas e atualiza ADR-0029`
+
+### QIDs conferidos ao vivo na Wikidata (`query.wikidata.org/sparql`, 2026-12-04) para os 10 bloqueados
+- `Q18637166` (`Andrew Tate`), `Q5816` (`Mao Tsé-Tung`), `Q19878` (`Muammar al-Gaddafi`), `Q38823` (`Ruhollah Khomeini`), `Q10707` (`Robert Mugabe`), `Q2866` (`Aleksandr Lukashenko`), `Q57530` (`Gurbanguly Berdimuhammedow`), `Q892014` (`Qassem Soleimani`), `Q55415` (`Leni Riefenstahl`), `Q18735049` (`Mia Khalifa`).
+
+### Mudanças nas datas após bloquear os 10 nomes (`0` datas curadas alteradas nos nomes; apenas removido o campo `ocupacao` das 20 curadas na Etapa F)
+- `02-10`: saiu `Mia Khalifa` → entrou `Walter Houser Brattain`
+- `02-21`: saiu `Robert Mugabe` → entrou `Alan Rickman`
+- `03-11`: saiu `Qassem Soleimani` → entrou `Nicolaas Bloembergen`
+- `05-17`: saiu `Ruhollah Khomeini` → entrou `Henri Barbusse`
+- `06-07`: saiu `Muammar al-Gaddafi` → entrou `Prince`
+- `06-29`: saiu `Gurbanguly Berdimuhammedow` → entrou `Oriana Fallaci`
+- `08-22`: saiu `Leni Riefenstahl` → entrou `Jules Michelet`
+- `08-30`: saiu `Aleksandr Lukashenko` → entrou `Cameron Diaz`
+- `12-01`: saiu `Andrew Tate` → entrou `Salvatore Schillaci`
+- `12-26`: saiu `Mao Tsé-Tung` → entrou `Jared Leto`
+- **Totais finais (`docs/roteiro/famosos-revisao.md`):** `366` datas, `1098` pessoas, `0` datas com `< 3` pessoas, `1067` excluídos; áreas dominantes: `204` (`MINIMO_AREA = 2`) e `28` (`MINIMO_AREA = 3`).
+
+### Saídas reais (`cd web/`)
+- `npm run typecheck` (`tsc --noEmit`): exit 0 (sem erros).
+- `npm test` (`vitest run`):
+  ```text
+  Test Files  23 passed (23)
+       Tests  445 passed (445)
+  ```
+- `node tools/complexidade.cjs` (topo 15; nenhuma função nova acima de CC 8):
+  ```text
+  funcoes 324 media 2.59 max 22
+  {"1-5":290,"6-10":23,"11-15":7,"16-20":3,"21+":1}
+   22 src\chat\handleTurn.ts handleTurn L49
+   19 src\domain\config.ts validarEvolucao L289
+   17 src\domain\campos.ts lerPreferencia L131
+   17 src\domain\scene.ts valorCompativel L50
+   15 src\domain\colonia.ts avancarColonia L372
+   15 src\domain\config.ts validarColonia L208
+   14 src\domain\config.ts validarVida L148
+   14 src\domain\data.ts lerDia L101
+   13 src\domain\arvore.ts mapearCena L20
+   12 src\domain\arvore.ts lacunas L67
+   11 src\domain\signos.ts relacaoEntre L80
+    9 src\domain\arvore.ts lacunasCampo L49
+    9 src\domain\config.ts mesclarSemMutar L389
+    9 src\domain\data.ts parseDataCompleta L149
+    9 src\domain\vida.ts entregarAviso L85
+  ```
+
+### Mutação manual (`git worktree add ../rev HEAD`, restaurado e MD5 conferido contra `git show HEAD:<arquivo>`)
+| # | Arquivo | Mutante | Resultado | Teste que pegou | MD5 igual ao HEAD |
+|---|---------|---------|-----------|-----------------|-------------------|
+| 1 | `web/src/data/famosos.json` | `Hitler` trocado por outro nome em `01-01` | MORTO | `(A1) dominio de area em famosos.json e validado` | sim |
+| 2 | `web/src/data/famosos.json` | `Stalin` trocado por outro nome em `01-01` | MORTO | `(A1) dominio de area em famosos.json e validado` | sim |
+| 3–12 | `web/src/data/famosos.json` | cada um dos 10 do dono de volta em `01-01` (10 mutantes individuais) | MORTO (10/10) | `dados reais: lista de bloqueados...`; `(A1) dominio de area...` | sim |
+| 13 | `web/src/data/famosos.json` | `area` inválida (`"inexistente"`) | MORTO | `tem exatamente 366 chaves...`; `(A1) dominio de area...` | sim |
+| 14 | `web/src/data/famosos-bloqueados.json` | remover um QID da lista | MORTO | `(A2) tabela final e conferida contra famosos-bloqueados.json...` | sim |
+| 15 | `web/src/domain/famosos.ts` | expressão vazia em `EXPRESSOES_AREA` (`musica: ""`) | MORTO | `toda combinacao de modelo x tom...`; `integracao de famosos no handleTurn` | sim |
+| 16 | `web/src/domain/famosos.ts` | área faltando em `EXPRESSOES_AREA` (remover `outros`) | MORTO | `toda combinacao de modelo x tom...`; `integracao de famosos no handleTurn` | sim |
+
+- **Sobreviventes:** 0 (16/16 mortos).
+- **O que NÃO foi feito:** não houve alterações nas listas abertas de risco (colaboradores/políticos vivos) nem em `MINIMO_AREA` (continua `2`); sem `git push`.
