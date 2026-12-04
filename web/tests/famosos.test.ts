@@ -38,6 +38,18 @@ const {
     e?: readonly string[],
   ) => { aceitos: Record<string, unknown>[]; excluidos: { qid: string; nome: string; motivo: string }[] };
 };
+const {
+  deduplicarGlobal,
+  filtrarDatasBestRank,
+} = require("../tools/lib/processar-famosos.cjs") as {
+  filtrarDatasBestRank: (
+    regs: readonly { qid: string; ano: number; chave: string; rank: string; precisao: number; sitelinks: number }[],
+  ) => Map<string, Map<string, { qid: string; ano: number; sitelinks: number }>>;
+  deduplicarGlobal: (
+    porData: Map<string, Map<string, { qid: string; ano: number; sitelinks: number }>>,
+    qidsBloqueadosFixos?: ReadonlySet<string>,
+  ) => Map<string, Map<string, { qid: string; ano: number; sitelinks: number }>>;
+};
 import { MINIMO_AREA } from "../src/domain/config";
 import { areaDominante, escolherFamoso, type Area, type Pessoa, type TabelaFamosos } from "../src/domain/famosos";
 import { validarFala } from "../src/domain/guard";
@@ -582,5 +594,37 @@ describe("filtro de figuras nao controversas (offline com fixtures, ADR-0029)", 
         }
       }
     }
+  });
+
+  it("datas best-rank e deduplicacao global: preferred vence normal, deprecated/precisao!=11 descartados, QID em no maximo 1 data", () => {
+    const porData = filtrarDatasBestRank([
+      { qid: "Q1", ano: 1928, chave: "05-14", rank: "normal", precisao: 11, sitelinks: 100 },
+      { qid: "Q1", ano: 1928, chave: "06-14", rank: "preferred", precisao: 11, sitelinks: 100 },
+      { qid: "Q2", ano: 1950, chave: "01-01", rank: "deprecated", precisao: 11, sitelinks: 80 },
+      { qid: "Q3", ano: 1960, chave: "02-02", rank: "normal", precisao: 9, sitelinks: 90 },
+      { qid: "Q4", ano: 1970, chave: "03-03", rank: "normal", precisao: 11, sitelinks: 60 },
+      { qid: "Q4", ano: 1970, chave: "04-04", rank: "normal", precisao: 11, sitelinks: 60 },
+    ]);
+    expect(porData.get("05-14")?.has("Q1") ?? false).toBe(false);
+    expect(porData.get("06-14")?.has("Q1")).toBe(true);
+    expect(porData.get("01-01")?.has("Q2") ?? false).toBe(false);
+    expect(porData.get("02-02")?.has("Q3") ?? false).toBe(false);
+
+    const dedup = deduplicarGlobal(porData);
+    const ocorrenciasQ4 = [...dedup.values()].filter((m) => m.has("Q4")).length;
+    expect(ocorrenciasQ4).toBe(1);
+  });
+
+  it("dados reais: nenhum nome repetido na tabela famosos.json inteira", () => {
+    const vistos = new Set<string>();
+    const duplicados: string[] = [];
+    for (const [chave, lista] of Object.entries(TABELA)) {
+      for (const p of lista) {
+        const norm = p.nome.trim().toLowerCase();
+        if (vistos.has(norm)) duplicados.push(`${chave}:${p.nome}`);
+        vistos.add(norm);
+      }
+    }
+    expect(duplicados).toEqual([]);
   });
 });

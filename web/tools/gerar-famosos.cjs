@@ -8,6 +8,11 @@ const {
   avaliarFamoso,
   selecionarFamosos,
 } = require("./lib/filtro-famosos.cjs");
+const {
+  deduplicarGlobal,
+  filtrarDatasBestRank,
+  nomeNormalizado,
+} = require("./lib/processar-famosos.cjs");
 
 const RAIZ = path.resolve(__dirname, "../..");
 const CAMINHO_JSON = path.join(RAIZ, "web/src/data/famosos.json");
@@ -161,49 +166,69 @@ function parseDob(dobStr) {
   return { ano, chave: `${m[2]}-${m[3]}` };
 }
 
+function bindingsParaRegistros(bindings) {
+  const lista = [];
+  for (const b of bindings || []) {
+    const qid = extrairQid(b.item?.value);
+    const parsed = parseDob(b.dob?.value);
+    const sitelinks = Number(b.sitelinks?.value || 0);
+    if (!qid || !parsed) continue;
+    lista.push({
+      qid,
+      ano: parsed.ano,
+      chave: parsed.chave,
+      rank: b.rank?.value || "normal",
+      precisao: 11,
+      sitelinks,
+    });
+  }
+  return lista;
+}
+
 async function coletarCandidatosPorFaixa() {
-  const porData = new Map();
-  for (const { chave } of todasAsDatas()) porData.set(chave, new Map());
+  const todosRegistros = [];
 
   for (const [ini, fim] of FAIXAS_ANO) {
-    console.log(`Consultando faixa ${ini}-${fim}...`);
-    const raw = await carregarComCache(`faixa-${ini}-${fim}.json`, () =>
+    console.log(`Consultando faixa v3 ${ini}-${fim}...`);
+    const raw = await carregarComCache(`faixa-v3-${ini}-${fim}.json`, () =>
       `
-SELECT ?item ?dob ?sitelinks WHERE {
+SELECT ?item ?dob ?rank ?sitelinks WHERE {
   ?item wdt:P31 wd:Q5 ;
         wikibase:sitelinks ?sitelinks ;
-        p:P569/psv:P569 [ wikibase:timeValue ?dob ; wikibase:timePrecision 11 ] .
+        p:P569 ?stmt .
+  ?stmt a wikibase:BestRank ;
+        wikibase:rank ?rank ;
+        psv:P569 [ wikibase:timeValue ?dob ; wikibase:timePrecision 11 ] .
   FILTER(?sitelinks >= 40)
   FILTER(?dob >= "${ini}-01-01T00:00:00Z"^^xsd:dateTime && ?dob < "${fim}-01-01T00:00:00Z"^^xsd:dateTime)
 }
 `.trim(),
     );
-
-    for (const b of raw.results?.bindings || []) {
-      const qid = extrairQid(b.item?.value);
-      const parsed = parseDob(b.dob?.value);
-      const sitelinks = Number(b.sitelinks?.value || 0);
-      if (!qid || !parsed || !porData.has(parsed.chave)) continue;
-      const mapa = porData.get(parsed.chave);
-      if (!mapa.has(qid) || mapa.get(qid).sitelinks < sitelinks) {
-        mapa.set(qid, { qid, ano: parsed.ano, sitelinks });
-      }
-    }
+    todosRegistros.push(...bindingsParaRegistros(raw.results?.bindings));
   }
-  return porData;
+  const filtrados = filtrarDatasBestRank(todosRegistros);
+  const porData = new Map();
+  for (const { chave } of todasAsDatas()) {
+    porData.set(chave, filtrados.get(chave) || new Map());
+  }
+  return deduplicarGlobal(porData);
 }
 
 async function completarDatasComPoucos(porData) {
+  const registrosExtras = [];
   for (const { mes, dia, chave } of todasAsDatas()) {
     const mapa = porData.get(chave);
     if (mapa.size >= CANDIDATOS_POR_DATA) continue;
-    console.log(`Completando data ${chave} (atual ${mapa.size})...`);
-    const raw = await carregarComCache(`rara-${chave}.json`, () =>
+    console.log(`Completando data v3 ${chave} (atual ${mapa.size})...`);
+    const raw = await carregarComCache(`rara-v3-${chave}.json`, () =>
       `
-SELECT ?item ?dob ?sitelinks WHERE {
+SELECT ?item ?dob ?rank ?sitelinks WHERE {
   ?item wdt:P31 wd:Q5 ;
         wikibase:sitelinks ?sitelinks ;
-        p:P569/psv:P569 [ wikibase:timeValue ?dob ; wikibase:timePrecision 11 ] .
+        p:P569 ?stmt .
+  ?stmt a wikibase:BestRank ;
+        wikibase:rank ?rank ;
+        psv:P569 [ wikibase:timeValue ?dob ; wikibase:timePrecision 11 ] .
   FILTER(?sitelinks >= 10)
   FILTER(YEAR(?dob) >= 1600 && YEAR(?dob) <= 2000)
   FILTER(MONTH(?dob) = ${mes} && DAY(?dob) = ${dia})
@@ -212,16 +237,9 @@ ORDER BY DESC(?sitelinks) ASC(?item)
 LIMIT 15
 `.trim(),
     );
-    for (const b of raw.results?.bindings || []) {
-      const qid = extrairQid(b.item?.value);
-      const parsed = parseDob(b.dob?.value);
-      const sitelinks = Number(b.sitelinks?.value || 0);
-      if (!qid || !parsed) continue;
-      if (!mapa.has(qid) || mapa.get(qid).sitelinks < sitelinks) {
-        mapa.set(qid, { qid, ano: parsed.ano, sitelinks });
-      }
-    }
+    registrosExtras.push(...bindingsParaRegistros(raw.results?.bindings));
   }
+  return registrosExtras;
 }
 
 async function buscarDetalhesEmLote(qids) {
@@ -396,8 +414,18 @@ async function main() {
     ? JSON.parse(fs.readFileSync(CAMINHO_BLOQUEADOS, "utf8"))
     : [];
 
-  const porData = await coletarCandidatosPorFaixa();
-  await completarDatasComPoucos(porData);
+  const porDataBase = await coletarCandidatosPorFaixa();
+  const extras = await completarDatasComPoucos(porDataBase);
+  if (extras.length > 0) {
+    const porDataExtras = filtrarDatasBestRank(extras);
+    for (const [ch, mapa] of porDataExtras.entries()) {
+      const dest = porDataBase.get(ch);
+      for (const [q, item] of mapa.entries()) {
+        if (!dest.has(q) || dest.get(q).sitelinks < item.sitelinks) dest.set(q, item);
+      }
+    }
+  }
+  const porData = deduplicarGlobal(porDataBase);
 
   const topPorData = new Map();
   const todosQids = new Set();
@@ -416,14 +444,17 @@ async function main() {
   const curadasRejeitadas = [];
   const divergencias = [];
 
+  const nomesGlobais = new Set();
+  for (const ch of CURADAS_CHAVES) {
+    for (const p of existentes[ch] || []) nomesGlobais.add(nomeNormalizado(p.nome));
+  }
+
   for (const { chave } of todasAsDatas()) {
     const candidatos = [];
-    const nomesVistos = new Set();
     for (const cand of topPorData.get(chave)) {
       const det = detalhes.get(cand.qid);
       if (!det || !det.nome) continue;
-      if (nomesVistos.has(det.nome.toLowerCase())) continue;
-      nomesVistos.add(det.nome.toLowerCase());
+      if (!CURADAS_CHAVES.has(chave) && nomesGlobais.has(nomeNormalizado(det.nome))) continue;
       const ocupacao = (det.ocupacoes[0] && det.ocupacoes[0].nome) || "personalidade";
       const area = det.ocupacoes.map((o) => QID_PARA_AREA[o.qid]).find(Boolean) || "outros";
       candidatos.push({
@@ -464,6 +495,7 @@ async function main() {
       }
     } else {
       tabelaOrdenada[chave] = daWikidata;
+      for (const p of daWikidata) nomesGlobais.add(nomeNormalizado(p.nome));
       for (const ex of excluidos) {
         excluidosTodos.push({ data: chave, ...ex });
       }
