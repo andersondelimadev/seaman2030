@@ -28,12 +28,8 @@ Durante as perguntas de conhecimento sobre o jogador a partir do `Dia 2 de jogo`
 5. **Complemento DECIDIDO (Anderson, 2026-12-03):**
    - **Ordem no Dia 2:** a cena de gênero **abre o `Dia 2 de jogo`, ANTES do cadastro (ADR-0016)**. Isso fecha a pendência *"ordem da cena dentro do Dia 2"*.
    - **Primeira fala do Dogman no Dia 2 (literal):** `"É meio difícil entender o que está do outro lado da tela, você por acaso é macho, fêmea ou não binário? Lembrando que isso já era para estar estabelecido."`
-   - **Falas ao passar a pergunta ao dia seguinte (após as `3` tentativas):** o Dogman diz coisas como `"saia daqui"`, `"vamos falar amanhã"` e `"deixe para um outro momento"` — registrado como **direção do dono, não lista final de falas**.
-
-## Suposições (SUPOSIÇÃO — aguardam OK do dono)
-- A frase literal registrada acima no item 5 é a fala de `abertura` da cena.
-- Ela passa pelo `Guard` (já cumpre as regras de TTS: sem link, emoji nem símbolos).
-- O limite de `10` palavras / `120` caracteres (ADR-0009) vale apenas para a resposta do jogador, não para a fala do bicho.
+6. **Falas ao passar a pergunta ao dia seguinte (DECIDIDO pelo dono em 2026-12-01 ou 2026-12-02; dia exato não registrado; só registrado neste ADR em 2026-12-03):**
+   - Após as `3` tentativas, o Dogman diz coisas como `"saia daqui"`, `"vamos falar amanhã"` e `"deixe para um outro momento"` — **direção do dono, não lista final de falas**.
 
 ## Concessões
 
@@ -66,3 +62,14 @@ Durante as perguntas de conhecimento sobre o jogador a partir do `Dia 2 de jogo`
 - **Se o Dogman tem gênero próprio.**
 - **Se a LLM pode receber o gênero** (hoje não recebe dados da ficha, ADR-0007 e ADR-0016).
 - **Resposta do jogador à fala do ramo `"macho"`.**
+
+## Decisões do dono / Suposições / Em aberto
+- **DECIDIDO (Decidido por: Anderson):**
+  - (2026-12-01) pergunta macho/fêmea/não binário, respostas por ramo, obrigatoriedade, desistência, retomada de `3` em `3` minutos e trava de evolução (itens 1 a 4);
+  - (2026-12-03) a cena abre o `Dia 2 de jogo` antes do cadastro e a primeira fala é a frase literal do item 5;
+  - (2026-12-01 ou 2026-12-02; dia exato não registrado) falas ao passar a pergunta ao dia seguinte, como direção (item 6).
+- **SUPOSIÇÃO (revisor; aguarda OK do dono):**
+  - a frase literal do item 5 é a fala de `abertura` da cena;
+  - ela passa pelo `Guard` (já cumpre as regras de TTS: sem link, emoji nem símbolos);
+  - o limite de `10` palavras / `120` caracteres (ADR-0009) vale apenas para a resposta do jogador, não para a fala do bicho.
+- **EM ABERTO:** tudo o que está em **Pendências** acima, em especial o pressuposto da frase de abertura ("já era para estar estabelecido") e o texto exato da fala de `repete`.
