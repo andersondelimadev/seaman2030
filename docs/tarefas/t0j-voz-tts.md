@@ -11,6 +11,7 @@
 - (2026-12-04) "A voz está muito ruim"; quer uma **voz mais natural** para o personagem.
 - (2026-12-04) Quando a voz gravada e a voz sintética coexistirem, o dono quer **esconder a diferença**: o jogador não deve notar que são duas vozes. **Consequência:** a premissa do ADR-0012 (falas roteirizadas na voz do dono e falas da LLM em TTS sintético diferente) **não serve mais**. Duas saídas, ainda NÃO escolhidas (EM ABERTO): **(X)** uma única voz sintética para tudo, com as falas roteirizadas pré-geradas por ela, sem a voz do dono; **(Y)** a voz do dono **clonada** e usada também nas falas da LLM em tempo de jogo. A Fase 3 e a Fase 2 dependem dessa escolha; o ADR-0012 precisa ser atualizado no ADR-0031.
 - (2026-12-04) **Navegador-alvo: Chrome** (desktop, Windows). Na Fase 1 a lista de preferência começa por `google portugues do brasil` e `maria`; as vozes "Natural" são do Edge e o Chrome normalmente não as lista (SUPOSIÇÃO a conferir na página de depuração que mostra as vozes). A voz "Google" do Chrome é de rede (o texto vai ao Google; ver seção 6) e é conhecida por cortar falas longas; a Fase 1 deve testar uma fala longa. Edge/Firefox ficam fora do critério de pronto.
+- (2026-12-04) **O dono aceita que o texto falado passe pelos servidores do Google** (voz "Google português do Brasil" do Chrome). Consequência: `preferirVozLocal` padrão = **falso**; o texto de consentimento (ADR-0007, ADR-0012 item 6) passa a dizer que a fala do bicho pode ser processada pelo Google. Risco que continua: a fala pode conter apelido ou data do jogador; o apelido e a mensagem já seguem as regras de envio do `Brain`, e a fala do bicho passa pelo `Guard` antes de ser falada.
 - (2026-12-04) **Escolhida a saída (X):** uma única voz sintética para tudo (falas roteirizadas pré-geradas por ela e falas da LLM na mesma voz). Sem a voz do dono e sem clonagem por ora; (Y) fica como possibilidade futura, pois as falas têm id estável e a voz fica atrás de uma porta. O ADR-0012 (premissa da voz do dono) será atualizado no ADR-0031.
 
 **SUPOSIÇÃO (aguarda OK):** a estratégia em fases da seção 2; a função pura da seção 3; o kit de audição às cegas da seção 4; a preferência por vozes locais ser configurável (seção 6).
@@ -56,7 +57,7 @@ Procedimento: as fontes são embaralhadas e rotuladas A, B, C; o dono dá nota d
 
 ## 6. Privacidade e licença (DECIDIDO pelas regras do projeto; detalhes SUPOSIÇÃO)
 - **Fase 1 não cria fluxo novo** além do que o navegador já faz, mas atenção: vozes "online" (por exemplo as "Natural" do Edge, as "Google" do Chrome) mandam o texto ao fornecedor do navegador. A fala do Dogman pode conter apelido ou data que o jogador disse. O texto de consentimento (ADR-0007, ADR-0012 item 6, hoje só cita o microfone) deve cobrir a **saída** de voz também.
-- Chave de configuração `preferirVozLocal` (padrão a decidir pelo dono): vozes locais são mais privadas e geralmente piores.
+- Chave de configuração `preferirVozLocal` (padrão **falso**, decidido pelo dono em 2026-12-04): vozes locais são mais privadas e geralmente piores.
 - **Licença do áudio gerado:** antes de guardar qualquer arquivo gerado por TTS no repositório público, conferir os termos do fornecedor (uso comercial, redistribuição, crédito). Clonar voz só com consentimento da pessoa, por escrito.
 
 ## 7. Critério de pronto da Fase 1, em termos do que o dono vê
