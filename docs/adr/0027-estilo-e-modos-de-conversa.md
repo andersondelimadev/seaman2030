@@ -1,6 +1,6 @@
 # ADR-0027 — Estilo de fala e modos de conversa
 
-- **Status:** Proposto (2026-12-01)
+- **Status:** Proposto (2026-12-01; atualizado 2026-12-03)
 - **Autoria:** Decidido por: Anderson apenas nos itens em **DECIDIDO**; os demais pontos estão **EM ABERTO** sem decisão.
 
 ## Contexto
@@ -20,7 +20,9 @@ As falas e perguntas precisam equilibrar personalidade marcante com o andamento 
 4. **Palavras relativamente desconhecidas (sem regra no roteiro):**
    - Para palavras relativamente desconhecidas e sem regra no roteiro, o Dogman responde provocações curtas — direção dada pelo dono (2026-12-01; exemplos de **direção, não lista final**): `"Allooooooo"`, `"o que você quer"`, `"vindo, vossa majestade"`, `"Espero que seja importante"`, `"O que você realmente quer"`, `"Você é mesmo um chato"`, `"Simm?"` e coisas assim.
    - O dono enviará depois **palavras específicas com respostas específicas** para compor a tabela do roteiro.
-5. **Ligação com ADRs existentes:**
+5. **Repetição e tédio (DECIDIDO pelo dono, 2026-12-02):**
+   - *"O jogo só aguenta a repetição."* O jogador é quem precisa estar interessado; o jogo não prende a atenção dele nem reage ao tédio.
+6. **Ligação com ADRs existentes:**
    - **ADR-0002 (papel híbrido da LLM):** a LLM **só fala**; o motor continua responsável por estado, regras, progressão de cenas, tópicos pendentes e fatos.
    - **ADR-0009 (entrada curta):** o limite de `10` palavras / `120` caracteres antes do `Brain` continua como regra base, ficando **em aberto** se vale igual na conversa livre.
    - **ADR-0013 (fronteira e `Guard`):** toda fala devolvida ao jogador passa pelo `Guard`, e o `Brain` recebe apenas o envelope `{apelido, mensagem, fatos}`.
