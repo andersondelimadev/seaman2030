@@ -1,7 +1,7 @@
 # ADR-0028 — Cena de gênero do jogador
 
-- **Status:** Proposto (2026-12-01)
-- **Autoria:** Decidido por: Anderson apenas nos itens em **DECIDIDO**; os demais pontos estão **EM ABERTO** sem decisão.
+- **Status:** Proposto (2026-12-01; atualizado 2026-12-03)
+- **Autoria:** Decidido por: Anderson apenas nos itens em **DECIDIDO**; itens em **SUPOSIÇÃO** aguardam OK do dono; os demais pontos estão **EM ABERTO** sem decisão.
 
 ## Contexto
 Durante as perguntas de conhecimento sobre o jogador a partir do `Dia 2 de jogo` (ADR-0016, ADR-0021), o dono definiu uma cena de gênero com papel filosófico e existencial, que também funciona como trava de evolução (ADR-0026). Isso cria tensão direta com a regra atual de campos sensíveis opcionais do ADR-0016 e exige aviso explícito no consentimento (ADR-0007).
@@ -25,6 +25,15 @@ Durante as perguntas de conhecimento sobre o jogador a partir do `Dia 2 de jogo`
 4. **Tensão com ADR-0016 e exigência no ADR-0007:**
    - **Tensão com ADR-0016:** no ADR-0016 campos sensíveis são opcionais (aceitando recusa) e exigem consentimento específico; nesta cena a resposta é obrigatória para liberar a evolução.
    - **Consentimento (ADR-0007):** o texto de consentimento deve citar explicitamente a pergunta obrigatória de gênero e o caráter filosófico/existencial da experiência.
+5. **Complemento DECIDIDO (Anderson, 2026-12-03):**
+   - **Ordem no Dia 2:** a cena de gênero **abre o `Dia 2 de jogo`, ANTES do cadastro (ADR-0016)**. Isso fecha a pendência *"ordem da cena dentro do Dia 2"*.
+   - **Primeira fala do Dogman no Dia 2 (literal):** `"É meio difícil entender o que está do outro lado da tela, você por acaso é macho, fêmea ou não binário? Lembrando que isso já era para estar estabelecido."`
+   - **Falas ao passar a pergunta ao dia seguinte (após as `3` tentativas):** o Dogman diz coisas como `"saia daqui"`, `"vamos falar amanhã"` e `"deixe para um outro momento"` — registrado como **direção do dono, não lista final de falas**.
+
+## Suposições (SUPOSIÇÃO — aguardam OK do dono)
+- A frase literal registrada acima no item 5 é a fala de `abertura` da cena.
+- Ela passa pelo `Guard` (já cumpre as regras de TTS: sem link, emoji nem símbolos).
+- O limite de `10` palavras / `120` caracteres (ADR-0009) vale apenas para a resposta do jogador, não para a fala do bicho.
 
 ## Concessões
 
@@ -48,9 +57,9 @@ Durante as perguntas de conhecimento sobre o jogador a partir do `Dia 2 de jogo`
   - se a raiva decai;
   - se `"oi"` / `"fale comigo"` reiniciam a contagem de `3` minutos;
   - conversa curta (`"oi"`, `"fale comigo"`) tratada pelo motor antes de contar como resposta inválida.
-- **Texto exato das falas** nos dois tons (`normal` e `passivo-agressivo`).
+- **Texto exato das falas** nos dois tons (`normal` e `passivo-agressivo`), incluindo explicitamente que o texto exato da fala de `repete` (*"como se o jogador fosse burro"*) continua pendente (além das falas finais de desistência/passagem de dia e respostas por ramo).
+- **Pressuposto da frase de abertura:** `"isso já era para estar estabelecido"` pressupõe uma resposta anterior; no primeiro acesso do `Dia 2 de jogo` ninguém respondeu nada ainda — o que o jogo considera `"estabelecido"` e quando? A fala é mantida literalmente como está até o dono decidir; não reescrever.
 - **Palavras aceitas** na leitura determinística.
-- **Ordem da cena** dentro do `Dia 2 de jogo`.
 - **Número de tentativas antes de desistir** em cada rodada (hoje o motor repete em `3` níveis).
 - **Se o contato pendente ao sair do jogo** segue a regra de observação do ADR-0025.
 - **Como o Dogman fala primeiro no cliente.**
