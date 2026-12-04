@@ -9,10 +9,11 @@
 - TTS sintético agora; **falas pré-gravadas na voz do próprio dono depois**, com **id estável por fala**; a fala do bicho passa pelo `Guard`.
 - O consentimento cobre a voz (ADR-0012 item 6).
 - (2026-12-04) "A voz está muito ruim"; quer uma **voz mais natural** para o personagem.
+- (2026-12-04) Quando a voz gravada e a voz sintética coexistirem, o dono quer **esconder a diferença**: o jogador não deve notar que são duas vozes. **Consequência:** a premissa do ADR-0012 (falas roteirizadas na voz do dono e falas da LLM em TTS sintético diferente) **não serve mais**. Duas saídas, ainda NÃO escolhidas (EM ABERTO): **(X)** uma única voz sintética para tudo, com as falas roteirizadas pré-geradas por ela, sem a voz do dono; **(Y)** a voz do dono **clonada** e usada também nas falas da LLM em tempo de jogo. A Fase 3 e a Fase 2 dependem dessa escolha; o ADR-0012 precisa ser atualizado no ADR-0031.
 
 **SUPOSIÇÃO (aguarda OK):** a estratégia em fases da seção 2; a função pura da seção 3; o kit de audição às cegas da seção 4; a preferência por vozes locais ser configurável (seção 6).
 
-**EM ABERTO:** navegador-alvo do jogador (pergunta ao dono: qual navegador ele usa?); provedor e termos de uso de qualquer TTS externo; clonagem de voz (consentimento, termos); quem grava as falas e quando; **timbre do personagem** (grave, cansado, deadpan?); sincronia da boca com a voz (ADR-0030); se as falas da LLM terão a mesma voz das gravadas.
+**EM ABERTO:** escolha entre (X) e (Y) acima; navegador-alvo do jogador (pergunta ao dono: qual navegador ele usa?); provedor e termos de uso de qualquer TTS externo; clonagem de voz (consentimento, termos); quem grava as falas e quando; **timbre do personagem** (grave, cansado, deadpan?); sincronia da boca com a voz (ADR-0030); se as falas da LLM terão a mesma voz das gravadas.
 
 ## 1. Diagnóstico (fato do código)
 `web/src/dev/index.html`, linhas 76 a 80, só faz `new SpeechSynthesisUtterance(texto)` com `lang = "pt-BR"`. Não escolhe voz, velocidade nem tom: o jogador ouve **a voz padrão do sistema**, que é o pior caso. O servidor dev não distingue o tom (`normal` e `passivo-agressivo`, ADR-0015) na fala.
@@ -22,7 +23,7 @@
 |---|---|---|---|
 | **1** | Escolher a melhor voz **instalada** no navegador e ajustar velocidade e tom por tom do personagem | Sem custo, sem dependência nova, sem novo fluxo de dados além do que já existe | Depende do navegador do jogador; o resultado varia |
 | **2** | **Audição às cegas** do mesmo texto em 3 fontes de voz (navegador, Piper local, um TTS de nuvem com a conta do próprio dono) | Decisão com o ouvido do dono, não pelo blog do fornecedor | Exige tempo de escuta; arquivos de teste ficam fora do Git |
-| **3** | Pré-gerar as falas roteirizadas com a voz escolhida, em arquivos com id estável, trocáveis depois pela voz do dono; a voz do navegador fica para as falas da LLM | Sem envio em tempo de jogo, sem custo por turno, troca sem mexer em código | Cada fala nova precisa ser gerada ou gravada; **fora desta tarefa** |
+| **3** (depende de X ou Y) | Pré-gerar as falas roteirizadas com a voz escolhida, em arquivos com id estável, trocáveis depois pela voz do dono; a voz do navegador fica para as falas da LLM | Sem envio em tempo de jogo, sem custo por turno, troca sem mexer em código | Cada fala nova precisa ser gerada ou gravada; **fora desta tarefa** |
 
 ## 3. Fase 1 em detalhe (SUPOSIÇÃO)
 - **Função pura** `escolherVoz(vozes, config)`: recebe a lista de vozes (`nome`, `lang`, `local`) e devolve a voz escolhida ou `null`. Ordem: (1) idioma `pt-BR` exato; (2) nome que contenha um termo da lista de preferência (configurável, sem acento, minúsculas: por exemplo `natural`, `francisca`, `antonio`, `google português do brasil`); (3) a primeira `pt-BR`; (4) `null`. Nunca escolhe voz de outro idioma.
