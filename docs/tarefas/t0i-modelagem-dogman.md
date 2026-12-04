@@ -1,6 +1,6 @@
 # T0i — Modelagem procedural do Dogman (ESPECIFICAÇÃO, sem código)
 
-- **Status:** rascunho para o dono. **Ainda NÃO enviada ao Antigravity.** Depende da aprovação do dono sobre este documento e sobre o ADR-0030.
+- **Status:** **aprovada pelo dono em 2026-12-03 ("Aprovar e enviar")**; envio ao Antigravity feito pelo dono. A aprovação cobre esta especificação como ponto de partida; as SUPOSIÇÕES das seções 3 a 9 seguem como suposição até o dono ver o resultado. O ADR-0030 continua "Proposto".
 - **Natureza:** o resultado é **protótipo descartável por ora** (decisão do dono, 2026-12-03; ADR-0030). Serve para ver se geometria procedural alcança um Dogman bom o bastante.
 - **Branch sugerida (SUPOSIÇÃO):** `ag/modelagem-dogman`, a partir de `ag/spike-render` (`a4ae25a`), que já tem `src/render/`, o dev server e o `esbuild`. Um agente por vez.
 
