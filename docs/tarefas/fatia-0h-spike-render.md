@@ -1,6 +1,6 @@
 # Fatia 0h — Spike de renderização 3D (PLANO, sem código)
 
-- **Status:** rascunho. **Depende da aprovação do ADR-0030 e deste plano pelo dono.** Nenhum código antes disso. Não faz parte do `docs/fatia-0-plano.md` aprovado; entra só com OK explícito.
+- **Status:** rascunho; código do spike **descartável por ora** (decisão do dono, 2026-12-03; ver ADR-0030). Revisão do Claude Code: aprovado com ressalvas (o absorvido reaparece depois da animação; falta o ocioso). A T0h.2 de correção **não foi enviada**. **Depende da aprovação do ADR-0030 e deste plano pelo dono.** Nenhum código antes disso. Não faz parte do `docs/fatia-0-plano.md` aprovado; entra só com OK explícito.
 - **Branch sugerida (suposição):** `cc/spike-render` (Claude Code) ou `ag/spike-render` (Antigravity). Um agente só, um arquivo por vez. Quem envia a tarefa a cada agente é o dono.
 
 ## Objetivo mínimo (SUPOSIÇÃO; o dono ajusta)

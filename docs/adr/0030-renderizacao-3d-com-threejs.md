@@ -25,6 +25,7 @@ O dono decidiu que o visual passa a ser 3D. Falta decidir o que "3D" obriga em a
 - **S7. Testes:** função pura "evento → sequência de clipes" com relógio falso, mais mutação manual; nada de teste de pixels; teste de arquitetura da fronteira (S1). O adaptador three.js tem no máximo teste de fumaça, e só se rodar sem GPU (ver Em aberto).
 
 ### EM ABERTO
+- Destino do código do spike (`ag/spike-render`): entra na `main` como protótipo marcado ou fica só na branch; o que se reaproveita (a fronteira por teste de arquitetura, a porta `Renderizador`, a função de clipes) e o que se joga fora (geometria, `cliente-render.ts`).
 - Plataforma-alvo (desktop e/ou celular) e **orçamento de desempenho** (triângulos, texturas, tamanho do pacote, quadros por segundo mínimos).
 - Estilo visual.
 - **Design do rosto humano** no cão: evitar o efeito perturbador e garantir que não parece uma pessoa real.
@@ -53,6 +54,8 @@ O dono decidiu que o visual passa a ser 3D. Falta decidir o que "3D" obriga em a
 - `three` entra como dependência de produção (primeira, hoje só há `devDependencies`); versão fixada e licença conferida (MIT) no commit que a instalar.
 - A `VistaDoBicho` passa a ser contrato: mudar o estado do motor exige atualizar a função que a deriva.
 - Os ADRs 0017 e 0026 ganham uma referência a este ADR, sem mudar o que decidem.
+
+- O spike adiciona `three` (produção) e `esbuild` (devDependency) em `web/package.json`, só na branch `ag/spike-render`. Se o código for descartado, as duas saem junto; não fazem parte do projeto até uma decisão nova.
 
 ## Pendências
 - Aprovação do dono para S1 a S7.

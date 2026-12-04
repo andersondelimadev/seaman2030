@@ -215,12 +215,14 @@ A fila completa e o status de cada tarefa estão na **seção 13.5**. Ordem suge
 - ADR-0028 (interpretações a confirmar): "3 tentativas" = 3 rodadas de pergunta + repetição; "próximo dia" = próximo Dia N de jogo ou dia real; se a pergunta repete sem fim; se o Tailson avisa uma vez ou sempre; se a raiva decai; se "oi"/"fale comigo" reiniciam a contagem de 3 min.
 - As da seção 12 continuam valendo como suposição (interlocutor fora da reprodução, números de gestação/necessidades, evolução por maturidade, etc.).
 
+- **Spike de render (2026-12-03):** o código em `ag/spike-render` é **descartável por ora** (palavras do dono: "Deixe o protótipo como descartável por ora"). Revisado pelo Claude Code: aprovado com ressalvas (o absorvido reaparece depois da animação; falta animação ociosa; 3 sobreviventes de mutação, 1 equivalente). A T0h.2 ficou sem enviar. Nada disso entrou na `main`.
 - **ADR-0030 (suposições S1 a S7, aguardam OK):** camada `web/src/render/` sem importação reversa; porta `Renderizador` com adaptadores three.js, 2D de reserva e nulo; "feito por IA" = geometria procedural em código; animações novas (ocioso, fala, reação, sinais de necessidade) pedem OK; three.js direto, `import()` tardio; fidelidade = sensação, não visual; testes por função pura, sem pixels.
 
 ### 13.5 Fila de tarefas e status
 | Tarefa | O que é | Status |
 |---|---|---|
 | **T26.5** | Correção dos dados de famosos (filtro vazando, datas duplicadas, ocupação/área, acentos) | Especificação em `docs/tarefas/t26-5-correcoes-famosos.md`. **Ainda não enviada ao Antigravity.** |
+| Spike de render (T0h, T0h.1) | Branch `ag/spike-render`; ADR-0030 e `docs/tarefas/fatia-0h-spike-render.md` na branch `claude/seaman2030-orientation-5049fd` | **Descartável por ora (decisão do dono).** T0h.2 (absorvido que volta, ocioso, 2 sobreviventes) não enviada; nada na `main` |
 | T24.0n | Docs: falas "saia daqui / vamos falar amanhã / deixe para um outro momento" no ADR-0028; decisão "só aguenta a repetição" no ADR-0027 | Prompt dado ao Antigravity; **nenhum relatório visto**; o ADR-0028 ainda não tem essas falas |
 | T24.3.1 | Testes de `colonia.ts` que matem 3 mutantes: atraso aleatório da presença, eclosão uma ninhada por vez, ordem de empate postura > eclosão > absorção | Prompt dado; **sem relatório** |
 | Estado final de morte | Trocar `reiniciarPorExtincao` (hoje cria um ovo novo quando 0 vivos e 0 ovos, o que **contradiz** a decisão de abandono) por estado "morto" final com reinício só a pedido do jogador | **Não enviar até o dono pedir** |
