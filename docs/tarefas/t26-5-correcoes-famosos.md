@@ -33,3 +33,97 @@ Para cada etapa: plantar, mostrar o teste que falha, restaurar, md5. Mutantes m�
 
 ## Entrega
 Hashes dos commits, saída de `npm test` e `typecheck`, complexidade (topo 15), números do relatório, o que NÃO foi feito, e o que o dono precisa decidir.
+
+## Resultado
+
+### Commits por etapa (`ag/t26-5`, base `7356da3`)
+- **Etapa A (`dda3d4a`):** `T26.5.A: evidencia ao vivo na Wikidata e correcao do mapa de QIDs bloqueados`
+- **Etapa B (`5e39d0b`):** `T26.5.B: filtro por palavras-chave, P1595, P102/P463 e bloqueio de Himmler e bin Laden`
+- **Etapa C (`09a5310`):** `T26.5.C: datas best-rank com precisao de dia e deduplicacao global`
+- **Etapa D (`a972e82`):** `T26.5.D: selecao deterministica de ocupacao em pt, area derivada e acentos preservados`
+- **Etapa E (`d4f59d1`):** `T26.5.E: regera famosos.json e relatorio famosos-revisao.md com estatisticas antes/depois`
+
+### Etapa A — Tabela QID → rótulo ao vivo (`query.wikidata.org/sparql`, 2026-12-04)
+| QID antigo/novo | Rótulo EN (ao vivo) | Rótulo PT (ao vivo) | Ação |
+|---|---|---|---|
+| `Q183318` | `Dictator` | `ditador` | mantido |
+| `Q1049365` | `NGC 2491` (galáxia) | `-` | **removido** (estava errado) |
+| `Q154549` | `carpenter` | `carpinteiro` | **removido** (estava errado) |
+| `Q207978` | `consul` | `cônsul` | **removido** (estava errado) |
+| `Q2354032` | `Straulino` (desambiguação) | `Straulino` | **removido** (estava errado) |
+| `Q18074503` | `installation artist` | `artista de instalações` | **removido** (estava errado) |
+| `Q2159907` | `criminal` | `criminoso` | mantido |
+| `Q484188` | `serial killer` | `assassino em série` | mantido |
+| `Q10715740` | `-` (`family`) | `-` | **removido** (estava errado) |
+| `Q973658` | `Caudillo` | `caudilho` | adicionado |
+| `Q12414919` | `terrorist` | `terrorista` | adicionado (P106 bin Laden) |
+| `Q21512362` | `jihadist` | `Jihadista` | adicionado (P106 bin Laden) |
+| `Q11075015` | `war criminal` | `criminoso de guerra` | adicionado |
+| `Q134499738` | `Holocaust perpetrator` | `-` | adicionado (P106 Himmler e Hitler) |
+| `Q162312` | `Reichsführer-SS` | `Reichsführer-SS` | adicionado (P39 Himmler) |
+| `Q56543065` | `General Emir of Al-Qaeda` | `-` | adicionado (P39 bin Laden) |
+| `Q7167` *(ref. plano)* | `colonialism` | `colonialismo` | **não** usado em `QIDS_PARTIDOS_ORG_BLOQUEADOS` |
+| `Q7320` | `Nazi Party` | `Partido Nacional-Socialista...` | adicionado a `QIDS_PARTIDOS_ORG_BLOQUEADOS` (mais `Q139596`, `Q44687`, `Q43250`, `Q34490` etc.) |
+
+### Verificações (`cd web/`)
+- `npm run typecheck` (`tsc --noEmit`): exit 0 (sem erros).
+- `npm test` (`vitest run`):
+  ```text
+  Test Files  23 passed (23)
+       Tests  441 passed (441)
+  ```
+- `node tools/complexidade.cjs` (topo 15; nenhuma função nova com CC > 8):
+  ```text
+  funcoes 322 media 2.58 max 22
+  {"1-5":288,"6-10":23,"11-15":7,"16-20":3,"21+":1}
+   22 src\chat\handleTurn.ts handleTurn L49
+   19 src\domain\config.ts validarEvolucao L289
+   17 src\domain\campos.ts lerPreferencia L131
+   17 src\domain\scene.ts valorCompativel L50
+   15 src\domain\colonia.ts avancarColonia L372
+   15 src\domain\config.ts validarColonia L208
+   14 src\domain\config.ts validarVida L148
+   14 src\domain\data.ts lerDia L101
+   13 src\domain\arvore.ts mapearCena L20
+   12 src\domain\arvore.ts lacunas L67
+   11 src\domain\signos.ts relacaoEntre L80
+    9 src\domain\arvore.ts lacunasCampo L49
+    9 src\domain\config.ts mesclarSemMutar L389
+    9 src\domain\data.ts parseDataCompleta L149
+    9 src\domain\vida.ts entregarAviso L85
+  ```
+
+### Números do relatório (`docs/roteiro/famosos-revisao.md`)
+- **Total:** `366` datas, `1098` pessoas (`0` repetidas; `0` datas com `< 3` pessoas; `22` com `brasil: true`; `1057` candidatos excluídos pelo filtro).
+- **Datas com área dominante:** `203` com `MINIMO_AREA = 2` (antes: `195`); `28` com `MINIMO_AREA = 3` (antes: `25`).
+- **Distribuição por área (ANTES × DEPOIS):**
+  - `literatura`: `241` → `393` (`+152`)
+  - `cinema-tv`: `363` → `306` (`-57`)
+  - `outros`: `57` → `149` (`+92`)
+  - `ciencia`: `215` → `130` (`-85`)
+  - `musica`: `117` → `63` (`-54`)
+  - `esporte`: `54` → `43` (`-11`)
+  - `desenho-artes`: `45` → `9` (`-36`)
+  - `politica`: `5` → `5` (`+0`, todas nas 20 curadas)
+  - `culinaria`: `1` → `0` (`-1`)
+
+### Etapa F — Mutação manual (`git worktree add ../rev HEAD`, restaurado e MD5 conferido contra `git show HEAD:<arquivo>`)
+| # | Arquivo | Mutante | Resultado | Teste que pegou | MD5 igual ao HEAD |
+|---|---------|---------|-----------|-----------------|-------------------|
+| 1 | `web/tools/lib/filtro-famosos.cjs` | remover palavras-chave (`PALAVRAS_BLOQUEADAS_CARGO_OCUPACAO = []`) | MORTO | `rejeita por palavras-chave (EN/PT), P1595 (acusacao) e P102/P463...` | sim |
+| 2 | `web/tools/lib/filtro-famosos.cjs` | remover checagem de `P1595` | MORTO | `rejeita por palavras-chave (EN/PT), P1595 (acusacao) e P102/P463...` | sim |
+| 3 | `web/tools/lib/filtro-famosos.cjs` | remover checagem de `P102`/`P463` | MORTO | `rejeita por palavras-chave (EN/PT), P1595 (acusacao) e P102/P463...` | sim |
+| 4 | `web/tools/lib/processar-famosos.cjs` | remover filtro de rank e precisão de data | MORTO | `datas best-rank e deduplicacao global...` | sim |
+| 5 | `web/tools/lib/processar-famosos.cjs` | remover deduplicação global | MORTO | `datas best-rank e deduplicacao global...` | sim |
+| 6 | `web/tools/lib/processar-famosos.cjs` | voltar `escolherOcupacao` à primeira ocupação | MORTO | `ocupacao deterministica em pt (preferred > sitelinks > QID)...` | sim |
+| 7 | `web/tools/lib/processar-famosos.cjs` | voltar `limparTextoPreservandoAcentos` a strip NFD | MORTO | `ocupacao deterministica em pt... e acentos preservados` | sim |
+| 8 | `web/src/data/famosos-bloqueados.json` | semear lista do dono vazia (`[]`) | MORTO | `dados reais: lista de bloqueados nao e vazia (>= 2)...` | sim |
+
+- **Sobreviventes:** 0 (8/8 mortos).
+
+### O que NÃO foi feito e o que o dono precisa decidir
+- **Não foi feito:** não foram bloqueados candidatos além de Himmler (`Q43067`) e bin Laden (`Q1317`); `MINIMO_AREA` continua `2` em `web/src/domain/config.ts`; as `20` datas curadas (incluindo `01-15 Moliere` sem acento e as `5` de política: `Martin Luther King Jr.`, `Abraham Lincoln`, `Getulio Vargas`, `Elizabeth I`, `Jacques Chirac`) não foram tocadas; não houve `git push`.
+- **O dono precisa decidir:**
+  1. Se quer bloquear mais alguma figura listada em `docs/roteiro/famosos-revisao.md` (ex.: figuras controversas ou curadas como `Getulio Vargas` e `Jacques Chirac`).
+  2. Se mantém `MINIMO_AREA = 2` (`203` datas com comentário de área) ou muda para `3` (`28` datas).
+  3. Casos onde a Wikidata sem `preferred` deu mais sitelinks a uma ocupação secundária em vez da principal (ex.: `05-11 Salvador Dalí` saiu como `ator` / `cinema-tv`, e `06-03 Rafael Nadal` saiu como `modelo` / `outros`) — ajustar manualmente ou adicionar peso/exclusão de ocupações secundárias como `"modelo"`.
