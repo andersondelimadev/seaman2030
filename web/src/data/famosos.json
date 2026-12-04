@@ -814,10 +814,10 @@
       "area": "literatura"
     },
     {
-      "nome": "Mia Khalifa",
-      "ano": 1993,
-      "ocupacao": "youtuber",
-      "area": "outros"
+      "nome": "Walter Houser Brattain",
+      "ano": 1902,
+      "ocupacao": "físico",
+      "area": "ciencia"
     }
   ],
   "02-11": [
@@ -1029,16 +1029,16 @@
       "area": "cinema-tv"
     },
     {
-      "nome": "Robert Mugabe",
-      "ano": 1924,
-      "ocupacao": "professor",
-      "area": "outros"
-    },
-    {
       "nome": "W. H. Auden",
       "ano": 1907,
       "ocupacao": "escritor",
       "area": "literatura"
+    },
+    {
+      "nome": "Alan Rickman",
+      "ano": 1946,
+      "ocupacao": "ator",
+      "area": "cinema-tv"
     }
   ],
   "02-22": [
@@ -1417,10 +1417,10 @@
       "area": "esporte"
     },
     {
-      "nome": "Qassem Soleimani",
-      "ano": 1957,
-      "ocupacao": "oficial do exército",
-      "area": "outros"
+      "nome": "Nicolaas Bloembergen",
+      "ano": 1920,
+      "ocupacao": "físico",
+      "area": "ciencia"
     }
   ],
   "03-12": [
@@ -2753,12 +2753,6 @@
   ],
   "05-17": [
     {
-      "nome": "Ruhollah Khomeini",
-      "ano": 1900,
-      "ocupacao": "poeta",
-      "area": "literatura"
-    },
-    {
       "nome": "Enya",
       "ano": 1961,
       "ocupacao": "compositor",
@@ -2769,6 +2763,12 @@
       "ano": 1749,
       "ocupacao": "médico",
       "area": "ciencia"
+    },
+    {
+      "nome": "Henri Barbusse",
+      "ano": 1873,
+      "ocupacao": "escritor",
+      "area": "literatura"
     }
   ],
   "05-18": [
@@ -3173,12 +3173,6 @@
   ],
   "06-07": [
     {
-      "nome": "Muammar al-Gaddafi",
-      "ano": 1942,
-      "ocupacao": "escritor",
-      "area": "literatura"
-    },
-    {
       "nome": "Orhan Pamuk",
       "ano": 1952,
       "ocupacao": "escritor",
@@ -3189,6 +3183,12 @@
       "ano": 1848,
       "ocupacao": "artista",
       "area": "outros"
+    },
+    {
+      "nome": "Prince",
+      "ano": 1958,
+      "ocupacao": "ator",
+      "area": "cinema-tv"
     }
   ],
   "06-08": [
@@ -3627,10 +3627,10 @@
       "area": "literatura"
     },
     {
-      "nome": "Gurbanguly Berdimuhammedow",
-      "ano": 1957,
-      "ocupacao": "médico",
-      "area": "ciencia"
+      "nome": "Oriana Fallaci",
+      "ano": 1929,
+      "ocupacao": "escritor",
+      "area": "literatura"
     }
   ],
   "06-30": [
@@ -4709,10 +4709,10 @@
       "area": "literatura"
     },
     {
-      "nome": "Leni Riefenstahl",
-      "ano": 1902,
-      "ocupacao": "ator",
-      "area": "cinema-tv"
+      "nome": "Jules Michelet",
+      "ano": 1798,
+      "ocupacao": "escritor",
+      "area": "literatura"
     }
   ],
   "08-23": [
@@ -4858,12 +4858,6 @@
   ],
   "08-30": [
     {
-      "nome": "Aleksandr Lukashenko",
-      "ano": 1954,
-      "ocupacao": "professor",
-      "area": "outros"
-    },
-    {
       "nome": "Warren Buffett",
       "ano": 1930,
       "ocupacao": "empreendedor",
@@ -4874,6 +4868,12 @@
       "ano": 1797,
       "ocupacao": "escritor",
       "area": "literatura"
+    },
+    {
+      "nome": "Cameron Diaz",
+      "ano": 1972,
+      "ocupacao": "ator",
+      "area": "cinema-tv"
     }
   ],
   "08-31": [
@@ -6728,16 +6728,16 @@
       "area": "ciencia"
     },
     {
-      "nome": "Andrew Tate",
-      "ano": 1986,
-      "ocupacao": "empreendedor",
-      "area": "outros"
-    },
-    {
       "nome": "Bette Midler",
       "ano": 1945,
       "ocupacao": "ator",
       "area": "cinema-tv"
+    },
+    {
+      "nome": "Salvatore Schillaci",
+      "ano": 1964,
+      "ocupacao": "futebolista",
+      "area": "esporte"
     }
   ],
   "12-02": [
@@ -7223,12 +7223,6 @@
   ],
   "12-26": [
     {
-      "nome": "Mao Tsé-Tung",
-      "ano": 1893,
-      "ocupacao": "escritor",
-      "area": "literatura"
-    },
-    {
       "nome": "Charles Babbage",
       "ano": 1791,
       "ocupacao": "escritor",
@@ -7239,6 +7233,12 @@
       "ano": 1891,
       "ocupacao": "escritor",
       "area": "literatura"
+    },
+    {
+      "nome": "Jared Leto",
+      "ano": 1971,
+      "ocupacao": "ator",
+      "area": "cinema-tv"
     }
   ],
   "12-27": [
