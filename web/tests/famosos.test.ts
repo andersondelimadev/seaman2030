@@ -39,8 +39,11 @@ const {
   ) => { aceitos: Record<string, unknown>[]; excluidos: { qid: string; nome: string; motivo: string }[] };
 };
 const {
+  areaDaOcupacao,
   deduplicarGlobal,
+  escolherOcupacao,
   filtrarDatasBestRank,
+  limparTextoPreservandoAcentos,
 } = require("../tools/lib/processar-famosos.cjs") as {
   filtrarDatasBestRank: (
     regs: readonly { qid: string; ano: number; chave: string; rank: string; precisao: number; sitelinks: number }[],
@@ -49,6 +52,11 @@ const {
     porData: Map<string, Map<string, { qid: string; ano: number; sitelinks: number }>>,
     qidsBloqueadosFixos?: ReadonlySet<string>,
   ) => Map<string, Map<string, { qid: string; ano: number; sitelinks: number }>>;
+  limparTextoPreservandoAcentos: (s: string) => string;
+  escolherOcupacao: (
+    occs: readonly { qid: string; labelPt?: string; labelEn?: string; rank?: string; sitelinks?: number }[],
+  ) => { qid: string; nome: string; outras: string[] } | null;
+  areaDaOcupacao: (escolhida: { qid: string } | null, mapa: Record<string, string>) => string;
 };
 import { MINIMO_AREA } from "../src/domain/config";
 import { areaDominante, escolherFamoso, type Area, type Pessoa, type TabelaFamosos } from "../src/domain/famosos";
@@ -626,5 +634,37 @@ describe("filtro de figuras nao controversas (offline com fixtures, ADR-0029)", 
       }
     }
     expect(duplicados).toEqual([]);
+  });
+
+  it("ocupacao deterministica em pt (preferred > sitelinks > QID), area derivada da escolhida e acentos preservados", () => {
+    expect(limparTextoPreservandoAcentos("Czesław Miłosz")).toBe("Czesław Miłosz");
+    expect(limparTextoPreservandoAcentos("Molière")).toBe("Molière");
+    expect(limparTextoPreservandoAcentos("François   Truffaut")).toBe("François Truffaut");
+
+    // Preferred vence maior sitelinks; sem labelPt e ignorada
+    const esc = escolherOcupacao([
+      { qid: "Q28389", labelPt: "roteirista", rank: "normal", sitelinks: 90 },
+      { qid: "Q1028181", labelPt: "pintor", rank: "preferred", sitelinks: 40 },
+      { qid: "Q999999", labelEn: "model only english", rank: "preferred", sitelinks: 200 },
+    ]);
+    expect(esc).toEqual({ qid: "Q1028181", nome: "pintor", outras: ["model only english", "roteirista"] });
+    expect(areaDaOcupacao(esc, { Q28389: "cinema-tv", Q1028181: "desenho-artes" })).toBe("desenho-artes");
+
+    // Empate por sitelinks desempata por QID; sem nenhuma em PT retorna null
+    const porSitelinks = escolherOcupacao([
+      { qid: "Q900", labelPt: "poeta", rank: "normal", sitelinks: 50 },
+      { qid: "Q100", labelPt: "músico", rank: "normal", sitelinks: 80 },
+    ]);
+    expect(porSitelinks?.nome).toBe("músico");
+
+    const desempateQid = escolherOcupacao([
+      { qid: "Q900", labelPt: "poeta", rank: "normal", sitelinks: 50 },
+      { qid: "Q100", labelPt: "ator", rank: "normal", sitelinks: 50 },
+    ]);
+    expect(desempateQid?.nome).toBe("ator");
+
+    expect(
+      escolherOcupacao([{ qid: "Q1", labelEn: "actor", rank: "normal", sitelinks: 100 }]),
+    ).toBeNull();
   });
 });

@@ -9,8 +9,11 @@ const {
   selecionarFamosos,
 } = require("./lib/filtro-famosos.cjs");
 const {
+  areaDaOcupacao,
   deduplicarGlobal,
+  escolherOcupacao,
   filtrarDatasBestRank,
+  limparTextoPreservandoAcentos,
   nomeNormalizado,
 } = require("./lib/processar-famosos.cjs");
 
@@ -149,15 +152,6 @@ function extrairQid(uri) {
   return idx >= 0 ? uri.slice(idx + 1) : uri;
 }
 
-function limparTexto(str) {
-  return String(str || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^\p{L}\p{N}\s.'-]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 function parseDob(dobStr) {
   const m = /^(\d{4})-(\d{2})-(\d{2})T/.exec(String(dobStr || ""));
   if (!m) return null;
@@ -242,55 +236,116 @@ LIMIT 15
   return registrosExtras;
 }
 
+function criarDetalheVazio(b) {
+  return {
+    nome: limparTextoPreservandoAcentos(b.itemLabelPt?.value || b.itemLabelEn?.value || ""),
+    brasil: b.isBr?.value === "true",
+    ocupacoes: [],
+    ocupacoesQids: new Set(),
+    ocupacoesRotulos: new Set(),
+    cargosQids: new Set(),
+    cargosRotulos: new Set(),
+    condenacoes: new Set(),
+    acusacoes: new Set(),
+    partidosOrgsQids: new Set(),
+    partidosOrgsRotulos: new Set(),
+  };
+}
+
+function acumularOcupacao(det, b) {
+  const occQid = extrairQid(b.occ?.value);
+  if (!occQid) return;
+  const labelPt = limparTextoPreservandoAcentos(b.occLabelPt?.value || "");
+  const labelEn = limparTextoPreservandoAcentos(b.occLabelEn?.value || "");
+  if (labelPt) det.ocupacoesRotulos.add(labelPt);
+  if (labelEn) det.ocupacoesRotulos.add(labelEn);
+  if (det.ocupacoesQids.has(occQid)) return;
+  det.ocupacoesQids.add(occQid);
+  det.ocupacoes.push({
+    qid: occQid,
+    labelPt,
+    labelEn,
+    rank: b.occRank?.value || "normal",
+    sitelinks: Number(b.occSitelinks?.value || 0),
+  });
+}
+
+function acumularRisco(det, b) {
+  const tipo = b.tipo?.value;
+  const val = extrairQid(b.val?.value);
+  if (!val) return;
+  const lblPt = limparTextoPreservandoAcentos(b.lblPt?.value || "");
+  const lblEn = limparTextoPreservandoAcentos(b.lblEn?.value || "");
+  if (tipo === "cond") det.condenacoes.add(val);
+  if (tipo === "acus") det.acusacoes.add(val);
+  if (tipo === "cargo") {
+    det.cargosQids.add(val);
+    if (lblPt) det.cargosRotulos.add(lblPt);
+    if (lblEn) det.cargosRotulos.add(lblEn);
+  }
+  if (tipo === "org") {
+    det.partidosOrgsQids.add(val);
+    if (lblPt) det.partidosOrgsRotulos.add(lblPt);
+    if (lblEn) det.partidosOrgsRotulos.add(lblEn);
+  }
+}
+
 async function buscarDetalhesEmLote(qids) {
   const detalhes = new Map();
-  const tamanhoLote = 100;
+  const tamanhoLote = 150;
   for (let i = 0; i < qids.length; i += tamanhoLote) {
     const lote = qids.slice(i, i + tamanhoLote);
     const values = lote.map((q) => `wd:${q}`).join(" ");
-    console.log(`Buscando detalhes v2 lote ${i / tamanhoLote + 1}/${Math.ceil(qids.length / tamanhoLote)}...`);
-    const raw = await carregarComCache(`detalhes-v2-${i}.json`, () =>
+    console.log(`Buscando detalhes v3 lote ${i / tamanhoLote + 1}/${Math.ceil(qids.length / tamanhoLote)}...`);
+    const rawOcc = await carregarComCache(`detalhes-v3-occ-${i}.json`, () =>
       `
-SELECT ?item ?itemLabelPt ?itemLabelEn ?occ ?occLabelPt ?occLabelEn ?cargo ?condenacao ?isBr WHERE {
+SELECT ?item ?itemLabelPt ?itemLabelEn ?occ ?occRank ?occSitelinks ?occLabelPt ?occLabelEn ?isBr WHERE {
   VALUES ?item { ${values} }
   OPTIONAL { ?item rdfs:label ?itemLabelPt FILTER(LANG(?itemLabelPt) = 'pt') }
   OPTIONAL { ?item rdfs:label ?itemLabelEn FILTER(LANG(?itemLabelEn) = 'en') }
   OPTIONAL {
-    ?item wdt:P106 ?occ .
+    ?item p:P106 ?occStmt .
+    ?occStmt ps:P106 ?occ ; wikibase:rank ?occRank .
+    FILTER(?occRank != wikibase:DeprecatedRank)
+    OPTIONAL { ?occ wikibase:sitelinks ?occSitelinks }
     OPTIONAL { ?occ rdfs:label ?occLabelPt FILTER(LANG(?occLabelPt) = 'pt') }
     OPTIONAL { ?occ rdfs:label ?occLabelEn FILTER(LANG(?occLabelEn) = 'en') }
   }
-  OPTIONAL { ?item wdt:P39 ?cargo . }
-  OPTIONAL { ?item wdt:P1399 ?condenacao . }
   BIND(EXISTS { ?item wdt:P27 wd:Q155 } AS ?isBr)
 }
 `.trim(),
     );
-
-    for (const b of raw.results?.bindings || []) {
+    for (const b of rawOcc.results?.bindings || []) {
       const qid = extrairQid(b.item?.value);
       if (!qid) continue;
-      if (!detalhes.has(qid)) {
-        detalhes.set(qid, {
-          nome: limparTexto(b.itemLabelPt?.value || b.itemLabelEn?.value || ""),
-          brasil: b.isBr?.value === "true",
-          ocupacoes: [],
-          ocupacoesQids: new Set(),
-          cargosQids: new Set(),
-          condenacoes: new Set(),
-        });
-      }
-      const det = detalhes.get(qid);
-      const occQid = extrairQid(b.occ?.value);
-      const occNome = limparTexto(b.occLabelPt?.value || b.occLabelEn?.value || "");
-      if (occQid && !det.ocupacoesQids.has(occQid)) {
-        det.ocupacoesQids.add(occQid);
-        det.ocupacoes.push({ qid: occQid, nome: occNome });
-      }
-      const cargoQid = extrairQid(b.cargo?.value);
-      if (cargoQid) det.cargosQids.add(cargoQid);
-      const condQid = extrairQid(b.condenacao?.value);
-      if (condQid) det.condenacoes.add(condQid);
+      if (!detalhes.has(qid)) detalhes.set(qid, criarDetalheVazio(b));
+      acumularOcupacao(detalhes.get(qid), b);
+    }
+
+    const rawRisco = await carregarComCache(`detalhes-v3-risco-${i}.json`, () =>
+      `
+SELECT ?item ?tipo ?val ?lblPt ?lblEn WHERE {
+  VALUES ?item { ${values} }
+  {
+    ?item wdt:P39 ?val . BIND("cargo" AS ?tipo)
+    OPTIONAL { ?val rdfs:label ?lblPt FILTER(LANG(?lblPt) = 'pt') }
+    OPTIONAL { ?val rdfs:label ?lblEn FILTER(LANG(?lblEn) = 'en') }
+  } UNION {
+    ?item wdt:P1399 ?val . BIND("cond" AS ?tipo)
+  } UNION {
+    ?item wdt:P1595 ?val . BIND("acus" AS ?tipo)
+  } UNION {
+    ?item (wdt:P102|wdt:P463) ?val . BIND("org" AS ?tipo)
+    OPTIONAL { ?val rdfs:label ?lblPt FILTER(LANG(?lblPt) = 'pt') }
+    OPTIONAL { ?val rdfs:label ?lblEn FILTER(LANG(?lblEn) = 'en') }
+  }
+}
+`.trim(),
+    );
+    for (const b of rawRisco.results?.bindings || []) {
+      const qid = extrairQid(b.item?.value);
+      const det = qid ? detalhes.get(qid) : null;
+      if (det) acumularRisco(det, b);
     }
   }
   return detalhes;
@@ -443,6 +498,7 @@ async function main() {
   const excluidosTodos = [];
   const curadasRejeitadas = [];
   const divergencias = [];
+  const outrasPorPessoa = new Map();
 
   const nomesGlobais = new Set();
   for (const ch of CURADAS_CHAVES) {
@@ -451,26 +507,43 @@ async function main() {
 
   for (const { chave } of todasAsDatas()) {
     const candidatos = [];
+    const nomesVistos = new Set();
+    const semPt = [];
     for (const cand of topPorData.get(chave)) {
       const det = detalhes.get(cand.qid);
       if (!det || !det.nome) continue;
-      if (!CURADAS_CHAVES.has(chave) && nomesGlobais.has(nomeNormalizado(det.nome))) continue;
-      const ocupacao = (det.ocupacoes[0] && det.ocupacoes[0].nome) || "personalidade";
-      const area = det.ocupacoes.map((o) => QID_PARA_AREA[o.qid]).find(Boolean) || "outros";
+      const norm = nomeNormalizado(det.nome);
+      if (nomesVistos.has(norm)) continue;
+      if (!CURADAS_CHAVES.has(chave) && nomesGlobais.has(norm)) continue;
+      nomesVistos.add(norm);
+
+      const escolhida = escolherOcupacao(det.ocupacoes);
+      if (!escolhida) {
+        semPt.push({ qid: cand.qid, nome: det.nome, motivo: "sem-ocupacao-pt" });
+        continue;
+      }
+      const area = areaDaOcupacao(escolhida, QID_PARA_AREA);
       candidatos.push({
         qid: cand.qid,
         nome: det.nome,
         ano: cand.ano,
-        ocupacao,
+        ocupacao: escolhida.nome,
+        outrasOcupacoes: escolhida.outras,
         area,
         ...(det.brasil ? { brasil: true } : {}),
         ocupacoesQids: [...det.ocupacoesQids],
+        ocupacoesRotulos: [...det.ocupacoesRotulos],
         cargosQids: [...det.cargosQids],
+        cargosRotulos: [...det.cargosRotulos],
         condenacoes: [...det.condenacoes],
+        acusacoes: [...det.acusacoes],
+        partidosOrgsQids: [...det.partidosOrgsQids],
+        partidosOrgsRotulos: [...det.partidosOrgsRotulos],
       });
     }
 
     const { aceitos, excluidos } = selecionarFamosos(candidatos, bloqueados, 3, EXCLUIR_AREAS);
+    const excluidosComSemPt = [...semPt, ...excluidos];
     const daWikidata = aceitos.map((p) => ({
       nome: p.nome,
       ano: p.ano,
@@ -496,7 +569,10 @@ async function main() {
     } else {
       tabelaOrdenada[chave] = daWikidata;
       for (const p of daWikidata) nomesGlobais.add(nomeNormalizado(p.nome));
-      for (const ex of excluidos) {
+      for (const p of aceitos) {
+        outrasPorPessoa.set(`${chave}|${p.nome}`, p.outrasOcupacoes || []);
+      }
+      for (const ex of excluidosComSemPt) {
         excluidosTodos.push({ data: chave, ...ex });
       }
     }
@@ -505,7 +581,7 @@ async function main() {
   fs.writeFileSync(CAMINHO_JSON, JSON.stringify(tabelaOrdenada, null, 2) + "\n", "utf8");
   fs.writeFileSync(
     CAMINHO_RELATORIO,
-    gerarRelatorio(tabelaOrdenada, excluidosTodos, curadasRejeitadas, divergencias),
+    gerarRelatorio(tabelaOrdenada, excluidosTodos, curadasRejeitadas, divergencias, outrasPorPessoa),
     "utf8",
   );
   console.log(
