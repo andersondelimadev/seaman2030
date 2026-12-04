@@ -21,3 +21,21 @@ Dalí=ator; Nadal=modelo; Michael Schumacher=piloto de mota; Luis Suárez (1987)
 
 ## Recomendação
 Não fundir. Corrigir: (a) bloquear a lista acima conforme decisão do dono; (b) teste que valide o domínio de `area` e a tabela final contra o filtro; (c) ocupação: usar curadoria ou desistir de ocupação por Wikidata e derivar só `area` mais curadoria manual; (d) normalizar acentos.
+
+## DECIDIDO (dono, 2026-12-04)
+Bloquear os **10 de risco alto**: Andrew Tate, Mao Tsé-Tung, Muammar al-Gaddafi, Ruhollah Khomeini, Robert Mugabe, Aleksandr Lukashenko, Gurbanguly Berdimuhamedow, Qassem Soleimani, Leni Riefenstahl, Mia Khalifa. **EM ABERTO:** colaboração com nazismo/fascismo (Céline, Hamsun, Pound, Jünger, Rommel); polêmicos e políticos vivos; o que fazer com a ocupação (curar à mão, derivar só a `area`, ou falar sem ocupação); acentos.
+
+## Prompt para o Antigravity (T26.5.1; enviar só com o OK do dono)
+```text
+Você é o Antigravity no repositório seaman2030. Dono: Anderson. Idioma: português do Brasil. Leia AGENTS.md, CLAUDE.md, docs/HANDOFF.md (13 e 14), docs/adr/0029, docs/tarefas/t26-5-correcoes-famosos.md e docs/tarefas/t26-5-revisao-cc.md INTEIRO (está na branch claude/seaman2030-orientation-5049fd; traga com git checkout claude/seaman2030-orientation-5049fd -- docs/tarefas/t26-5-revisao-cc.md).
+
+TAREFA: T26.5.1. BRANCH `ag/t26-5-1` a partir de `ag/t26-5`. Sem git push. Um commit por etapa, "T26.5.1.x: ...", com Co-Authored-By.
+
+A) Testes primeiro (vermelhos): (1) o domínio de `area` em famosos.json é validado (valor fora do conjunto permitido falha); (2) a tabela FINAL famosos.json é conferida contra famosos-bloqueados.json e contra as palavras-chave do filtro, por nome e por QID quando houver; (3) os 10 nomes do dono não aparecem na tabela.
+B) Bloqueio: adicione os 10 do dono em famosos-bloqueados.json com QID CONFERIDO AO VIVO na Wikidata (não adivinhe QID; se um nome for ambíguo, PARE e pergunte), motivo "Bloqueio explicito do dono (T26.5.1)".
+C) Regere famosos.json e famosos-revisao.md. Cada data continua com 1 a 3 pessoas; as datas que perderem gente repõem pelo mesmo critério. NÃO mexa nas 20 datas curadas além do necessário e liste o que mudou.
+D) Mutação manual em cópia (git worktree add ../rev HEAD), md5 conferido: Hitler e Stalin trocados por outro nome (devem morrer agora), cada um dos 10 do dono de volta, area inválida, remover um QID da lista.
+E) Saída REAL de npm test, npm run typecheck e node tools/complexidade.cjs; sobreviventes e se são equivalentes.
+
+NÃO FAÇA: mexer em ocupação, acentos ou nas outras listas de risco (decisão do dono em aberto); código além disto. Se algo contradisser um ADR ou ficar ambíguo, PARE e pergunte.
+```
