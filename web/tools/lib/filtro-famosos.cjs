@@ -4,18 +4,19 @@
 const EXCLUIR_AREAS = ["politica"];
 const CANDIDATOS_POR_DATA = 15;
 
-// Mapa fixo de QIDs de ocupacao (P106) ou cargo (P39) bloqueados (ADR-0029):
-// ditador, terrorista, criminoso, serial killer, criminoso de guerra, lider nazista/fascista.
+// Mapa fixo de QIDs de ocupacao (P106) ou cargo (P39) bloqueados (ADR-0029),
+// todos verificados ao vivo na Wikidata (2026-12-04):
 const QIDS_BLOQUEADOS_CARGO_OCUPACAO = new Set([
-  "Q183318", // ditador
-  "Q1049365", // lider supremo
-  "Q154549", // Fuhrer
-  "Q207978", // Duce
-  "Q2354032", // caudilho
-  "Q18074503", // terrorista
-  "Q2159907", // criminoso
-  "Q484188", // assassino em serie
-  "Q10715740", // criminoso de guerra
+  "Q183318",    // Dictator / ditador
+  "Q973658",    // Caudillo / caudilho
+  "Q12414919",  // terrorist / terrorista
+  "Q21512362",  // jihadist / Jihadista
+  "Q2159907",   // criminal / criminoso
+  "Q484188",    // serial killer / assassino em serie
+  "Q11075015",  // war criminal / criminoso de guerra
+  "Q134499738", // Holocaust perpetrator
+  "Q162312",    // Reichsfuhrer-SS
+  "Q56543065",  // General Emir of Al-Qaeda
 ]);
 
 function normalizarNome(nome) {
