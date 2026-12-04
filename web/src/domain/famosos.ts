@@ -17,10 +17,21 @@ export type Area = AreaComFala | "outros";
 export type Pessoa = {
   nome: string;
   ano: number;
-  ocupacao: string;
   brasil?: boolean;
-  area?: Area | (string & {});
+  area: Area | (string & {});
 };
+
+export const AREAS_TODAS: readonly Area[] = [
+  "musica",
+  "cinema-tv",
+  "desenho-artes",
+  "culinaria",
+  "esporte",
+  "ciencia",
+  "literatura",
+  "politica",
+  "outros",
+];
 
 const AREAS_VALIDAS = new Set<string>([
   "musica",
@@ -32,6 +43,42 @@ const AREAS_VALIDAS = new Set<string>([
   "literatura",
   "politica",
 ]);
+
+/** Tabela configuravel area -> expressao falada (ADR-0024, T26.5.1). */
+export const EXPRESSOES_AREA: Readonly<Record<Area, string>> = {
+  musica: "da música",
+  "cinema-tv": "do cinema ou da TV",
+  "desenho-artes": "das artes",
+  culinaria: "da culinária",
+  esporte: "do esporte",
+  ciencia: "da ciência",
+  literatura: "da literatura",
+  politica: "da política",
+  outros: "figura conhecida",
+};
+
+export function validarExpressoesArea(
+  mapa: Readonly<Record<string, string>>,
+): Readonly<Record<Area, string>> {
+  for (const area of AREAS_TODAS) {
+    const expr = mapa[area];
+    if (typeof expr !== "string" || expr.trim().length === 0) {
+      throw new Error(`Expressao ausente ou vazia para area: ${area}`);
+    }
+  }
+  return mapa as Readonly<Record<Area, string>>;
+}
+
+export function expressaoDaArea(
+  area: string | undefined,
+  mapa: Readonly<Record<string, string>> = EXPRESSOES_AREA,
+): string {
+  const validada = validarExpressoesArea(mapa);
+  if (area && area in validada) {
+    return validada[area as Area];
+  }
+  return validada.outros;
+}
 
 export type TabelaFamosos = Readonly<Record<string, readonly Pessoa[]>>;
 

@@ -66,7 +66,17 @@ const {
   areaDaOcupacao: (escolhida: { qid: string } | null, mapa: Record<string, string>) => string;
 };
 import { MINIMO_AREA } from "../src/domain/config";
-import { areaDominante, escolherFamoso, type Area, type Pessoa, type TabelaFamosos } from "../src/domain/famosos";
+import {
+  AREAS_TODAS,
+  EXPRESSOES_AREA,
+  areaDominante,
+  escolherFamoso,
+  expressaoDaArea,
+  validarExpressoesArea,
+  type Area,
+  type Pessoa,
+  type TabelaFamosos,
+} from "../src/domain/famosos";
 import { validarFala } from "../src/domain/guard";
 import { mulberry32 } from "../src/domain/rng";
 
@@ -272,9 +282,9 @@ describe("integracao de famosos no handleTurn", () => {
     const semDomTabela: TabelaFamosos = {
       "15-03": [],
       "03-15": [
-        { nome: "Pessoa A", ano: 1970, ocupacao: "atriz", area: "cinema-tv" },
-        { nome: "Pessoa B", ano: 1975, ocupacao: "musico", area: "musica" },
-        { nome: "Pessoa C", ano: 1980, ocupacao: "escritor", area: "literatura" },
+        { nome: "Pessoa A", ano: 1970, area: "cinema-tv" },
+        { nome: "Pessoa B", ano: 1975, area: "musica" },
+        { nome: "Pessoa C", ano: 1980, area: "literatura" },
       ],
     };
     const semDom = await handleTurn(
@@ -362,7 +372,8 @@ describe("dados reais de famosos.json (366 datas) e Guard completo", () => {
 
       for (const p of lista) {
         expect(p.nome.trim().length).toBeGreaterThan(0);
-        expect(p.ocupacao.trim().length).toBeGreaterThan(0);
+        expect("ocupacao" in p).toBe(false);
+        expect(AREAS_TODAS).toContain(p.area);
         if (CURADAS.has(ch)) {
           expect(p.ano).toBeGreaterThanOrEqual(1400);
           expect(p.ano).toBeLessThanOrEqual(2000);
@@ -405,7 +416,7 @@ describe("dados reais de famosos.json (366 datas) e Guard completo", () => {
 
 describe("areaDominante — fronteiras e propriedade (fast-check)", () => {
   it("fronteiras: 1 -> null, 2 -> area, 3 -> area, empate -> null, outros ignorado", () => {
-    const p = (area: Area): Pessoa => ({ nome: area, ano: 1980, ocupacao: "x", area });
+    const p = (area: Area): Pessoa => ({ nome: area, ano: 1980, area });
     expect(areaDominante([p("musica"), p("outros"), p("outros")], MINIMO_AREA)).toBeNull();
     expect(areaDominante([p("musica"), p("musica"), p("ciencia")], MINIMO_AREA)).toBe("musica");
     expect(areaDominante([p("ciencia"), p("ciencia"), p("ciencia")], MINIMO_AREA)).toBe("ciencia");
@@ -426,7 +437,6 @@ describe("areaDominante — fronteiras e propriedade (fast-check)", () => {
           const lista: Pessoa[] = areas.map((area, i) => ({
             nome: `P${i}`,
             ano: 1980,
-            ocupacao: "x",
             area,
           }));
           const res = areaDominante(lista, minimo);
@@ -748,5 +758,19 @@ describe("filtro de figuras nao controversas (offline com fixtures, ADR-0029)", 
       }
     }
     expect(encontrados).toEqual([]);
+  });
+
+  it("(F) tabela EXPRESSOES_AREA cobre todas as areas validas e recusa vazia/ausente (ADR-0024)", () => {
+    expect(() => validarExpressoesArea(EXPRESSOES_AREA)).not.toThrow();
+    for (const area of AREAS_TODAS) {
+      const expr = expressaoDaArea(area);
+      expect(expr.trim().length).toBeGreaterThan(0);
+    }
+
+    expect(() => validarExpressoesArea({ ...EXPRESSOES_AREA, musica: "   " })).toThrow();
+    const semOutros: Record<string, string> = { ...EXPRESSOES_AREA };
+    delete semOutros.outros;
+    expect(() => validarExpressoesArea(semOutros)).toThrow();
+    expect(() => expressaoDaArea("musica", { ...EXPRESSOES_AREA, musica: "" })).toThrow();
   });
 });

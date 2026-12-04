@@ -61,3 +61,8 @@ O jogo comenta aniversariantes famosos com base na data de nascimento informada 
 ## Pendências (EM ABERTO)
 - **Filtro heurístico:** o filtro automático não garante ausência de controvérsia; **a revisão do dono em `docs/roteiro/famosos-revisao.md` continua obrigatória**, inclusive sobre as entradas curadas que caem na área `"politica"`.
 - **Aprovação de falas:** aprovação das falas propostas em `falas-famosos.ts`.
+
+## Atualização T26.5.1 (DECIDIDO por Anderson, 2026-12-04)
+- **Bloqueios explícitos do dono (`famosos-bloqueados.json`):** além de `Heinrich Himmler` (`Q43067`) e `Osama bin Laden` (`Q1317`), bloqueados os 10 nomes de alto risco com QIDs conferidos ao vivo (`Andrew Tate` `Q18637166`, `Mao Tsé-Tung` `Q5816`, `Muammar al-Gaddafi` `Q19878`, `Ruhollah Khomeini` `Q38823`, `Robert Mugabe` `Q10707`, `Aleksandr Lukashenko` `Q2866`, `Gurbanguly Berdimuhammedow` `Q57530`, `Qassem Soleimani` `Q892014`, `Leni Riefenstahl` `Q55415`, `Mia Khalifa` `Q18735049`).
+- **Remoção do campo `ocupacao` ("só a `area`"):** o campo `ocupacao` foi removido de `Pessoa` (`web/src/domain/famosos.ts`), de `web/src/data/famosos.json` (inclusive das 20 curadas, mantendo `nome`, `ano`, `area` e `brasil?`) e das falas em `web/src/brain/scenes/falas-famosos.ts`. As 6 falas de famosos passam a usar a tabela configurável e validada `EXPRESSOES_AREA` (ADR-0024), com `"outros"` mapeado para expressão neutra (`"figura conhecida"`).
+- **Nota sobre ADR-0018:** o ADR-0018 citava `{ocupacao}` nos modelos de fala; passa a valer `area` / `EXPRESSOES_AREA` conforme esta decisão do dono em 2026-12-04.

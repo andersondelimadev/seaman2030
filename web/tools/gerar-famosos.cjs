@@ -378,7 +378,6 @@ function normalizarCurada(lista) {
   return lista.map((p) => ({
     nome: p.nome,
     ano: p.ano,
-    ocupacao: p.ocupacao,
     ...(p.brasil ? { brasil: true } : {}),
     area: p.area || OCUPACAO_CURADA_PARA_AREA[p.ocupacao] || "outros",
   }));
@@ -419,10 +418,8 @@ function resumirTabela(tabela) {
   return { chaves, totalPessoas, brasileiros, menosDe3, porArea, dominantes2, dominantes3 };
 }
 
-function formatarPessoaLinha(ch, p, outrasPorPessoa) {
-  const outras = outrasPorPessoa?.get(`${ch}|${p.nome}`) || [];
-  const textoOutras = outras.length > 0 ? outras.join(", ") : "-";
-  return `${p.nome} (${p.ano}, escolhida: ${p.ocupacao}, outras: [${textoOutras}], ${p.area}${p.brasil ? ", BR" : ""})`;
+function formatarPessoaLinha(_ch, p) {
+  return `${p.nome} (${p.ano}, ${p.area}${p.brasil ? ", BR" : ""})`;
 }
 
 function gerarRelatorio(tabela, excluidosTodos, curadasRejeitadas, divergencias, outrasPorPessoa) {
@@ -477,12 +474,12 @@ function gerarRelatorio(tabela, excluidosTodos, curadasRejeitadas, divergencias,
     "",
     ...(divergencias.length > 0 ? divergencias.map((d) => `- ${d}`) : ["- Nenhuma."]),
     "",
-    "## Tabela completa para conferencia (ocupacao escolhida e outras ocupacoes)",
+    "## Tabela completa para conferencia (somente nome, ano e area; T26.5.1)",
     "",
-    "| Data | Pessoas (nome / ano / escolhida / outras / area) |",
+    "| Data | Pessoas (nome / ano / area) |",
     "|---|---|",
     ...r.chaves.map((ch) => {
-      const desc = tabela[ch].map((p) => formatarPessoaLinha(ch, p, outrasPorPessoa)).join("; ");
+      const desc = tabela[ch].map((p) => formatarPessoaLinha(ch, p)).join("; ");
       return `| ${ch} | ${desc} |`;
     }),
     "",
@@ -578,7 +575,6 @@ async function main() {
     const daWikidata = aceitos.map((p) => ({
       nome: p.nome,
       ano: p.ano,
-      ocupacao: p.ocupacao,
       ...(p.brasil ? { brasil: true } : {}),
       area: p.area,
     }));

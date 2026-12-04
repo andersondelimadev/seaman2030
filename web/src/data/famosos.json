@@ -3,19 +3,16 @@
     {
       "nome": "J. D. Salinger",
       "ano": 1919,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "E. M. Forster",
       "ano": 1879,
-      "ocupacao": "romancista",
       "area": "literatura"
     },
     {
       "nome": "Pierre de Coubertin",
       "ano": 1863,
-      "ocupacao": "pedagogo",
       "area": "outros"
     }
   ],
@@ -23,19 +20,16 @@
     {
       "nome": "Isaac Asimov",
       "ano": 1920,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Teresa de Lisieux",
       "ano": 1873,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Rudolf Clausius",
       "ano": 1822,
-      "ocupacao": "matemático",
       "area": "ciencia"
     }
   ],
@@ -43,19 +37,16 @@
     {
       "nome": "J. R. R. Tolkien",
       "ano": 1892,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Michael Schumacher",
       "ano": 1969,
-      "ocupacao": "piloto de mota",
       "area": "outros"
     },
     {
       "nome": "Mel Gibson",
       "ano": 1956,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -63,19 +54,16 @@
     {
       "nome": "Isaac Newton",
       "ano": 1643,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Gao Xingjian",
       "ano": 1940,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Louis Braille",
       "ano": 1809,
-      "ocupacao": "inventor",
       "area": "ciencia"
     }
   ],
@@ -83,19 +71,16 @@
     {
       "nome": "Umberto Eco",
       "ano": 1932,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Bradley Cooper",
       "ano": 1975,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Hayao Miyazaki",
       "ano": 1941,
-      "ocupacao": "realizador de cinema",
       "area": "cinema-tv"
     }
   ],
@@ -103,19 +88,16 @@
     {
       "nome": "Khalil Gibran",
       "ano": 1883,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Rowan Atkinson",
       "ano": 1955,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Carl Sandburg",
       "ano": 1878,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -123,19 +105,16 @@
     {
       "nome": "Jeremy Renner",
       "ano": 1971,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Nicolas Cage",
       "ano": 1964,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Lewis Hamilton",
       "ano": 1985,
-      "ocupacao": "automobilista",
       "area": "outros"
     }
   ],
@@ -143,19 +122,16 @@
     {
       "nome": "Stephen Hawking",
       "ano": 1942,
-      "ocupacao": "fisico teorico",
       "area": "ciencia"
     },
     {
       "nome": "David Bowie",
       "ano": 1947,
-      "ocupacao": "musico",
       "area": "musica"
     },
     {
       "nome": "Elvis Presley",
       "ano": 1935,
-      "ocupacao": "cantor",
       "area": "musica"
     }
   ],
@@ -163,19 +139,16 @@
     {
       "nome": "Simone de Beauvoir",
       "ano": 1908,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Karel Čapek",
       "ano": 1890,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Catherine Princesa de Gales",
       "ano": 1982,
-      "ocupacao": "empresário",
       "area": "outros"
     }
   ],
@@ -183,19 +156,16 @@
     {
       "nome": "Donald Knuth",
       "ano": 1938,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Robert Woodrow Wilson",
       "ano": 1936,
-      "ocupacao": "astrónomo",
       "area": "ciencia"
     },
     {
       "nome": "Alexei Nikolaevich Tolstói",
       "ano": 1883,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -203,19 +173,16 @@
     {
       "nome": "William James",
       "ano": 1842,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Alexander Hamilton",
       "ano": 1757,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Kailash Satyarthi",
       "ano": 1954,
-      "ocupacao": "engenheiro",
       "area": "ciencia"
     }
   ],
@@ -223,19 +190,16 @@
     {
       "nome": "Jack London",
       "ano": 1876,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Swami Vivekananda",
       "ano": 1863,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Haruki Murakami",
       "ano": 1949,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -243,19 +207,16 @@
     {
       "nome": "Orlando Bloom",
       "ano": 1977,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Wilhelm Wien",
       "ano": 1864,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Sydney Brenner",
       "ano": 1927,
-      "ocupacao": "biólogo",
       "area": "ciencia"
     }
   ],
@@ -263,19 +224,16 @@
     {
       "nome": "Albert Schweitzer",
       "ano": 1875,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Yukio Mishima",
       "ano": 1925,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Jason Bateman",
       "ano": 1969,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -283,19 +241,16 @@
     {
       "nome": "Martin Luther King Jr.",
       "ano": 1929,
-      "ocupacao": "ativista",
       "area": "politica"
     },
     {
       "nome": "Moliere",
       "ano": 1622,
-      "ocupacao": "dramaturgo",
       "area": "literatura"
     },
     {
       "nome": "Aristoteles Onassis",
       "ano": 1906,
-      "ocupacao": "empresario",
       "area": "outros"
     }
   ],
@@ -303,19 +258,16 @@
     {
       "nome": "Susan Sontag",
       "ano": 1933,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jennie",
       "ano": 1996,
-      "ocupacao": "cantor",
       "area": "musica"
     },
     {
       "nome": "Dian Fossey",
       "ano": 1932,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -323,19 +275,16 @@
     {
       "nome": "Benjamin Franklin",
       "ano": 1706,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Muhammad Ali",
       "ano": 1942,
-      "ocupacao": "pugilista",
       "area": "esporte"
     },
     {
       "nome": "Michelle Obama",
       "ano": 1964,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -343,19 +292,16 @@
     {
       "nome": "Charles de Montesquieu",
       "ano": 1689,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Kevin Costner",
       "ano": 1955,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Cary Grant",
       "ano": 1904,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -363,19 +309,16 @@
     {
       "nome": "Edgar Allan Poe",
       "ano": 1809,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "James Watt",
       "ano": 1736,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Paul Cézanne",
       "ano": 1839,
-      "ocupacao": "artista",
       "area": "outros"
     }
   ],
@@ -383,19 +326,16 @@
     {
       "nome": "Federico Fellini",
       "ano": 1920,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "André-Marie Ampère",
       "ano": 1775,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Buzz Aldrin",
       "ano": 1930,
-      "ocupacao": "astronauta",
       "area": "outros"
     }
   ],
@@ -403,19 +343,16 @@
     {
       "nome": "Gianluigi Buffon",
       "ano": 1978,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Paul Allen",
       "ano": 1953,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Plácido Domingo",
       "ano": 1941,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -423,19 +360,16 @@
     {
       "nome": "Lorde Byron",
       "ano": 1788,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Serguei Eisenstein",
       "ano": 1898,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Antonio Gramsci",
       "ano": 1891,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -443,19 +377,16 @@
     {
       "nome": "David Hilbert",
       "ano": 1862,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Stendhal",
       "ano": 1783,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Édouard Manet",
       "ano": 1832,
-      "ocupacao": "artista",
       "area": "outros"
     }
   ],
@@ -463,19 +394,16 @@
     {
       "nome": "Frederico II da Prússia",
       "ano": 1712,
-      "ocupacao": "rei",
       "area": "outros"
     },
     {
       "nome": "Luis Suárez",
       "ano": 1987,
-      "ocupacao": "historiador",
       "area": "literatura"
     },
     {
       "nome": "Pierre-Augustin Caron de Beaumarchais",
       "ano": 1732,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -483,19 +411,16 @@
     {
       "nome": "Virginia Woolf",
       "ano": 1882,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Robert Burns",
       "ano": 1759,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Vladimir Vysotsky",
       "ano": 1938,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -503,19 +428,16 @@
     {
       "nome": "Douglas MacArthur",
       "ano": 1880,
-      "ocupacao": "oficial militar",
       "area": "outros"
     },
     {
       "nome": "Paul Newman",
       "ano": 1925,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Ellen DeGeneres",
       "ano": 1958,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -523,19 +445,16 @@
     {
       "nome": "Wolfgang Amadeus Mozart",
       "ano": 1756,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Lewis Carroll",
       "ano": 1832,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Guilherme II da Alemanha",
       "ano": 1859,
-      "ocupacao": "autor",
       "area": "outros"
     }
   ],
@@ -543,19 +462,16 @@
     {
       "nome": "Jackson Pollock",
       "ano": 1912,
-      "ocupacao": "artista",
       "area": "outros"
     },
     {
       "nome": "José Martí",
       "ano": 1853,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Colette",
       "ano": 1873,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -563,19 +479,16 @@
     {
       "nome": "Anton Tchekhov",
       "ano": 1860,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Romain Rolland",
       "ano": 1866,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Oprah Winfrey",
       "ano": 1954,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -583,19 +496,16 @@
     {
       "nome": "Czesław Miłosz",
       "ano": 1911,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Filipe VI da Espanha",
       "ano": 1968,
-      "ocupacao": "oficial militar",
       "area": "outros"
     },
     {
       "nome": "Christian Bale",
       "ano": 1974,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -603,19 +513,16 @@
     {
       "nome": "Franz Schubert",
       "ano": 1797,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Kenzaburo Oe",
       "ano": 1935,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Preity Zinta",
       "ano": 1975,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -623,19 +530,16 @@
     {
       "nome": "Clark Gable",
       "ano": 1901,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "John Ford",
       "ano": 1894,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Langston Hughes",
       "ano": 1901,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -643,19 +547,16 @@
     {
       "nome": "James Joyce",
       "ano": 1882,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Ayn Rand",
       "ano": 1905,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Charles-Maurice de Talleyrand-Périgord",
       "ano": 1754,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -663,19 +564,16 @@
     {
       "nome": "Felix Mendelssohn Bartholdy",
       "ano": 1809,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Svante Arrhenius",
       "ano": 1859,
-      "ocupacao": "astrónomo",
       "area": "ciencia"
     },
     {
       "nome": "Simone Weil",
       "ano": 1909,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -683,19 +581,16 @@
     {
       "nome": "Rosa Parks",
       "ano": 1913,
-      "ocupacao": "ativista de direitos humanos",
       "area": "outros"
     },
     {
       "nome": "Charles Lindbergh",
       "ano": 1902,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Conrad Bain",
       "ano": 1923,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -703,20 +598,17 @@
     {
       "nome": "Neymar",
       "ano": 1992,
-      "ocupacao": "futebolista",
       "brasil": true,
       "area": "esporte"
     },
     {
       "nome": "Charlotte Rampling",
       "ano": 1946,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Abhishek Bachchan",
       "ano": 1976,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -724,19 +616,16 @@
     {
       "nome": "Ronald Reagan",
       "ano": 1911,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Bob Marley",
       "ano": 1945,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "François Truffaut",
       "ano": 1932,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -744,19 +633,16 @@
     {
       "nome": "Charles Dickens",
       "ano": 1812,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Sinclair Lewis",
       "ano": 1885,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Alfred Adler",
       "ano": 1870,
-      "ocupacao": "psicólogo",
       "area": "ciencia"
     }
   ],
@@ -764,19 +650,16 @@
     {
       "nome": "Júlio Verne",
       "ano": 1828,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Dmitri Mendeleiev",
       "ano": 1834,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "John Ruskin",
       "ano": 1819,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -784,19 +667,16 @@
     {
       "nome": "Thomas Paine",
       "ano": 1737,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "J. M. Coetzee",
       "ano": 1940,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Alice Walker",
       "ano": 1944,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -804,19 +684,16 @@
     {
       "nome": "Bertolt Brecht",
       "ano": 1898,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Boris Pasternak",
       "ano": 1890,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Walter Houser Brattain",
       "ano": 1902,
-      "ocupacao": "físico",
       "area": "ciencia"
     }
   ],
@@ -824,19 +701,16 @@
     {
       "nome": "Thomas Edison",
       "ano": 1847,
-      "ocupacao": "inventor",
       "area": "ciencia"
     },
     {
       "nome": "Jennifer Aniston",
       "ano": 1969,
-      "ocupacao": "atriz",
       "area": "cinema-tv"
     },
     {
       "nome": "Burt Reynolds",
       "ano": 1936,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -844,19 +718,16 @@
     {
       "nome": "Charles Darwin",
       "ano": 1809,
-      "ocupacao": "naturalista",
       "area": "ciencia"
     },
     {
       "nome": "Abraham Lincoln",
       "ano": 1809,
-      "ocupacao": "politico",
       "area": "politica"
     },
     {
       "nome": "Martinho da Vila",
       "ano": 1938,
-      "ocupacao": "cantor",
       "brasil": true,
       "area": "musica"
     }
@@ -865,19 +736,16 @@
     {
       "nome": "Thomas Malthus",
       "ano": 1766,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "William Bradford Shockley",
       "ano": 1910,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "Robbie Williams",
       "ano": 1974,
-      "ocupacao": "compositor",
       "area": "musica"
     }
   ],
@@ -885,19 +753,16 @@
     {
       "nome": "Mark Rutte",
       "ano": 1967,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Simon Pegg",
       "ano": 1970,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Frederick Douglass",
       "ano": 1818,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -905,19 +770,16 @@
     {
       "nome": "Jeremy Bentham",
       "ano": 1748,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Alfred North Whitehead",
       "ano": 1861,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Susan B. Anthony",
       "ano": 1820,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -925,19 +787,16 @@
     {
       "nome": "Octave Mirbeau",
       "ano": 1848,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Ernst Haeckel",
       "ano": 1834,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Elizabeth Olsen",
       "ano": 1989,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -945,19 +804,16 @@
     {
       "nome": "Michael Jordan",
       "ano": 1963,
-      "ocupacao": "empreendedor",
       "area": "outros"
     },
     {
       "nome": "Mo Yan",
       "ano": 1955,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Ed Sheeran",
       "ano": 1991,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -965,19 +821,16 @@
     {
       "nome": "Toni Morrison",
       "ano": 1931,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Alessandro Volta",
       "ano": 1745,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "John Travolta",
       "ano": 1954,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -985,19 +838,16 @@
     {
       "nome": "André Breton",
       "ano": 1896,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jennifer Doudna",
       "ano": 1964,
-      "ocupacao": "químico",
       "area": "ciencia"
     },
     {
       "nome": "David Gross",
       "ano": 1941,
-      "ocupacao": "físico",
       "area": "ciencia"
     }
   ],
@@ -1005,19 +855,16 @@
     {
       "nome": "Rihanna",
       "ano": 1988,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Kurt Cobain",
       "ano": 1967,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Sidney Poitier",
       "ano": 1927,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1025,19 +872,16 @@
     {
       "nome": "Corbin Bleu",
       "ano": 1989,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "W. H. Auden",
       "ano": 1907,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Alan Rickman",
       "ano": 1946,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1045,19 +889,16 @@
     {
       "nome": "George Washington",
       "ano": 1732,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Arthur Schopenhauer",
       "ano": 1788,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Heinrich Hertz",
       "ano": 1857,
-      "ocupacao": "filósofo",
       "area": "ciencia"
     }
   ],
@@ -1065,19 +906,16 @@
     {
       "nome": "Karl Jaspers",
       "ano": 1883,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Emily Blunt",
       "ano": 1983,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Dakota Fanning",
       "ano": 1994,
-      "ocupacao": "cantor",
       "area": "musica"
     }
   ],
@@ -1085,19 +923,16 @@
     {
       "nome": "Steve Jobs",
       "ano": 1955,
-      "ocupacao": "produtor cinematográfico",
       "area": "cinema-tv"
     },
     {
       "nome": "Judith Butler",
       "ano": 1956,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Yuval Noah Harari",
       "ano": 1976,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -1105,19 +940,16 @@
     {
       "nome": "George Harrison",
       "ano": 1943,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Pierre-Auguste Renoir",
       "ano": 1841,
-      "ocupacao": "artista",
       "area": "outros"
     },
     {
       "nome": "Lesya Ukrainka",
       "ano": 1871,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -1125,19 +957,16 @@
     {
       "nome": "Victor Hugo",
       "ano": 1802,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Johnny Cash",
       "ano": 1932,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Ahmet Davutoğlu",
       "ano": 1959,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -1145,19 +974,16 @@
     {
       "nome": "John Steinbeck",
       "ano": 1902,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Elizabeth Taylor",
       "ano": 1932,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Henry Wadsworth Longfellow",
       "ano": 1807,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -1165,19 +991,16 @@
     {
       "nome": "Linus Pauling",
       "ano": 1901,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "Paul Krugman",
       "ano": 1953,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Ernest Renan",
       "ano": 1823,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -1185,19 +1008,16 @@
     {
       "nome": "Gioachino Rossini",
       "ano": 1792,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Pedro Sanchez",
       "ano": 1972,
-      "ocupacao": "economista",
       "area": "outros"
     },
     {
       "nome": "Antonio Sabato Jr.",
       "ano": 1972,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1205,19 +1025,16 @@
     {
       "nome": "Frédéric Chopin",
       "ano": 1810,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Ryūnosuke Akutagawa",
       "ano": 1892,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Javier Bardem",
       "ano": 1969,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1225,19 +1042,16 @@
     {
       "nome": "Papa Pio XII",
       "ano": 1876,
-      "ocupacao": "bispo católico",
       "area": "outros"
     },
     {
       "nome": "Papa Leão XIII",
       "ano": 1810,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Daniel Craig",
       "ano": 1968,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1245,19 +1059,16 @@
     {
       "nome": "Alexander Graham Bell",
       "ano": 1847,
-      "ocupacao": "cientista",
       "area": "ciencia"
     },
     {
       "nome": "Georg Cantor",
       "ano": 1845,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Jessica Biel",
       "ano": 1982,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1265,19 +1076,16 @@
     {
       "nome": "Antonio Vivaldi",
       "ano": 1678,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Miriam Makeba",
       "ano": 1932,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Khaled Hosseini",
       "ano": 1965,
-      "ocupacao": "médico",
       "area": "ciencia"
     }
   ],
@@ -1285,19 +1093,16 @@
     {
       "nome": "Georg Friedrich Händel",
       "ano": 1685,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Pier Paolo Pasolini",
       "ano": 1922,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Daniel Kahneman",
       "ano": 1934,
-      "ocupacao": "autor",
       "area": "outros"
     }
   ],
@@ -1305,19 +1110,16 @@
     {
       "nome": "Gabriel García Márquez",
       "ano": 1927,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Elizabeth Barrett Browning",
       "ano": 1806,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Shaquille O'Neal",
       "ano": 1972,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1325,19 +1127,16 @@
     {
       "nome": "Alessandro Manzoni",
       "ano": 1785,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Maurice Ravel",
       "ano": 1875,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Sanae Takaichi",
       "ano": 1961,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -1345,21 +1144,18 @@
     {
       "nome": "Hebe Camargo",
       "ano": 1929,
-      "ocupacao": "cantor",
       "brasil": true,
       "area": "musica"
     },
     {
       "nome": "Marjorie Estiano",
       "ano": 1982,
-      "ocupacao": "ator",
       "brasil": true,
       "area": "cinema-tv"
     },
     {
       "nome": "Otto Hahn",
       "ano": 1879,
-      "ocupacao": "físico",
       "area": "ciencia"
     }
   ],
@@ -1367,19 +1163,16 @@
     {
       "nome": "Taras Shevtchenko",
       "ano": 1814,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Bobby Fischer",
       "ano": 1943,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Juliette Binoche",
       "ano": 1964,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1387,19 +1180,16 @@
     {
       "nome": "Chuck Norris",
       "ano": 1940,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Sharon Stone",
       "ano": 1958,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Samuel Eto'o",
       "ano": 1981,
-      "ocupacao": "futebolista",
       "area": "esporte"
     }
   ],
@@ -1407,19 +1197,16 @@
     {
       "nome": "Rupert Murdoch",
       "ano": 1931,
-      "ocupacao": "empreendedor",
       "area": "outros"
     },
     {
       "nome": "Didier Drogba",
       "ano": 1978,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Nicolaas Bloembergen",
       "ano": 1920,
-      "ocupacao": "físico",
       "area": "ciencia"
     }
   ],
@@ -1427,19 +1214,16 @@
     {
       "nome": "Liza Minnelli",
       "ano": 1946,
-      "ocupacao": "cantora",
       "area": "musica"
     },
     {
       "nome": "Jack Kerouac",
       "ano": 1922,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Gustav Kirchhoff",
       "ano": 1824,
-      "ocupacao": "fisico",
       "area": "ciencia"
     }
   ],
@@ -1447,19 +1231,16 @@
     {
       "nome": "Giórgos Seféris",
       "ano": 1900,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Papa Inocêncio XII",
       "ano": 1615,
-      "ocupacao": "bispo católico",
       "area": "outros"
     },
     {
       "nome": "Mahmoud Darwish",
       "ano": 1941,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -1467,20 +1248,17 @@
     {
       "nome": "Albert Einstein",
       "ano": 1879,
-      "ocupacao": "fisico",
       "area": "ciencia"
     },
     {
       "nome": "Glauber Rocha",
       "ano": 1939,
-      "ocupacao": "cineasta",
       "brasil": true,
       "area": "cinema-tv"
     },
     {
       "nome": "Quincy Jones",
       "ano": 1933,
-      "ocupacao": "produtor musical",
       "area": "musica"
     }
   ],
@@ -1488,19 +1266,16 @@
     {
       "nome": "Eva Longoria",
       "ano": 1975,
-      "ocupacao": "atriz",
       "area": "cinema-tv"
     },
     {
       "nome": "will.i.am",
       "ano": 1975,
-      "ocupacao": "musico",
       "area": "musica"
     },
     {
       "nome": "David Cronenberg",
       "ano": 1943,
-      "ocupacao": "cineasta",
       "area": "cinema-tv"
     }
   ],
@@ -1508,19 +1283,16 @@
     {
       "nome": "James Madison",
       "ano": 1751,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Richard Stallman",
       "ano": 1953,
-      "ocupacao": "engenheiro",
       "area": "ciencia"
     },
     {
       "nome": "Sully Prudhomme",
       "ano": 1839,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -1528,19 +1300,16 @@
     {
       "nome": "Sheikh Mujibur Rahman",
       "ano": 1920,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Nat King Cole",
       "ano": 1919,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Kurt Russell",
       "ano": 1951,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1548,19 +1317,16 @@
     {
       "nome": "Grover Cleveland",
       "ano": 1837,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "David Livingstone",
       "ano": 1813,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Rudolf Diesel",
       "ano": 1858,
-      "ocupacao": "engenheiro",
       "area": "ciencia"
     }
   ],
@@ -1568,19 +1334,16 @@
     {
       "nome": "Valery Leontiev",
       "ano": 1949,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Philip Roth",
       "ano": 1933,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Glenn Close",
       "ano": 1947,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1588,19 +1351,16 @@
     {
       "nome": "Henrik Ibsen",
       "ano": 1828,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Nikolai Gogol",
       "ano": 1809,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Chester Bennington",
       "ano": 1976,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1608,20 +1368,17 @@
     {
       "nome": "Jean-Baptiste Joseph Fourier",
       "ano": 1768,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Ronaldinho Gaúcho",
       "ano": 1980,
-      "ocupacao": "escritor",
       "brasil": true,
       "area": "literatura"
     },
     {
       "nome": "Ayrton Senna",
       "ano": 1960,
-      "ocupacao": "empresário",
       "brasil": true,
       "area": "outros"
     }
@@ -1630,19 +1387,16 @@
     {
       "nome": "Robert Andrews Millikan",
       "ano": 1868,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "Reese Witherspoon",
       "ano": 1976,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "William Shatner",
       "ano": 1931,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1650,19 +1404,16 @@
     {
       "nome": "Akira Kurosawa",
       "ano": 1910,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Pierre Simon Laplace",
       "ano": 1749,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Erich Fromm",
       "ano": 1900,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -1670,19 +1421,16 @@
     {
       "nome": "Dario Fo",
       "ano": 1926,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Harry Houdini",
       "ano": 1874,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Nathalia Dill",
       "ano": 1986,
-      "ocupacao": "ator",
       "brasil": true,
       "area": "cinema-tv"
     }
@@ -1691,19 +1439,16 @@
     {
       "nome": "Elton John",
       "ano": 1947,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Aretha Franklin",
       "ano": 1942,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Norman Borlaug",
       "ano": 1914,
-      "ocupacao": "engenheiro",
       "area": "ciencia"
     }
   ],
@@ -1711,19 +1456,16 @@
     {
       "nome": "Richard Dawkins",
       "ano": 1941,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Robert Frost",
       "ano": 1874,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Nancy Pelosi",
       "ano": 1940,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -1731,19 +1473,16 @@
     {
       "nome": "Wilhelm Conrad Röntgen",
       "ano": 1845,
-      "ocupacao": "engenheiro",
       "area": "ciencia"
     },
     {
       "nome": "Mariah Carey",
       "ano": 1969,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Quentin Tarantino",
       "ano": 1963,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1751,19 +1490,16 @@
     {
       "nome": "Máximo Gorki",
       "ano": 1868,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Mario Vargas Llosa",
       "ano": 1936,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Aristide Briand",
       "ano": 1862,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -1771,19 +1507,16 @@
     {
       "nome": "N'Golo Kanté",
       "ano": 1991,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Vangelis",
       "ano": 1943,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Ernst Jünger",
       "ano": 1895,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -1791,19 +1524,16 @@
     {
       "nome": "Vincent van Gogh",
       "ano": 1853,
-      "ocupacao": "pintor",
       "area": "desenho-artes"
     },
     {
       "nome": "Francisco de Goya",
       "ano": 1746,
-      "ocupacao": "artista",
       "area": "outros"
     },
     {
       "nome": "Céline Dion",
       "ano": 1968,
-      "ocupacao": "compositor",
       "area": "musica"
     }
   ],
@@ -1811,19 +1541,16 @@
     {
       "nome": "Johann Sebastian Bach",
       "ano": 1685,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Joseph Haydn",
       "ano": 1732,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Al Gore",
       "ano": 1948,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -1831,19 +1558,16 @@
     {
       "nome": "Otto von Bismarck",
       "ano": 1815,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Wangari Maathai",
       "ano": 1940,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Toshiro Mifune",
       "ano": 1920,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1851,19 +1575,16 @@
     {
       "nome": "Hans Christian Andersen",
       "ano": 1805,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Émile Zola",
       "ano": 1840,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Giacomo Casanova",
       "ano": 1725,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -1871,19 +1592,16 @@
     {
       "nome": "Marlon Brando",
       "ano": 1924,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Eddie Murphy",
       "ano": 1961,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Washington Irving",
       "ano": 1783,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -1891,19 +1609,16 @@
     {
       "nome": "Maya Angelou",
       "ano": 1928,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Robert Downey Jr.",
       "ano": 1965,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Heath Ledger",
       "ano": 1979,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1911,19 +1626,16 @@
     {
       "nome": "Bette Davis",
       "ano": 1908,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Gregory Peck",
       "ano": 1916,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Spencer Tracy",
       "ano": 1900,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1931,19 +1643,16 @@
     {
       "nome": "James Watson",
       "ano": 1928,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Aleksandr Ivanovitch Herzen",
       "ano": 1812,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Paul Rudd",
       "ano": 1969,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -1951,19 +1660,16 @@
     {
       "nome": "Jackie Chan",
       "ano": 1954,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "William Wordsworth",
       "ano": 1770,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Gabriela Mistral",
       "ano": 1889,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -1971,19 +1677,16 @@
     {
       "nome": "Mary Pickford",
       "ano": 1892,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Edmund Husserl",
       "ano": 1859,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Emil Cioran",
       "ano": 1911,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -1991,19 +1694,16 @@
     {
       "nome": "Charles Baudelaire",
       "ano": 1821,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jean-Paul Belmondo",
       "ano": 1933,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Kristen Stewart",
       "ano": 1990,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2011,19 +1711,16 @@
     {
       "nome": "Steven Seagal",
       "ano": 1952,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Sadio Mané",
       "ano": 1992,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Omar Sharif",
       "ano": 1932,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2031,20 +1728,17 @@
     {
       "nome": "Alessandra Ambrósio",
       "ano": 1981,
-      "ocupacao": "ator",
       "brasil": true,
       "area": "cinema-tv"
     },
     {
       "nome": "Andrew Wiles",
       "ano": 1953,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "George Canning",
       "ano": 1770,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -2052,19 +1746,16 @@
     {
       "nome": "Lisa Gerrard",
       "ano": 1961,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Tom Clancy",
       "ano": 1947,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "David Letterman",
       "ano": 1947,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2072,19 +1763,16 @@
     {
       "nome": "Thomas Jefferson",
       "ano": 1743,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Samuel Beckett",
       "ano": 1906,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Garry Kasparov",
       "ano": 1963,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -2092,19 +1780,16 @@
     {
       "nome": "Christiaan Huygens",
       "ano": 1629,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Arnold J. Toynbee",
       "ano": 1889,
-      "ocupacao": "filósofo",
       "area": "ciencia"
     },
     {
       "nome": "Adrien Brody",
       "ano": 1973,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2112,19 +1797,16 @@
     {
       "nome": "Leonardo da Vinci",
       "ano": 1452,
-      "ocupacao": "polimata",
       "area": "outros"
     },
     {
       "nome": "Emma Watson",
       "ano": 1990,
-      "ocupacao": "atriz",
       "area": "cinema-tv"
     },
     {
       "nome": "Leonhard Euler",
       "ano": 1707,
-      "ocupacao": "matematico",
       "area": "ciencia"
     }
   ],
@@ -2132,19 +1814,16 @@
     {
       "nome": "Charlie Chaplin",
       "ano": 1889,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Papa Bento XVI",
       "ano": 1927,
-      "ocupacao": "filósofo",
       "area": "ciencia"
     },
     {
       "nome": "Anatole France",
       "ano": 1844,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -2152,19 +1831,16 @@
     {
       "nome": "Victoria Beckham",
       "ano": 1974,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Karen Blixen",
       "ano": 1885,
-      "ocupacao": "contista",
       "area": "outros"
     },
     {
       "nome": "Jennifer Garner",
       "ano": 1972,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2172,19 +1848,16 @@
     {
       "nome": "David Ricardo",
       "ano": 1772,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Michael Higgins",
       "ano": 1941,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Samuel P. Huntington",
       "ano": 1927,
-      "ocupacao": "polaco",
       "area": "outros"
     }
   ],
@@ -2192,21 +1865,18 @@
     {
       "nome": "Roberto Carlos",
       "ano": 1941,
-      "ocupacao": "cantor",
       "brasil": true,
       "area": "musica"
     },
     {
       "nome": "Getulio Vargas",
       "ano": 1882,
-      "ocupacao": "politico",
       "brasil": true,
       "area": "politica"
     },
     {
       "nome": "Maria Sharapova",
       "ano": 1987,
-      "ocupacao": "tenista",
       "area": "esporte"
     }
   ],
@@ -2214,19 +1884,16 @@
     {
       "nome": "Napoleão III de França",
       "ano": 1808,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Joan Miró",
       "ano": 1893,
-      "ocupacao": "artista",
       "area": "outros"
     },
     {
       "nome": "Gro Harlem Brundtland",
       "ano": 1939,
-      "ocupacao": "médico",
       "area": "ciencia"
     }
   ],
@@ -2234,19 +1901,16 @@
     {
       "nome": "Charlotte Brontë",
       "ano": 1816,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Narges Mohammadi",
       "ano": 1972,
-      "ocupacao": "jornalista",
       "area": "literatura"
     },
     {
       "nome": "Anthony Quinn",
       "ano": 1915,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2254,19 +1918,16 @@
     {
       "nome": "Immanuel Kant",
       "ano": 1724,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Vladimir Nabokov",
       "ano": 1899,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Robert Oppenheimer",
       "ano": 1904,
-      "ocupacao": "cientista",
       "area": "ciencia"
     }
   ],
@@ -2274,19 +1935,16 @@
     {
       "nome": "Max Planck",
       "ano": 1858,
-      "ocupacao": "filósofo",
       "area": "ciencia"
     },
     {
       "nome": "Halldór Laxness",
       "ano": 1902,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Shirley Temple",
       "ano": 1928,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2294,19 +1952,16 @@
     {
       "nome": "Barbra Streisand",
       "ano": 1942,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Carl Spitteler",
       "ano": 1845,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Shirley MacLaine",
       "ano": 1934,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2314,19 +1969,16 @@
     {
       "nome": "Al Pacino",
       "ano": 1940,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Johan Cruijff",
       "ano": 1947,
-      "ocupacao": "treinador",
       "area": "esporte"
     },
     {
       "nome": "Wolfgang Pauli",
       "ano": 1900,
-      "ocupacao": "físico teórico",
       "area": "outros"
     }
   ],
@@ -2334,19 +1986,16 @@
     {
       "nome": "Ludwig Wittgenstein",
       "ano": 1889,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Eugène Delacroix",
       "ano": 1798,
-      "ocupacao": "pintor",
       "area": "desenho-artes"
     },
     {
       "nome": "Melania Trump",
       "ano": 1970,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -2354,19 +2003,16 @@
     {
       "nome": "Ulysses S. Grant",
       "ano": 1822,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Mary Wollstonecraft",
       "ano": 1759,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Herbert Spencer",
       "ano": 1820,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -2374,19 +2020,16 @@
     {
       "nome": "James Monroe",
       "ano": 1758,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Penélope Cruz",
       "ano": 1974,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Kurt Gödel",
       "ano": 1906,
-      "ocupacao": "matemático",
       "area": "ciencia"
     }
   ],
@@ -2394,19 +2037,16 @@
     {
       "nome": "Anggun",
       "ano": 1974,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Henri Poincaré",
       "ano": 1854,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Daniel Day-Lewis",
       "ano": 1957,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2414,19 +2054,16 @@
     {
       "nome": "Carl Friedrich Gauss",
       "ano": 1777,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Stephen Harper",
       "ano": 1959,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Kirsten Dunst",
       "ano": 1982,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2434,19 +2071,16 @@
     {
       "nome": "Santiago Ramón y Cajal",
       "ano": 1852,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Joseph Addison",
       "ano": 1672,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Mother Jones",
       "ano": 1837,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -2454,19 +2088,16 @@
     {
       "nome": "Satyajit Ray",
       "ano": 1921,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "David Beckham",
       "ano": 1975,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Novalis",
       "ano": 1772,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -2474,19 +2105,16 @@
     {
       "nome": "Golda Meir",
       "ano": 1898,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Bing Crosby",
       "ano": 1903,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Steven Weinberg",
       "ano": 1933,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -2494,19 +2122,16 @@
     {
       "nome": "Audrey Hepburn",
       "ano": 1929,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Umm Kulthum",
       "ano": 1904,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Thomas Henry Huxley",
       "ano": 1825,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -2514,19 +2139,16 @@
     {
       "nome": "Karl Marx",
       "ano": 1818,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Søren Kierkegaard",
       "ano": 1813,
-      "ocupacao": "poeta",
       "area": "literatura"
     },
     {
       "nome": "Henryk Sienkiewicz",
       "ano": 1846,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -2534,19 +2156,16 @@
     {
       "nome": "Sigmund Freud",
       "ano": 1856,
-      "ocupacao": "ensaísta",
       "area": "outros"
     },
     {
       "nome": "George Clooney",
       "ano": 1961,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Orson Welles",
       "ano": 1915,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2554,19 +2173,16 @@
     {
       "nome": "Rabindranath Tagore",
       "ano": 1861,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Piotr Ilitch Tchaikovsky",
       "ano": 1840,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Johannes Brahms",
       "ano": 1833,
-      "ocupacao": "compositor",
       "area": "musica"
     }
   ],
@@ -2574,19 +2190,16 @@
     {
       "nome": "Friedrich Hayek",
       "ano": 1899,
-      "ocupacao": "filósofo",
       "area": "ciencia"
     },
     {
       "nome": "Henri Dunant",
       "ano": 1828,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Edward Gibbon",
       "ano": 1737,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -2594,19 +2207,16 @@
     {
       "nome": "James Matthew Barrie",
       "ano": 1860,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Howard Carter",
       "ano": 1874,
-      "ocupacao": "egiptólogo",
       "area": "outros"
     },
     {
       "nome": "Glenda Jackson",
       "ano": 1936,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2614,19 +2224,16 @@
     {
       "nome": "Bono",
       "ano": 1960,
-      "ocupacao": "cantor",
       "area": "musica"
     },
     {
       "nome": "Fred Astaire",
       "ano": 1899,
-      "ocupacao": "dancarino",
       "area": "outros"
     },
     {
       "nome": "Vanderlei Luxemburgo",
       "ano": 1952,
-      "ocupacao": "treinador",
       "brasil": true,
       "area": "esporte"
     }
@@ -2635,19 +2242,16 @@
     {
       "nome": "Salvador Dalí",
       "ano": 1904,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Richard Feynman",
       "ano": 1918,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Andrés Iniesta",
       "ano": 1984,
-      "ocupacao": "futebolista",
       "area": "esporte"
     }
   ],
@@ -2655,19 +2259,16 @@
     {
       "nome": "Florence Nightingale",
       "ano": 1820,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Katharine Hepburn",
       "ano": 1907,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Dorothy Crowfoot Hodgkin",
       "ano": 1910,
-      "ocupacao": "físico",
       "area": "ciencia"
     }
   ],
@@ -2675,19 +2276,16 @@
     {
       "nome": "Alphonse Daudet",
       "ano": 1840,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Stevie Wonder",
       "ano": 1950,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Ronald Ross",
       "ano": 1857,
-      "ocupacao": "médico",
       "area": "ciencia"
     }
   ],
@@ -2695,19 +2293,16 @@
     {
       "nome": "Mark Zuckerberg",
       "ano": 1984,
-      "ocupacao": "empreendedor",
       "area": "outros"
     },
     {
       "nome": "George Lucas",
       "ano": 1944,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Cate Blanchett",
       "ano": 1969,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2715,19 +2310,16 @@
     {
       "nome": "Mikhail Bulgákov",
       "ano": 1891,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Madeleine Albright",
       "ano": 1937,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Layal Abboud",
       "ano": 1982,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2735,19 +2327,16 @@
     {
       "nome": "Megan Fox",
       "ano": 1986,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Janet Jackson",
       "ano": 1966,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Pierce Brosnan",
       "ano": 1953,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2755,19 +2344,16 @@
     {
       "nome": "Enya",
       "ano": 1961,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Edward Jenner",
       "ano": 1749,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Henri Barbusse",
       "ano": 1873,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -2775,19 +2361,16 @@
     {
       "nome": "Papa João Paulo II",
       "ano": 1920,
-      "ocupacao": "papa",
       "area": "outros"
     },
     {
       "nome": "Bertrand Russell",
       "ano": 1872,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Walter Gropius",
       "ano": 1883,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -2795,19 +2378,16 @@
     {
       "nome": "Johann Gottlieb Fichte",
       "ano": 1762,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Natalia Oreiro",
       "ano": 1977,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Ashraf Ghani",
       "ano": 1949,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -2815,19 +2395,16 @@
     {
       "nome": "Honoré de Balzac",
       "ano": 1799,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "John Stuart Mill",
       "ano": 1806,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Cher",
       "ano": 1946,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2835,19 +2412,16 @@
     {
       "nome": "John Bardeen",
       "ano": 1908,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "Mario Mandžukić",
       "ano": 1986,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Willem Einthoven",
       "ano": 1860,
-      "ocupacao": "médico",
       "area": "ciencia"
     }
   ],
@@ -2855,19 +2429,16 @@
     {
       "nome": "Richard Wagner",
       "ano": 1813,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Arthur Conan Doyle",
       "ano": 1859,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Novak Đoković",
       "ano": 1987,
-      "ocupacao": "tenista",
       "area": "esporte"
     }
   ],
@@ -2875,19 +2446,16 @@
     {
       "nome": "Lineu",
       "ano": 1707,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Pär Lagerkvist",
       "ano": 1891,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Anatoly Karpov",
       "ano": 1951,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -2895,19 +2463,16 @@
     {
       "nome": "Bob Dylan",
       "ano": 1941,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Joseph Brodsky",
       "ano": 1940,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Mikhail Sholokhov",
       "ano": 1905,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -2915,19 +2480,16 @@
     {
       "nome": "Ralph Waldo Emerson",
       "ano": 1803,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Pieter Zeeman",
       "ano": 1865,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "Ian McKellen",
       "ano": 1939,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2935,19 +2497,16 @@
     {
       "nome": "John Wayne",
       "ano": 1907,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Isadora Duncan",
       "ano": 1877,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Miles Davis",
       "ano": 1926,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -2955,19 +2514,16 @@
     {
       "nome": "Rachel Carson",
       "ano": 1907,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Christopher Lee",
       "ano": 1922,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Louis-Ferdinand Céline",
       "ano": 1894,
-      "ocupacao": "médico",
       "area": "ciencia"
     }
   ],
@@ -2975,19 +2531,16 @@
     {
       "nome": "Kylie Minogue",
       "ano": 1968,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Ian Fleming",
       "ano": 1908,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Patrick White",
       "ano": 1912,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -2995,19 +2548,16 @@
     {
       "nome": "John F. Kennedy",
       "ano": 1917,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "G. K. Chesterton",
       "ano": 1874,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Peter Higgs",
       "ano": 1929,
-      "ocupacao": "físico",
       "area": "ciencia"
     }
   ],
@@ -3015,19 +2565,16 @@
     {
       "nome": "Mikhail Bakunin",
       "ano": 1814,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Steven Gerrard",
       "ano": 1980,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Aleksei Leonov",
       "ano": 1934,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -3035,19 +2582,16 @@
     {
       "nome": "Walt Whitman",
       "ano": 1819,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Clint Eastwood",
       "ano": 1930,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Alexander Pope",
       "ano": 1688,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -3055,19 +2599,16 @@
     {
       "nome": "Marilyn Monroe",
       "ano": 1926,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Morgan Freeman",
       "ano": 1937,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Tom Holland",
       "ano": 1996,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -3075,19 +2616,16 @@
     {
       "nome": "Thomas Hardy",
       "ano": 1840,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Papa Pio X",
       "ano": 1835,
-      "ocupacao": "bispo católico",
       "area": "outros"
     },
     {
       "nome": "Karl Adolph Gjellerup",
       "ano": 1857,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -3095,19 +2633,16 @@
     {
       "nome": "Rafael Nadal",
       "ano": 1986,
-      "ocupacao": "modelo",
       "area": "outros"
     },
     {
       "nome": "Josephine Baker",
       "ano": 1906,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Allen Ginsberg",
       "ano": 1926,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -3115,19 +2650,16 @@
     {
       "nome": "Lukas Podolski",
       "ano": 1985,
-      "ocupacao": "desportista",
       "area": "esporte"
     },
     {
       "nome": "François Quesnay",
       "ano": 1694,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Lorenzo Insigne",
       "ano": 1991,
-      "ocupacao": "futebolista",
       "area": "esporte"
     }
   ],
@@ -3135,19 +2667,16 @@
     {
       "nome": "Federico García Lorca",
       "ano": 1898,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Dennis Gabor",
       "ano": 1900,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "Allvar Gullstrand",
       "ano": 1862,
-      "ocupacao": "médico",
       "area": "ciencia"
     }
   ],
@@ -3155,19 +2684,16 @@
     {
       "nome": "Alexandre Pushkin",
       "ano": 1799,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Thomas Mann",
       "ano": 1875,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Pierre Corneille",
       "ano": 1606,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -3175,19 +2701,16 @@
     {
       "nome": "Orhan Pamuk",
       "ano": 1952,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Paul Gauguin",
       "ano": 1848,
-      "ocupacao": "artista",
       "area": "outros"
     },
     {
       "nome": "Prince",
       "ano": 1958,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -3195,19 +2718,16 @@
     {
       "nome": "Frank Lloyd Wright",
       "ano": 1867,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Tim Berners-Lee",
       "ano": 1955,
-      "ocupacao": "engenheiro",
       "area": "ciencia"
     },
     {
       "nome": "Robert Schumann",
       "ano": 1810,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -3215,19 +2735,16 @@
     {
       "nome": "Pedro I da Rússia",
       "ano": 1672,
-      "ocupacao": "carpinteiro",
       "area": "outros"
     },
     {
       "nome": "Johnny Depp",
       "ano": 1963,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Natalie Portman",
       "ano": 1981,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -3235,19 +2752,16 @@
     {
       "nome": "Judy Garland",
       "ano": 1922,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Filipe Duque de Edimburgo",
       "ano": 1921,
-      "ocupacao": "oficial militar",
       "area": "outros"
     },
     {
       "nome": "Saul Bellow",
       "ano": 1915,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -3255,19 +2769,16 @@
     {
       "nome": "Yasunari Kawabata",
       "ano": 1899,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Gene Wilder",
       "ano": 1933,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Jacques-Yves Cousteau",
       "ano": 1910,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -3275,19 +2786,16 @@
     {
       "nome": "Anne Frank",
       "ano": 1929,
-      "ocupacao": "diarista",
       "area": "outros"
     },
     {
       "nome": "Jordan Peterson",
       "ano": 1962,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Adriana Lima",
       "ano": 1981,
-      "ocupacao": "modelo",
       "brasil": true,
       "area": "outros"
     }
@@ -3296,19 +2804,16 @@
     {
       "nome": "James Clerk Maxwell",
       "ano": 1831,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "William Butler Yeats",
       "ano": 1865,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Ban Ki-moon",
       "ano": 1944,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -3316,19 +2821,16 @@
     {
       "nome": "Che Guevara",
       "ano": 1928,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Harriet Beecher Stowe",
       "ano": 1811,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Charles Augustin de Coulomb",
       "ano": 1736,
-      "ocupacao": "soldado",
       "area": "outros"
     }
   ],
@@ -3336,19 +2838,16 @@
     {
       "nome": "Edvard Grieg",
       "ano": 1843,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Mohamed Salah",
       "ano": 1992,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Courteney Cox",
       "ano": 1964,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -3356,19 +2855,16 @@
     {
       "nome": "Barbara McClintock",
       "ano": 1902,
-      "ocupacao": "químico",
       "area": "ciencia"
     },
     {
       "nome": "Jürgen Klopp",
       "ano": 1967,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Gerônimo",
       "ano": 1829,
-      "ocupacao": "guerreiro",
       "area": "outros"
     }
   ],
@@ -3376,19 +2872,16 @@
     {
       "nome": "Ígor Stravinski",
       "ano": 1882,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Venus Williams",
       "ano": 1980,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Maurits Cornelis Escher",
       "ano": 1898,
-      "ocupacao": "artista",
       "area": "outros"
     }
   ],
@@ -3396,19 +2889,16 @@
     {
       "nome": "Paul McCartney",
       "ano": 1942,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Jürgen Habermas",
       "ano": 1929,
-      "ocupacao": "filósofo",
       "area": "ciencia"
     },
     {
       "nome": "Roger Ebert",
       "ano": 1942,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -3416,19 +2906,16 @@
     {
       "nome": "Blaise Pascal",
       "ano": 1623,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Aung San Suu Kyi",
       "ano": 1945,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Salman Rushdie",
       "ano": 1947,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -3436,19 +2923,16 @@
     {
       "nome": "Nicole Kidman",
       "ano": 1967,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Jacques Offenbach",
       "ano": 1819,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Frank Lampard",
       "ano": 1978,
-      "ocupacao": "futebolista",
       "area": "esporte"
     }
   ],
@@ -3456,20 +2940,17 @@
     {
       "nome": "Machado de Assis",
       "ano": 1839,
-      "ocupacao": "escritor",
       "brasil": true,
       "area": "literatura"
     },
     {
       "nome": "Jean-Paul Sartre",
       "ano": 1905,
-      "ocupacao": "filosofo",
       "area": "ciencia"
     },
     {
       "nome": "Lana Del Rey",
       "ano": 1985,
-      "ocupacao": "cantora",
       "area": "musica"
     }
   ],
@@ -3477,19 +2958,16 @@
     {
       "nome": "Meryl Streep",
       "ano": 1949,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Erich Maria Remarque",
       "ano": 1898,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Dan Brown",
       "ano": 1964,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -3497,19 +2975,16 @@
     {
       "nome": "Alan Turing",
       "ano": 1912,
-      "ocupacao": "cientista da computacao",
       "area": "ciencia"
     },
     {
       "nome": "Zinedine Zidane",
       "ano": 1972,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Frances McDormand",
       "ano": 1957,
-      "ocupacao": "atriz",
       "area": "cinema-tv"
     }
   ],
@@ -3517,19 +2992,16 @@
     {
       "nome": "Ambrose Bierce",
       "ano": 1842,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Julia Kristeva",
       "ano": 1941,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Juan Manuel Fangio",
       "ano": 1911,
-      "ocupacao": "empreendedor",
       "area": "outros"
     }
   ],
@@ -3537,19 +3009,16 @@
     {
       "nome": "George Orwell",
       "ano": 1903,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Antoni Gaudí",
       "ano": 1852,
-      "ocupacao": "arquiteto",
       "area": "desenho-artes"
     },
     {
       "nome": "George Michael",
       "ano": 1963,
-      "ocupacao": "compositor",
       "area": "musica"
     }
   ],
@@ -3557,19 +3026,16 @@
     {
       "nome": "Ariana Grande",
       "ano": 1993,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Pearl S. Buck",
       "ano": 1892,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Salvador Allende",
       "ano": 1908,
-      "ocupacao": "médico",
       "area": "ciencia"
     }
   ],
@@ -3577,19 +3043,16 @@
     {
       "nome": "Helen Keller",
       "ano": 1880,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Isabelle Adjani",
       "ano": 1955,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Raúl González",
       "ano": 1977,
-      "ocupacao": "futebolista",
       "area": "esporte"
     }
   ],
@@ -3597,19 +3060,16 @@
     {
       "nome": "Jean-Jacques Rousseau",
       "ano": 1712,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Luigi Pirandello",
       "ano": 1867,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Muhammad Yunus",
       "ano": 1940,
-      "ocupacao": "empreendedor",
       "area": "outros"
     }
   ],
@@ -3617,19 +3077,16 @@
     {
       "nome": "Antoine de Saint-Exupéry",
       "ano": 1900,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Giacomo Leopardi",
       "ano": 1798,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Oriana Fallaci",
       "ano": 1929,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -3637,19 +3094,16 @@
     {
       "nome": "Michael Phelps",
       "ano": 1985,
-      "ocupacao": "nadador",
       "area": "esporte"
     },
     {
       "nome": "Martin Weinek",
       "ano": 1964,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Frédéric Bastiat",
       "ano": 1801,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -3657,19 +3111,16 @@
     {
       "nome": "Gottfried Leibniz",
       "ano": 1646,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Diana Princesa de Gales",
       "ano": 1961,
-      "ocupacao": "socialite",
       "area": "outros"
     },
     {
       "nome": "Agnes Monica",
       "ano": 1986,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -3677,19 +3128,16 @@
     {
       "nome": "Hermann Hesse",
       "ano": 1877,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Wisława Szymborska",
       "ano": 1923,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "William Henry Bragg",
       "ano": 1862,
-      "ocupacao": "matemático",
       "area": "ciencia"
     }
   ],
@@ -3697,19 +3145,16 @@
     {
       "nome": "Franz Kafka",
       "ano": 1883,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Tom Cruise",
       "ano": 1962,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Sebastian Vettel",
       "ano": 1987,
-      "ocupacao": "automobilista",
       "area": "outros"
     }
   ],
@@ -3717,19 +3162,16 @@
     {
       "nome": "Giuseppe Garibaldi",
       "ano": 1807,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Nathaniel Hawthorne",
       "ano": 1804,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Gina Lollobrigida",
       "ano": 1927,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -3737,19 +3179,16 @@
     {
       "nome": "Jean Cocteau",
       "ano": 1889,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "P. T. Barnum",
       "ano": 1810,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Hernán Crespo",
       "ano": 1975,
-      "ocupacao": "futebolista",
       "area": "esporte"
     }
   ],
@@ -3757,19 +3196,16 @@
     {
       "nome": "Frida Kahlo",
       "ano": 1907,
-      "ocupacao": "pintora",
       "area": "desenho-artes"
     },
     {
       "nome": "Dalai Lama",
       "ano": 1935,
-      "ocupacao": "lider espiritual",
       "area": "outros"
     },
     {
       "nome": "Sylvester Stallone",
       "ano": 1946,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -3777,19 +3213,16 @@
     {
       "nome": "Gustav Mahler",
       "ano": 1860,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Ringo Starr",
       "ano": 1940,
-      "ocupacao": "baterista",
       "area": "outros"
     },
     {
       "nome": "Robert A. Heinlein",
       "ano": 1907,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -3797,19 +3230,16 @@
     {
       "nome": "Jean de La Fontaine",
       "ano": 1621,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "John Davison Rockefeller",
       "ano": 1839,
-      "ocupacao": "empreendedor",
       "area": "outros"
     },
     {
       "nome": "Pyotr Kapitsa",
       "ano": 1894,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -3817,19 +3247,16 @@
     {
       "nome": "Tom Hanks",
       "ano": 1956,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Courtney Love",
       "ano": 1964,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Amélie Nothomb",
       "ano": 1966,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -3837,19 +3264,16 @@
     {
       "nome": "Nikola Tesla",
       "ano": 1856,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "Marcel Proust",
       "ano": 1871,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Mahathir bin Mohamad",
       "ano": 1925,
-      "ocupacao": "médico",
       "area": "ciencia"
     }
   ],
@@ -3857,19 +3281,16 @@
     {
       "nome": "John Quincy Adams",
       "ano": 1767,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Giorgio Armani",
       "ano": 1934,
-      "ocupacao": "empreendedor",
       "area": "outros"
     },
     {
       "nome": "Aleksandr Prokhorov",
       "ano": 1916,
-      "ocupacao": "físico",
       "area": "ciencia"
     }
   ],
@@ -3877,19 +3298,16 @@
     {
       "nome": "Pablo Neruda",
       "ano": 1904,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Malala Yousafzai",
       "ano": 1997,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Henry David Thoreau",
       "ano": 1817,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -3897,19 +3315,16 @@
     {
       "nome": "Harrison Ford",
       "ano": 1942,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Wole Soyinka",
       "ano": 1934,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Patrick Stewart",
       "ano": 1940,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -3917,19 +3332,16 @@
     {
       "nome": "Ingmar Bergman",
       "ano": 1918,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Isaac Bashevis Singer",
       "ano": 1904,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Gustav Klimt",
       "ano": 1862,
-      "ocupacao": "artista",
       "area": "outros"
     }
   ],
@@ -3937,19 +3349,16 @@
     {
       "nome": "Rembrandt",
       "ano": 1606,
-      "ocupacao": "artista",
       "area": "outros"
     },
     {
       "nome": "Jacques Derrida",
       "ano": 1930,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Walter Benjamin",
       "ano": 1892,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -3957,19 +3366,16 @@
     {
       "nome": "Roald Amundsen",
       "ano": 1872,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Larry Sanger",
       "ano": 1968,
-      "ocupacao": "filósofo",
       "area": "ciencia"
     },
     {
       "nome": "Gareth Bale",
       "ano": 1989,
-      "ocupacao": "futebolista",
       "area": "esporte"
     }
   ],
@@ -3977,19 +3383,16 @@
     {
       "nome": "Donald Sutherland",
       "ano": 1935,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "James Cagney",
       "ano": 1899,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Camila do Reino Unido",
       "ano": 1947,
-      "ocupacao": "secretário executivo",
       "area": "outros"
     }
   ],
@@ -3997,19 +3400,16 @@
     {
       "nome": "Hendrik Lorentz",
       "ano": 1853,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Priyanka Chopra",
       "ano": 1982,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Vin Diesel",
       "ano": 1967,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4017,19 +3417,16 @@
     {
       "nome": "Vladimir Maiakovski",
       "ano": 1893,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Edgar Degas",
       "ano": 1834,
-      "ocupacao": "poeta",
       "area": "literatura"
     },
     {
       "nome": "Brian May",
       "ano": 1947,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4037,20 +3434,17 @@
     {
       "nome": "Gregor Mendel",
       "ano": 1822,
-      "ocupacao": "sacerdote",
       "area": "outros"
     },
     {
       "nome": "Gisele Bündchen",
       "ano": 1980,
-      "ocupacao": "ator",
       "brasil": true,
       "area": "cinema-tv"
     },
     {
       "nome": "Carlos Alazraqui",
       "ano": 1962,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4058,19 +3452,16 @@
     {
       "nome": "Ernest Hemingway",
       "ano": 1899,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Robin Williams",
       "ano": 1951,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Erling Haaland",
       "ano": 2000,
-      "ocupacao": "futebolista",
       "area": "esporte"
     }
   ],
@@ -4078,19 +3469,16 @@
     {
       "nome": "Selena Gomez",
       "ano": 1992,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Gustav Ludwig Hertz",
       "ano": 1887,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Willem Dafoe",
       "ano": 1955,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4098,19 +3486,16 @@
     {
       "nome": "Daniel Radcliffe",
       "ano": 1989,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Philip Seymour Hoffman",
       "ano": 1967,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Raymond Chandler",
       "ano": 1888,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -4118,19 +3503,16 @@
     {
       "nome": "Alexandre Dumas",
       "ano": 1802,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jennifer Lopez",
       "ano": 1969,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Henrik Pontoppidan",
       "ano": 1857,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -4138,19 +3520,16 @@
     {
       "nome": "Rosalind Franklin",
       "ano": 1920,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "Elias Canetti",
       "ano": 1905,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Arthur Balfour",
       "ano": 1848,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -4158,19 +3537,16 @@
     {
       "nome": "George Bernard Shaw",
       "ano": 1856,
-      "ocupacao": "dramaturgo",
       "area": "literatura"
     },
     {
       "nome": "Stanley Kubrick",
       "ano": 1928,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Carl Gustav Jung",
       "ano": 1875,
-      "ocupacao": "pintor",
       "area": "desenho-artes"
     }
   ],
@@ -4178,19 +3554,16 @@
     {
       "nome": "Giosuè Carducci",
       "ano": 1835,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jean Baudrillard",
       "ano": 1929,
-      "ocupacao": "filósofo",
       "area": "ciencia"
     },
     {
       "nome": "Murad IV",
       "ano": 1612,
-      "ocupacao": "poeta",
       "area": "literatura"
     }
   ],
@@ -4198,19 +3571,16 @@
     {
       "nome": "Ludwig Feuerbach",
       "ano": 1804,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jacqueline Kennedy Onassis",
       "ano": 1929,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Robert Hooke",
       "ano": 1635,
-      "ocupacao": "filósofo",
       "area": "ciencia"
     }
   ],
@@ -4218,19 +3588,16 @@
     {
       "nome": "Dag Hammarskjöld",
       "ano": 1905,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Fernando Alonso",
       "ano": 1981,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Alexis de Tocqueville",
       "ano": 1805,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -4238,19 +3605,16 @@
     {
       "nome": "Henry Ford",
       "ano": 1863,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Arnold Schwarzenegger",
       "ano": 1947,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Emily Brontë",
       "ano": 1818,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -4258,19 +3622,16 @@
     {
       "nome": "J. K. Rowling",
       "ano": 1965,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Milton Friedman",
       "ano": 1912,
-      "ocupacao": "economista",
       "area": "outros"
     },
     {
       "nome": "Louis de Funès",
       "ano": 1914,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4278,19 +3639,16 @@
     {
       "nome": "Herman Melville",
       "ano": 1819,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Jean-Baptiste de Lamarck",
       "ano": 1744,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Pierre Bourdieu",
       "ano": 1930,
-      "ocupacao": "filósofo",
       "area": "ciencia"
     }
   ],
@@ -4298,19 +3656,16 @@
     {
       "nome": "Shimon Peres",
       "ano": 1923,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "JD Vance",
       "ano": 1984,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Peter O'Toole",
       "ano": 1932,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4318,19 +3673,16 @@
     {
       "nome": "James Hetfield",
       "ano": 1963,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Evangeline Lilly",
       "ano": 1979,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Martin Sheen",
       "ano": 1940,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4338,19 +3690,16 @@
     {
       "nome": "Louis Armstrong",
       "ano": 1901,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Percy Bysshe Shelley",
       "ano": 1792,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Knut Hamsun",
       "ano": 1859,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -4358,19 +3707,16 @@
     {
       "nome": "Neil Armstrong",
       "ano": 1930,
-      "ocupacao": "astronauta",
       "area": "outros"
     },
     {
       "nome": "Guy de Maupassant",
       "ano": 1850,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Ilya Yefimovich Repin",
       "ano": 1844,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -4378,19 +3724,16 @@
     {
       "nome": "Andy Warhol",
       "ano": 1928,
-      "ocupacao": "artista",
       "area": "outros"
     },
     {
       "nome": "Alexander Fleming",
       "ano": 1881,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Alfred Tennyson",
       "ano": 1809,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -4398,20 +3741,17 @@
     {
       "nome": "Caetano Veloso",
       "ano": 1942,
-      "ocupacao": "cantor",
       "brasil": true,
       "area": "musica"
     },
     {
       "nome": "Charlize Theron",
       "ano": 1975,
-      "ocupacao": "atriz",
       "area": "cinema-tv"
     },
     {
       "nome": "Mata Hari",
       "ano": 1876,
-      "ocupacao": "dancarina",
       "area": "outros"
     }
   ],
@@ -4419,19 +3759,16 @@
     {
       "nome": "Paul Dirac",
       "ano": 1902,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Shmuel Yosef Agnon",
       "ano": 1887,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Emiliano Zapata",
       "ano": 1879,
-      "ocupacao": "agricultor",
       "area": "outros"
     }
   ],
@@ -4439,19 +3776,16 @@
     {
       "nome": "Whitney Houston",
       "ano": 1963,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Jean Piaget",
       "ano": 1896,
-      "ocupacao": "filósofo",
       "area": "ciencia"
     },
     {
       "nome": "Gillian Anderson",
       "ano": 1968,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4459,19 +3793,16 @@
     {
       "nome": "Herbert Hoover",
       "ano": 1874,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Antonio Banderas",
       "ano": 1960,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Camilo Benso conde de Cavour",
       "ano": 1810,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -4479,19 +3810,16 @@
     {
       "nome": "Edgar von Wahl",
       "ano": 1867,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Steve Wozniak",
       "ano": 1950,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Chris Hemsworth",
       "ano": 1983,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4499,19 +3827,16 @@
     {
       "nome": "Erwin Schrödinger",
       "ano": 1887,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Jacinto Benavente",
       "ano": 1866,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Mario Balotelli",
       "ano": 1990,
-      "ocupacao": "futebolista",
       "area": "esporte"
     }
   ],
@@ -4519,19 +3844,16 @@
     {
       "nome": "Alfred Hitchcock",
       "ano": 1899,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Frederick Sanger",
       "ano": 1918,
-      "ocupacao": "químico",
       "area": "ciencia"
     },
     {
       "nome": "Sridevi",
       "ano": 1963,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4539,19 +3861,16 @@
     {
       "nome": "Halle Berry",
       "ano": 1966,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Mila Kunis",
       "ano": 1983,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "John Galsworthy",
       "ano": 1867,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -4559,19 +3878,16 @@
     {
       "nome": "Walter Scott",
       "ano": 1771,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jennifer Lawrence",
       "ano": 1990,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Sri Aurobindo",
       "ano": 1872,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -4579,19 +3895,16 @@
     {
       "nome": "Madonna",
       "ano": 1958,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "James Cameron",
       "ano": 1954,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Charles Bukowski",
       "ano": 1920,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4599,19 +3912,16 @@
     {
       "nome": "Robert De Niro",
       "ano": 1943,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Herta Müller",
       "ano": 1953,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Mae West",
       "ano": 1893,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4619,19 +3929,16 @@
     {
       "nome": "Robert Redford",
       "ano": 1936,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Edward Norton",
       "ano": 1969,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Patrick Swayze",
       "ano": 1952,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4639,19 +3946,16 @@
     {
       "nome": "Bill Clinton",
       "ano": 1946,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Coco Chanel",
       "ano": 1883,
-      "ocupacao": "empreendedor",
       "area": "outros"
     },
     {
       "nome": "John Dryden",
       "ano": 1631,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -4659,19 +3963,16 @@
     {
       "nome": "Benjamin Harrison",
       "ano": 1833,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Demi Lovato",
       "ano": 1992,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Andrew Garfield",
       "ano": 1983,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4679,19 +3980,16 @@
     {
       "nome": "Usain Bolt",
       "ano": 1986,
-      "ocupacao": "atleta",
       "area": "outros"
     },
     {
       "nome": "Robert Lewandowski",
       "ano": 1988,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Sergey Brin",
       "ano": 1973,
-      "ocupacao": "autor",
       "area": "outros"
     }
   ],
@@ -4699,19 +3997,16 @@
     {
       "nome": "Claude Debussy",
       "ano": 1862,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Ray Bradbury",
       "ano": 1920,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jules Michelet",
       "ano": 1798,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -4719,19 +4014,16 @@
     {
       "nome": "Gene Kelly",
       "ano": 1912,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Georges Cuvier",
       "ano": 1769,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Konstantin Novoselov",
       "ano": 1974,
-      "ocupacao": "físico",
       "area": "ciencia"
     }
   ],
@@ -4739,20 +4031,17 @@
     {
       "nome": "Jorge Luis Borges",
       "ano": 1899,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Paulo Coelho",
       "ano": 1947,
-      "ocupacao": "escritor",
       "brasil": true,
       "area": "literatura"
     },
     {
       "nome": "Rupert Grint",
       "ano": 1988,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4760,19 +4049,16 @@
     {
       "nome": "Sean Connery",
       "ano": 1930,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Johann Gottfried von Herder",
       "ano": 1744,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Tim Burton",
       "ano": 1958,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4780,19 +4066,16 @@
     {
       "nome": "Madre Teresa de Calcutá",
       "ano": 1910,
-      "ocupacao": "músico",
       "area": "musica"
     },
     {
       "nome": "Antoine Lavoisier",
       "ano": 1743,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Chris Pine",
       "ano": 1980,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4800,19 +4083,16 @@
     {
       "nome": "Hegel",
       "ano": 1770,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Lyndon B. Johnson",
       "ano": 1908,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Ivan Franko",
       "ano": 1856,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -4820,19 +4100,16 @@
     {
       "nome": "Johann Wolfgang von Goethe",
       "ano": 1749,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jack Black",
       "ano": 1969,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Shania Twain",
       "ano": 1965,
-      "ocupacao": "compositor",
       "area": "musica"
     }
   ],
@@ -4840,19 +4117,16 @@
     {
       "nome": "Michael Jackson",
       "ano": 1958,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "John McCain",
       "ano": 1936,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Maurice Maeterlinck",
       "ano": 1862,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -4860,19 +4134,16 @@
     {
       "nome": "Warren Buffett",
       "ano": 1930,
-      "ocupacao": "empreendedor",
       "area": "outros"
     },
     {
       "nome": "Mary Shelley",
       "ano": 1797,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Cameron Diaz",
       "ano": 1972,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4880,19 +4151,16 @@
     {
       "nome": "Maria Montessori",
       "ano": 1870,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Richard Gere",
       "ano": 1949,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Hermann von Helmholtz",
       "ano": 1821,
-      "ocupacao": "cientista",
       "area": "ciencia"
     }
   ],
@@ -4900,19 +4168,16 @@
     {
       "nome": "Zendaya",
       "ano": 1996,
-      "ocupacao": "cantor",
       "area": "musica"
     },
     {
       "nome": "Annie Ernaux",
       "ano": 1940,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Edgar Rice Burroughs",
       "ano": 1875,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -4920,19 +4185,16 @@
     {
       "nome": "Keanu Reeves",
       "ano": 1964,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Salma Hayek",
       "ano": 1966,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Wilhelm Ostwald",
       "ano": 1853,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -4940,19 +4202,16 @@
     {
       "nome": "Jean Perrin",
       "ano": 1870,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "Carl David Anderson",
       "ano": 1905,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "Charlie Sheen",
       "ano": 1965,
-      "ocupacao": "guionista",
       "area": "cinema-tv"
     }
   ],
@@ -4960,19 +4219,16 @@
     {
       "nome": "François-René de Chateaubriand",
       "ano": 1768,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Anton Bruckner",
       "ano": 1824,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Antonin Artaud",
       "ano": 1896,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -4980,19 +4236,16 @@
     {
       "nome": "Luís XIV de França",
       "ano": 1638,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Freddie Mercury",
       "ano": 1946,
-      "ocupacao": "poeta",
       "area": "literatura"
     },
     {
       "nome": "Caspar David Friedrich",
       "ano": 1774,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -5000,19 +4253,16 @@
     {
       "nome": "John Dalton",
       "ano": 1766,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Jane Addams",
       "ano": 1860,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Idris Elba",
       "ano": 1972,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5020,19 +4270,16 @@
     {
       "nome": "Elizabeth I",
       "ano": 1533,
-      "ocupacao": "monarca",
       "area": "politica"
     },
     {
       "nome": "Buddy Holly",
       "ano": 1936,
-      "ocupacao": "musico",
       "area": "musica"
     },
     {
       "nome": "Gloria Gaynor",
       "ano": 1943,
-      "ocupacao": "cantora",
       "area": "musica"
     }
   ],
@@ -5040,19 +4287,16 @@
     {
       "nome": "John Locke",
       "ano": 1632,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Antonín Dvořák",
       "ano": 1841,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Frédéric Mistral",
       "ano": 1830,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -5060,19 +4304,16 @@
     {
       "nome": "Lila Downs",
       "ano": 1968,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Luka Modrić",
       "ano": 1985,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Adam Sandler",
       "ano": 1966,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5080,19 +4321,16 @@
     {
       "nome": "Jack Ma",
       "ano": 1964,
-      "ocupacao": "empreendedor",
       "area": "outros"
     },
     {
       "nome": "Arthur Holly Compton",
       "ano": 1892,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "Colin Firth",
       "ano": 1960,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5100,19 +4338,16 @@
     {
       "nome": "Sung Jae-ki",
       "ano": 1967,
-      "ocupacao": "empreendedor",
       "area": "outros"
     },
     {
       "nome": "Franz Beckenbauer",
       "ano": 1945,
-      "ocupacao": "músico",
       "area": "musica"
     },
     {
       "nome": "D. H. Lawrence",
       "ano": 1885,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -5120,19 +4355,16 @@
     {
       "nome": "Stanisław Lem",
       "ano": 1921,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Paul Walker",
       "ano": 1973,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Emmy Rossum",
       "ano": 1986,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5140,19 +4372,16 @@
     {
       "nome": "Roald Dahl",
       "ano": 1916,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Thomas Müller",
       "ano": 1989,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Claudette Colbert",
       "ano": 1903,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5160,19 +4389,16 @@
     {
       "nome": "Leão XIV",
       "ano": 1955,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Alexander von Humboldt",
       "ano": 1769,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Amy Winehouse",
       "ano": 1983,
-      "ocupacao": "compositor",
       "area": "musica"
     }
   ],
@@ -5180,19 +4406,16 @@
     {
       "nome": "Agatha Christie",
       "ano": 1890,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "William Howard Taft",
       "ano": 1857,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "François de La Rochefoucauld",
       "ano": 1613,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -5200,19 +4423,16 @@
     {
       "nome": "Lauren Bacall",
       "ano": 1924,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Frans Eemil Sillanpää",
       "ano": 1888,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Albert Szent-Györgyi",
       "ano": 1893,
-      "ocupacao": "médico",
       "area": "ciencia"
     }
   ],
@@ -5220,19 +4440,16 @@
     {
       "nome": "Narendra Modi",
       "ano": 1950,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Bernhard Riemann",
       "ano": 1826,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Anastacia",
       "ano": 1968,
-      "ocupacao": "cantor",
       "area": "musica"
     }
   ],
@@ -5240,19 +4457,16 @@
     {
       "nome": "Anna Netrebko",
       "ano": 1971,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Samuel Johnson",
       "ano": 1709,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Ronaldo Nazário",
       "ano": 1976,
-      "ocupacao": "futebolista",
       "brasil": true,
       "area": "esporte"
     }
@@ -5261,19 +4475,16 @@
     {
       "nome": "William Golding",
       "ano": 1911,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jeremy Irons",
       "ano": 1948,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Masatoshi Koshiba",
       "ano": 1926,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -5281,19 +4492,16 @@
     {
       "nome": "George R. R. Martin",
       "ano": 1948,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Upton Sinclair",
       "ano": 1878,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Chulalongkorn",
       "ano": 1853,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -5301,19 +4509,16 @@
     {
       "nome": "H. G. Wells",
       "ano": 1866,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Kwame Nkrumah",
       "ano": 1909,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Stephen King",
       "ano": 1947,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5321,20 +4526,17 @@
     {
       "nome": "Michael Faraday",
       "ano": 1791,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Thiago Silva",
       "ano": 1984,
-      "ocupacao": "futebolista",
       "brasil": true,
       "area": "esporte"
     },
     {
       "nome": "Saul Perlmutter",
       "ano": 1959,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -5342,19 +4544,16 @@
     {
       "nome": "Bruce Springsteen",
       "ano": 1949,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Ray Charles",
       "ano": 1930,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Jaroslav Seifert",
       "ano": 1901,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -5362,19 +4561,16 @@
     {
       "nome": "F. Scott Fitzgerald",
       "ano": 1896,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Horace Walpole",
       "ano": 1717,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Howard Florey",
       "ano": 1898,
-      "ocupacao": "médico",
       "area": "ciencia"
     }
   ],
@@ -5382,19 +4578,16 @@
     {
       "nome": "William Faulkner",
       "ano": 1897,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Will Smith",
       "ano": 1968,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Lu Xun",
       "ano": 1881,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -5402,19 +4595,16 @@
     {
       "nome": "T. S. Eliot",
       "ano": 1888,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Serena Williams",
       "ano": 1981,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Ivan Pavlov",
       "ano": 1849,
-      "ocupacao": "químico",
       "area": "ciencia"
     }
   ],
@@ -5422,19 +4612,16 @@
     {
       "nome": "Avril Lavigne",
       "ano": 1984,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Gwyneth Paltrow",
       "ano": 1972,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Francesco Totti",
       "ano": 1976,
-      "ocupacao": "futebolista",
       "area": "esporte"
     }
   ],
@@ -5442,19 +4629,16 @@
     {
       "nome": "Georges Clemenceau",
       "ano": 1841,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Marcello Mastroianni",
       "ano": 1924,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Prosper Mérimée",
       "ano": 1803,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -5462,19 +4646,16 @@
     {
       "nome": "Enrico Fermi",
       "ano": 1901,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Michelle Bachelet",
       "ano": 1951,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Ian McShane",
       "ano": 1942,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5482,19 +4663,16 @@
     {
       "nome": "Monica Bellucci",
       "ano": 1964,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Elie Wiesel",
       "ano": 1928,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Truman Capote",
       "ano": 1924,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -5502,19 +4680,16 @@
     {
       "nome": "Jimmy Carter",
       "ano": 1924,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Julie Andrews",
       "ano": 1935,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Paulo I da Rússia",
       "ano": 1754,
-      "ocupacao": "soberano",
       "area": "outros"
     }
   ],
@@ -5522,19 +4697,16 @@
     {
       "nome": "Mahatma Gandhi",
       "ano": 1869,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Graham Greene",
       "ano": 1904,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Sting",
       "ano": 1951,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5542,19 +4714,16 @@
     {
       "nome": "Zlatan Ibrahimović",
       "ano": 1981,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Serguei Iessienin",
       "ano": 1895,
-      "ocupacao": "poeta",
       "area": "literatura"
     },
     {
       "nome": "Louis Aragon",
       "ano": 1897,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -5562,19 +4731,16 @@
     {
       "nome": "Susan Sarandon",
       "ano": 1946,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Buster Keaton",
       "ano": 1895,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Charlton Heston",
       "ano": 1923,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5582,19 +4748,16 @@
     {
       "nome": "Denis Diderot",
       "ano": 1713,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Václav Havel",
       "ano": 1936,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Kate Winslet",
       "ano": 1975,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5602,19 +4765,16 @@
     {
       "nome": "Le Corbusier",
       "ano": 1887,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Thor Heyerdahl",
       "ano": 1914,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Luís Filipe I de França",
       "ano": 1773,
-      "ocupacao": "rei",
       "area": "outros"
     }
   ],
@@ -5622,19 +4782,16 @@
     {
       "nome": "Niels Bohr",
       "ano": 1885,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "Desmond Tutu",
       "ano": 1931,
-      "ocupacao": "arcebispo",
       "area": "outros"
     },
     {
       "nome": "Diego Costa",
       "ano": 1988,
-      "ocupacao": "futebolista",
       "brasil": true,
       "area": "esporte"
     }
@@ -5643,19 +4800,16 @@
     {
       "nome": "Sigourney Weaver",
       "ano": 1949,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Ursula von der Leyen",
       "ano": 1958,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Matt Damon",
       "ano": 1970,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5663,19 +4817,16 @@
     {
       "nome": "John Lennon",
       "ano": 1940,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Max von Laue",
       "ano": 1879,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Léopold Sédar Senghor",
       "ano": 1906,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -5683,19 +4834,16 @@
     {
       "nome": "Giuseppe Verdi",
       "ano": 1813,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Ivo Andrić",
       "ano": 1892,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Harold Pinter",
       "ano": 1930,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5703,19 +4851,16 @@
     {
       "nome": "Eleanor Roosevelt",
       "ano": 1884,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Amitabh Bachchan",
       "ano": 1942,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "François Mauriac",
       "ano": 1885,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -5723,19 +4868,16 @@
     {
       "nome": "Hugh Jackman",
       "ano": 1968,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Eugenio Montale",
       "ano": 1896,
-      "ocupacao": "poeta",
       "area": "literatura"
     },
     {
       "nome": "Pedro I do Brasil",
       "ano": 1798,
-      "ocupacao": "poeta",
       "area": "literatura"
     }
   ],
@@ -5743,19 +4885,16 @@
     {
       "nome": "Alexandria Ocasio-Cortez",
       "ano": 1989,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Jamal Khashoggi",
       "ano": 1958,
-      "ocupacao": "jornalista",
       "area": "literatura"
     },
     {
       "nome": "Sacha Baron Cohen",
       "ano": 1971,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5763,19 +4902,16 @@
     {
       "nome": "Dwight D. Eisenhower",
       "ano": 1890,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Hannah Arendt",
       "ano": 1906,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Mohammad Khatami",
       "ano": 1943,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -5783,19 +4919,16 @@
     {
       "nome": "Friedrich Nietzsche",
       "ano": 1844,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Mikhail Lérmontov",
       "ano": 1814,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Mesut Özil",
       "ano": 1988,
-      "ocupacao": "futebolista",
       "area": "esporte"
     }
   ],
@@ -5803,19 +4936,16 @@
     {
       "nome": "Günter Grass",
       "ano": 1927,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Eugene O'Neill",
       "ano": 1888,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Naomi Ōsaka",
       "ano": 1997,
-      "ocupacao": "tenista",
       "area": "esporte"
     }
   ],
@@ -5823,19 +4953,16 @@
     {
       "nome": "Eminem",
       "ano": 1972,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Papa João Paulo I",
       "ano": 1912,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Arthur Miller",
       "ano": 1915,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -5843,19 +4970,16 @@
     {
       "nome": "Henri Bergson",
       "ano": 1859,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Martina Navrátilová",
       "ano": 1956,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jean-Claude Van Damme",
       "ano": 1960,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5863,19 +4987,16 @@
     {
       "nome": "Miguel Ángel Asturias",
       "ano": 1899,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Subrahmanyan Chandrasekhar",
       "ano": 1910,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "John le Carré",
       "ano": 1931,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5883,19 +5004,16 @@
     {
       "nome": "Kamala Harris",
       "ano": 1964,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Arthur Rimbaud",
       "ano": 1854,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Elfriede Jelinek",
       "ano": 1946,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -5903,19 +5021,16 @@
     {
       "nome": "Alfred Nobel",
       "ano": 1833,
-      "ocupacao": "cientista",
       "area": "ciencia"
     },
     {
       "nome": "Samuel Taylor Coleridge",
       "ano": 1772,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Kim Kardashian",
       "ano": 1980,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5923,19 +5038,16 @@
     {
       "nome": "Doris Lessing",
       "ano": 1919,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Franz Liszt",
       "ano": 1811,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Ivan Bunin",
       "ano": 1870,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -5943,20 +5055,17 @@
     {
       "nome": "Pele",
       "ano": 1940,
-      "ocupacao": "futebolista",
       "brasil": true,
       "area": "esporte"
     },
     {
       "nome": "Ang Lee",
       "ano": 1954,
-      "ocupacao": "cineasta",
       "area": "cinema-tv"
     },
     {
       "nome": "Ryan Reynolds",
       "ano": 1976,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5964,19 +5073,16 @@
     {
       "nome": "Anton van Leeuwenhoek",
       "ano": 1632,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "Wayne Rooney",
       "ano": 1985,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Drake",
       "ano": 1986,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -5984,19 +5090,16 @@
     {
       "nome": "Pablo Picasso",
       "ano": 1881,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Katy Perry",
       "ano": 1984,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Georges Bizet",
       "ano": 1838,
-      "ocupacao": "compositor",
       "area": "musica"
     }
   ],
@@ -6004,19 +5107,16 @@
     {
       "nome": "Bob Hoskins",
       "ano": 1942,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Seth MacFarlane",
       "ano": 1973,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Helmuth von Moltke",
       "ano": 1800,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -6024,19 +5124,16 @@
     {
       "nome": "Theodore Roosevelt",
       "ano": 1858,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "James Cook",
       "ano": 1728,
-      "ocupacao": "explorador",
       "area": "outros"
     },
     {
       "nome": "Sylvia Plath",
       "ano": 1932,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -6044,19 +5141,16 @@
     {
       "nome": "Bill Gates",
       "ano": 1955,
-      "ocupacao": "empreendedor",
       "area": "outros"
     },
     {
       "nome": "Julia Roberts",
       "ano": 1967,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Joaquin Phoenix",
       "ano": 1974,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -6064,19 +5158,16 @@
     {
       "nome": "Ellen Johnson Sirleaf",
       "ano": 1938,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Winona Ryder",
       "ano": 1971,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Edwin van der Sar",
       "ano": 1970,
-      "ocupacao": "futebolista",
       "area": "esporte"
     }
   ],
@@ -6084,19 +5175,16 @@
     {
       "nome": "John Adams",
       "ano": 1735,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Ezra Pound",
       "ano": 1885,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Paul Valéry",
       "ano": 1871,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -6104,19 +5192,16 @@
     {
       "nome": "Katsushika Hokusai",
       "ano": 1760,
-      "ocupacao": "artista",
       "area": "outros"
     },
     {
       "nome": "John Keats",
       "ano": 1795,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Johannes Vermeer",
       "ano": 1632,
-      "ocupacao": "artista",
       "area": "outros"
     }
   ],
@@ -6124,19 +5209,16 @@
     {
       "nome": "Aishwarya Rai",
       "ano": 1973,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Edward Said",
       "ano": 1935,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Alfred Wegener",
       "ano": 1880,
-      "ocupacao": "astrónomo",
       "area": "ciencia"
     }
   ],
@@ -6144,19 +5226,16 @@
     {
       "nome": "Shahrukh Khan",
       "ano": 1965,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Maria Antonieta",
       "ano": 1755,
-      "ocupacao": "aristocrata",
       "area": "outros"
     },
     {
       "nome": "George Boole",
       "ano": 1815,
-      "ocupacao": "matemático",
       "area": "ciencia"
     }
   ],
@@ -6164,19 +5243,16 @@
     {
       "nome": "Kendall Jenner",
       "ano": 1995,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Amartya Sen",
       "ano": 1933,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "André Malraux",
       "ano": 1901,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -6184,19 +5260,16 @@
     {
       "nome": "Laura Bush",
       "ano": 1946,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Matthew McConaughey",
       "ano": 1969,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Luís Figo",
       "ano": 1972,
-      "ocupacao": "futebolista",
       "area": "esporte"
     }
   ],
@@ -6204,19 +5277,16 @@
     {
       "nome": "Vivien Leigh",
       "ano": 1913,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Bryan Adams",
       "ano": 1959,
-      "ocupacao": "cantor",
       "area": "musica"
     },
     {
       "nome": "Vandana Shiva",
       "ano": 1952,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -6224,19 +5294,16 @@
     {
       "nome": "Sally Field",
       "ano": 1946,
-      "ocupacao": "cantor",
       "area": "musica"
     },
     {
       "nome": "Robert Musil",
       "ano": 1880,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Conchita Wurst",
       "ano": 1988,
-      "ocupacao": "cantor",
       "area": "musica"
     }
   ],
@@ -6244,19 +5311,16 @@
     {
       "nome": "Albert Camus",
       "ano": 1913,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Leon Trótski",
       "ano": 1879,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Chandrasekhara Venkata Raman",
       "ano": 1888,
-      "ocupacao": "físico",
       "area": "ciencia"
     }
   ],
@@ -6264,19 +5328,16 @@
     {
       "nome": "Alain Delon",
       "ano": 1935,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Kazuo Ishiguro",
       "ano": 1954,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Bram Stoker",
       "ano": 1847,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -6284,19 +5345,16 @@
     {
       "nome": "Ivan Turgueniev",
       "ano": 1818,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Carl Sagan",
       "ano": 1934,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Muhammad Iqbal",
       "ano": 1877,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -6304,19 +5362,16 @@
     {
       "nome": "Friedrich Schiller",
       "ano": 1759,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Mikhail Kalashnikov",
       "ano": 1919,
-      "ocupacao": "Engenheiro projetista",
       "area": "outros"
     },
     {
       "nome": "Ennio Morricone",
       "ano": 1928,
-      "ocupacao": "compositor",
       "area": "musica"
     }
   ],
@@ -6324,19 +5379,16 @@
     {
       "nome": "Fiódor Dostoiévski",
       "ano": 1821,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Leonardo DiCaprio",
       "ano": 1974,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Kurt Vonnegut",
       "ano": 1922,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -6344,19 +5396,16 @@
     {
       "nome": "Sun Yat-sen",
       "ano": 1866,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Auguste Rodin",
       "ano": 1840,
-      "ocupacao": "artista",
       "area": "outros"
     },
     {
       "nome": "Hassan Rohani",
       "ano": 1948,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -6364,19 +5413,16 @@
     {
       "nome": "Robert Louis Stevenson",
       "ano": 1850,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Whoopi Goldberg",
       "ano": 1955,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Garry Marshall",
       "ano": 1934,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -6384,19 +5430,16 @@
     {
       "nome": "Jawaharlal Nehru",
       "ano": 1889,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Carlos III do Reino Unido",
       "ano": 1948,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Claude Monet",
       "ano": 1840,
-      "ocupacao": "pintor",
       "area": "desenho-artes"
     }
   ],
@@ -6404,19 +5447,16 @@
     {
       "nome": "Gerhart Hauptmann",
       "ano": 1862,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "William Herschel",
       "ano": 1738,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Erwin Rommel",
       "ano": 1891,
-      "ocupacao": "oficial militar",
       "area": "outros"
     }
   ],
@@ -6424,19 +5464,16 @@
     {
       "nome": "José Saramago",
       "ano": 1922,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jean Le Rond d Alembert",
       "ano": 1717,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Chinua Achebe",
       "ano": 1930,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -6444,19 +5481,16 @@
     {
       "nome": "Martin Scorsese",
       "ano": 1942,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Eugene Paul Wigner",
       "ano": 1902,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Rachel McAdams",
       "ano": 1978,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -6464,19 +5498,16 @@
     {
       "nome": "Margaret Atwood",
       "ano": 1939,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Qaboos bin Said Al Said",
       "ano": 1940,
-      "ocupacao": "soberano",
       "area": "outros"
     },
     {
       "nome": "Louis Daguerre",
       "ano": 1787,
-      "ocupacao": "arquiteto",
       "area": "desenho-artes"
     }
   ],
@@ -6484,19 +5515,16 @@
     {
       "nome": "Indira Gandhi",
       "ano": 1917,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "James A. Garfield",
       "ano": 1831,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jodie Foster",
       "ano": 1962,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -6504,19 +5532,16 @@
     {
       "nome": "Joe Biden",
       "ano": 1942,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Selma Lagerlöf",
       "ano": 1858,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Nadine Gordimer",
       "ano": 1923,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -6524,19 +5549,16 @@
     {
       "nome": "Voltaire",
       "ano": 1694,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Papa Bento XV",
       "ano": 1854,
-      "ocupacao": "jurista",
       "area": "outros"
     },
     {
       "nome": "Björk",
       "ano": 1965,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -6544,19 +5566,16 @@
     {
       "nome": "Scarlett Johansson",
       "ano": 1984,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "André Gide",
       "ano": 1869,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "George Eliot",
       "ano": 1819,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -6564,19 +5583,16 @@
     {
       "nome": "Miley",
       "ano": 1992,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Johannes Diderik van der Waals",
       "ano": 1837,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Joan Fuster",
       "ano": 1922,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -6584,19 +5600,16 @@
     {
       "nome": "Baruch Espinoza",
       "ano": 1632,
-      "ocupacao": "filósofo",
       "area": "ciencia"
     },
     {
       "nome": "Dale Carnegie",
       "ano": 1888,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Arundhati Roy",
       "ano": 1961,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -6604,19 +5617,16 @@
     {
       "nome": "Papa João XXIII",
       "ano": 1881,
-      "ocupacao": "papa",
       "area": "outros"
     },
     {
       "nome": "Andrew Carnegie",
       "ano": 1835,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Karl Benz",
       "ano": 1844,
-      "ocupacao": "engenheiro",
       "area": "ciencia"
     }
   ],
@@ -6624,19 +5634,16 @@
     {
       "nome": "Tina Turner",
       "ano": 1939,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Ferdinand de Saussure",
       "ano": 1857,
-      "ocupacao": "linguista",
       "area": "outros"
     },
     {
       "nome": "Eugène Ionesco",
       "ano": 1909,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -6644,19 +5651,16 @@
     {
       "nome": "Bruce Lee",
       "ano": 1940,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Jimi Hendrix",
       "ano": 1942,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Han Kang",
       "ano": 1970,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -6664,19 +5668,16 @@
     {
       "nome": "Friedrich Engels",
       "ano": 1820,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "William Blake",
       "ano": 1757,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Stefan Zweig",
       "ano": 1881,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -6684,19 +5685,16 @@
     {
       "nome": "C. S. Lewis",
       "ano": 1898,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jacques Chirac",
       "ano": 1932,
-      "ocupacao": "politico",
       "area": "politica"
     },
     {
       "nome": "Don Cheadle",
       "ano": 1964,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -6704,19 +5702,16 @@
     {
       "nome": "Mark Twain",
       "ano": 1835,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Jonathan Swift",
       "ano": 1667,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Woody Allen",
       "ano": 1935,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -6724,19 +5719,16 @@
     {
       "nome": "Nikolai Lobachevsky",
       "ano": 1792,
-      "ocupacao": "matemático",
       "area": "ciencia"
     },
     {
       "nome": "Bette Midler",
       "ano": 1945,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Salvatore Schillaci",
       "ano": 1964,
-      "ocupacao": "futebolista",
       "area": "esporte"
     }
   ],
@@ -6744,19 +5736,16 @@
     {
       "nome": "Britney Spears",
       "ano": 1981,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Maria Callas",
       "ano": 1923,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Nelly Furtado",
       "ano": 1978,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -6764,19 +5753,16 @@
     {
       "nome": "Joseph Conrad",
       "ano": 1857,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Julianne Moore",
       "ano": 1960,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Ozzy Osbourne",
       "ano": 1948,
-      "ocupacao": "cantor",
       "area": "musica"
     }
   ],
@@ -6784,19 +5770,16 @@
     {
       "nome": "Rainer Maria Rilke",
       "ano": 1875,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Thomas Carlyle",
       "ano": 1795,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Wassily Kandinsky",
       "ano": 1866,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -6804,19 +5787,16 @@
     {
       "nome": "Walt Disney",
       "ano": 1901,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Martin Van Buren",
       "ano": 1782,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Bhumibol Adulyadej",
       "ano": 1927,
-      "ocupacao": "professor",
       "area": "outros"
     }
   ],
@@ -6824,19 +5804,16 @@
     {
       "nome": "Peter Handke",
       "ano": 1942,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Max Müller",
       "ano": 1823,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Geoffrey Hinton",
       "ano": 1947,
-      "ocupacao": "psicólogo",
       "area": "ciencia"
     }
   ],
@@ -6844,19 +5821,16 @@
     {
       "nome": "Noam Chomsky",
       "ano": 1928,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "John Terry",
       "ano": 1980,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Nicholas Hoult",
       "ano": 1989,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -6864,19 +5838,16 @@
     {
       "nome": "Jim Morrison",
       "ano": 1943,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Bjørnstjerne Bjørnson",
       "ano": 1832,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jean Sibelius",
       "ano": 1865,
-      "ocupacao": "compositor",
       "area": "musica"
     }
   ],
@@ -6884,19 +5855,16 @@
     {
       "nome": "John Milton",
       "ano": 1608,
-      "ocupacao": "poeta",
       "area": "literatura"
     },
     {
       "nome": "Piotr Kropotkin",
       "ano": 1842,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Kirk Douglas",
       "ano": 1916,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -6904,20 +5872,17 @@
     {
       "nome": "Ada Lovelace",
       "ano": 1815,
-      "ocupacao": "matematica",
       "area": "ciencia"
     },
     {
       "nome": "Clarice Lispector",
       "ano": 1920,
-      "ocupacao": "escritora",
       "brasil": true,
       "area": "literatura"
     },
     {
       "nome": "Emily Dickinson",
       "ano": 1830,
-      "ocupacao": "poeta",
       "area": "literatura"
     }
   ],
@@ -6925,19 +5890,16 @@
     {
       "nome": "Naguib Mahfouz",
       "ano": 1911,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Alexander Soljenítsin",
       "ano": 1918,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Hector Berlioz",
       "ano": 1803,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -6945,19 +5907,16 @@
     {
       "nome": "Gustave Flaubert",
       "ano": 1821,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Frank Sinatra",
       "ano": 1915,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Edvard Munch",
       "ano": 1863,
-      "ocupacao": "pintor",
       "area": "desenho-artes"
     }
   ],
@@ -6965,19 +5924,16 @@
     {
       "nome": "Taylor Swift",
       "ano": 1989,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Heinrich Heine",
       "ano": 1797,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Christopher Plummer",
       "ano": 1929,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -6985,19 +5941,16 @@
     {
       "nome": "Vanessa Hudgens",
       "ano": 1988,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Michael Owen",
       "ano": 1979,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Raj Kapoor",
       "ano": 1924,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -7005,19 +5958,16 @@
     {
       "nome": "Ludwik Lejzer Zamenhof",
       "ano": 1859,
-      "ocupacao": "médico",
       "area": "ciencia"
     },
     {
       "nome": "Antoine Henri Becquerel",
       "ano": 1852,
-      "ocupacao": "engenheiro",
       "area": "ciencia"
     },
     {
       "nome": "Gustave Eiffel",
       "ano": 1832,
-      "ocupacao": "arquiteto",
       "area": "desenho-artes"
     }
   ],
@@ -7025,19 +5975,16 @@
     {
       "nome": "Ludwig van Beethoven",
       "ano": 1770,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Jane Austen",
       "ano": 1775,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Arthur C. Clarke",
       "ano": 1917,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -7045,19 +5992,16 @@
     {
       "nome": "Papa Francisco",
       "ano": 1936,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Humphry Davy",
       "ano": 1778,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Milla Jovovich",
       "ano": 1975,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -7065,19 +6009,16 @@
     {
       "nome": "Steven Spielberg",
       "ano": 1946,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Brad Pitt",
       "ano": 1963,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Christina Aguilera",
       "ano": 1980,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -7085,19 +6026,16 @@
     {
       "nome": "Édith Piaf",
       "ano": 1915,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Albert Abraham Michelson",
       "ano": 1852,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "Jake Gyllenhaal",
       "ano": 1980,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -7105,19 +6043,16 @@
     {
       "nome": "Kylian Mbappé",
       "ano": 1998,
-      "ocupacao": "futebolista",
       "area": "esporte"
     },
     {
       "nome": "Abdulrazak Gurnah",
       "ano": 1948,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Ashley Cole",
       "ano": 1980,
-      "ocupacao": "futebolista",
       "area": "esporte"
     }
   ],
@@ -7125,19 +6060,16 @@
     {
       "nome": "Jane Fonda",
       "ano": 1937,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Heinrich Böll",
       "ano": 1917,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Frank Zappa",
       "ano": 1940,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -7145,19 +6077,16 @@
     {
       "nome": "Basshunter",
       "ano": 1984,
-      "ocupacao": "compositor",
       "area": "musica"
     },
     {
       "nome": "Jean Racine",
       "ano": 1639,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Srinivāsa Rāmānujan",
       "ano": 1887,
-      "ocupacao": "matemático",
       "area": "ciencia"
     }
   ],
@@ -7165,19 +6094,16 @@
     {
       "nome": "Helmut Schmidt",
       "ano": 1918,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Juan Ramón Jiménez",
       "ano": 1881,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jean-François Champollion",
       "ano": 1790,
-      "ocupacao": "egiptólogo",
       "area": "outros"
     }
   ],
@@ -7185,19 +6111,16 @@
     {
       "nome": "James Prescott Joule",
       "ano": 1818,
-      "ocupacao": "físico",
       "area": "ciencia"
     },
     {
       "nome": "Atal Bihari Vajpayee",
       "ano": 1924,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Ava Gardner",
       "ano": 1922,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -7205,19 +6128,16 @@
     {
       "nome": "Justin Trudeau",
       "ano": 1971,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Humphrey Bogart",
       "ano": 1899,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Papa Pio VI",
       "ano": 1717,
-      "ocupacao": "sacerdote",
       "area": "outros"
     }
   ],
@@ -7225,19 +6145,16 @@
     {
       "nome": "Charles Babbage",
       "ano": 1791,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Henry Miller",
       "ano": 1891,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jared Leto",
       "ano": 1971,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -7245,19 +6162,16 @@
     {
       "nome": "Louis Pasteur",
       "ano": 1822,
-      "ocupacao": "químico",
       "area": "ciencia"
     },
     {
       "nome": "Marlene Dietrich",
       "ano": 1901,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Salman Khan",
       "ano": 1965,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -7265,19 +6179,16 @@
     {
       "nome": "Woodrow Wilson",
       "ano": 1856,
-      "ocupacao": "professor",
       "area": "outros"
     },
     {
       "nome": "Linus Torvalds",
       "ano": 1969,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "John von Neumann",
       "ano": 1903,
-      "ocupacao": "matemático",
       "area": "ciencia"
     }
   ],
@@ -7285,19 +6196,16 @@
     {
       "nome": "Jon Voight",
       "ano": 1938,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "William Ewart Gladstone",
       "ano": 1809,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "Jude Law",
       "ano": 1972,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     }
   ],
@@ -7305,19 +6213,16 @@
     {
       "nome": "Rudyard Kipling",
       "ano": 1865,
-      "ocupacao": "escritor",
       "area": "literatura"
     },
     {
       "nome": "LeBron James",
       "ano": 1984,
-      "ocupacao": "guionista",
       "area": "cinema-tv"
     },
     {
       "nome": "Tiger Woods",
       "ano": 1975,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ],
@@ -7325,19 +6230,16 @@
     {
       "nome": "Henri Matisse",
       "ano": 1869,
-      "ocupacao": "artista",
       "area": "outros"
     },
     {
       "nome": "Anthony Hopkins",
       "ano": 1937,
-      "ocupacao": "ator",
       "area": "cinema-tv"
     },
     {
       "nome": "Alex Ferguson",
       "ano": 1941,
-      "ocupacao": "escritor",
       "area": "literatura"
     }
   ]
