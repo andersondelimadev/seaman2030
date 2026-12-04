@@ -242,7 +242,7 @@ Código e testes: `tsc` limpo, 436 testes passando; as 20 datas curadas originai
 - Falas e **árvore de falas por dia**; palavras específicas do roteiro (a chegar); tabela de famosos (revisão humana).
 - Provedor de LLM (decidir antes de testar conversa livre) e **como a chave de API fica fora do repositório público** (ver 14.4); texto de consentimento (deve citar a pergunta de gênero obrigatória e o envio do texto ao provedor); contexto das "coisas principais" (quem cura, tamanho, atualização); regra editorial para humor sobre pessoas reais; teto de mensagens por dia; se o limite de 10 palavras/120 caracteres vale na conversa livre.
 - Morte/abandono: a descrição do bicho morto deve dizer a causa (sede/fome) ou ficar calada? O que um save novo mantém (consentimento, apelido)? O Tailson comenta a morte? Como o jogador pede para recomeçar?
-- ADR-0028: interpretações listadas em 13.4 e "texto exato das falas".
+- ADR-0028: interpretações listadas em 13.4 e "texto exato das falas"; **pressuposto da frase de abertura** ("isso já era para estar estabelecido" pressupõe uma resposta anterior; no primeiro acesso do Dia 2 ninguém respondeu nada: o que o jogo considera "estabelecido" e quando?).
 - Evolução: suposições da seção 12 (faixas 7 e 14, só o interlocutor amadurece, "1 dia").
 
 ## 14. Ambiente local: como o Claude Code trabalha neste repositório
