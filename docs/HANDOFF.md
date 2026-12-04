@@ -223,6 +223,7 @@ A fila completa e o status de cada tarefa estão na **seção 13.5**. Ordem suge
 |---|---|---|
 | **T26.5** | Correção dos dados de famosos (filtro vazando, datas duplicadas, ocupação/área, acentos) | Especificação em `docs/tarefas/t26-5-correcoes-famosos.md`. **Ainda não enviada ao Antigravity.** |
 | Spike de render (T0h, T0h.1) | Branch `ag/spike-render`; ADR-0030 e `docs/tarefas/fatia-0h-spike-render.md` na branch `claude/seaman2030-orientation-5049fd` | **Descartável por ora (decisão do dono).** T0h.2 (absorvido que volta, ocioso, 2 sobreviventes) não enviada; nada na `main` |
+| Auditoria SOLID/GRASP | Leitura de `web/src/` (só relatório, sem alterar código) com achados priorizados; refatorar só com oráculo de caracterização e mutação | **DECIDIDO (dono, 2026-12-03): fazer DEPOIS do Next.js.** Não pedir refatoração genérica "para SOLID" ao Antigravity |
 | T24.0n | Docs: falas "saia daqui / vamos falar amanhã / deixe para um outro momento" no ADR-0028; decisão "só aguenta a repetição" no ADR-0027 | Prompt dado ao Antigravity; **nenhum relatório visto**; o ADR-0028 ainda não tem essas falas |
 | T24.3.1 | Testes de `colonia.ts` que matem 3 mutantes: atraso aleatório da presença, eclosão uma ninhada por vez, ordem de empate postura > eclosão > absorção | Prompt dado; **sem relatório** |
 | Estado final de morte | Trocar `reiniciarPorExtincao` (hoje cria um ovo novo quando 0 vivos e 0 ovos, o que **contradiz** a decisão de abandono) por estado "morto" final com reinício só a pedido do jogador | **Não enviar até o dono pedir** |
