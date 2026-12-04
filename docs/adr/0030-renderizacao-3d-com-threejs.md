@@ -58,6 +58,7 @@ O dono decidiu que o visual passa a ser 3D. Falta decidir o que "3D" obriga em a
 - O spike adiciona `three` (produção) e `esbuild` (devDependency) em `web/package.json`, só na branch `ag/spike-render`. Se o código for descartado, as duas saem junto; não fazem parte do projeto até uma decisão nova.
 
 ## Pendências
+- **Modelagem T0i (branch `ag/modelagem-dogman`, 2026-12-03): encerrada aqui por decisão do dono ("Parar aqui"), como protótipo descartável.** Defeitos conhecidos, não corrigidos: (1) o Dogman da direita aparece cortado pela borda do palco no `quase-adulto`; (2) o ovo não tem a rachadura do desenho original (só uma sobrancelha borrada); (3) o rosto parece um adesivo ligeiramente destacado do pelo e a barriga tem transições manchadas; (4) números soltos em `rosto.ts` (0,35, 0,45, 0,85, 512 e outros) contra a regra de configuração (ADR-0024); (5) mutantes sobreviventes: máscara oval sempre ativa e ovo com dois olhos (testáveis), mais contorno para dentro, `outputColorSpace`, `colorSpace` da textura e espessura zero do contorno (só detectáveis a olho, sem teste de fumaça de WebGL).
 - Aprovação do dono para S1 a S7.
 - Respostas às perguntas em aberto, em especial plataforma, orçamento de desempenho e rosto humano, antes de qualquer arte além do spike.
 - Spike de validação: `docs/tarefas/fatia-0h-spike-render.md`.
