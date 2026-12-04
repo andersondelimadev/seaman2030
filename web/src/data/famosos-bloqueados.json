@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "qid": "Q43067",
+    "nome": "Heinrich Himmler",
+    "motivo": "Bloqueio explicito do dono (T26.5): lider da SS e arquiteto do Holocausto"
+  },
+  {
+    "qid": "Q1317",
+    "nome": "Osama bin Laden",
+    "motivo": "Bloqueio explicito do dono (T26.5): fundador da al-Qaeda"
+  }
+]

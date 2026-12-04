@@ -18,10 +18,14 @@ import famososJson from "../src/data/famosos.json";
 const require = createRequire(import.meta.url);
 const {
   EXCLUIR_AREAS,
+  PALAVRAS_BLOQUEADAS_CARGO_OCUPACAO,
+  QIDS_PARTIDOS_ORG_BLOQUEADOS,
   avaliarFamoso,
   selecionarFamosos,
 } = require("../tools/lib/filtro-famosos.cjs") as {
   EXCLUIR_AREAS: readonly string[];
+  PALAVRAS_BLOQUEADAS_CARGO_OCUPACAO: readonly string[];
+  QIDS_PARTIDOS_ORG_BLOQUEADOS: ReadonlySet<string>;
   avaliarFamoso: (
     c: Record<string, unknown>,
     b: readonly { qid?: string; nome?: string; motivo?: string }[],
@@ -480,14 +484,92 @@ describe("filtro de figuras nao controversas (offline com fixtures, ADR-0029)", 
     expect(r14.excluidos).toHaveLength(14);
   });
 
-  it("dados reais: nenhum registro de famosos.json casa com famosos-bloqueados.json e nenhum gerado tem area excluida", () => {
+  it("rejeita por palavras-chave (EN/PT), P1595 (acusacao) e P102/P463 (partido/org nazista ou fascista)", () => {
+    expect(PALAVRAS_BLOQUEADAS_CARGO_OCUPACAO.length).toBeGreaterThanOrEqual(14);
+    expect(QIDS_PARTIDOS_ORG_BLOQUEADOS.has("Q7320")).toBe(true); // Nazi Party
+
+    // Palavra-chave em QID fora do mapa fechado
+    const porPalavraEn = {
+      ...limpo(20),
+      ocupacoesQids: ["Q9990001"],
+      ocupacoesRotulos: ["Holocaust perpetrator"],
+    };
+    expect(avaliarFamoso(porPalavraEn, []).aceito).toBe(false);
+
+    const porPalavraPtCargo = {
+      ...limpo(21),
+      cargosQids: ["Q9990002"],
+      cargosRotulos: ["Criminoso de Guerra"],
+    };
+    expect(avaliarFamoso(porPalavraPtCargo, []).aceito).toBe(false);
+
+    // P1595 (acusacao formal)
+    const acusado = { ...limpo(22), acusacoes: ["Q179871"] };
+    expect(avaliarFamoso(acusado, [])).toEqual({ aceito: false, motivo: "acusacao-P1595" });
+
+    // P102 / P463 em partido nazista/fascista
+    const filiadoQid = { ...limpo(23), partidosOrgsQids: ["Q7320"], partidosOrgsRotulos: ["Nazi Party"] };
+    expect(avaliarFamoso(filiadoQid, [])).toEqual({ aceito: false, motivo: "partido-ou-org-bloqueada" });
+
+    const filiadoRotulo = {
+      ...limpo(24),
+      partidosOrgsQids: ["Q9990003"],
+      partidosOrgsRotulos: ["Partido Fascista Local"],
+    };
+    expect(avaliarFamoso(filiadoRotulo, [])).toEqual({ aceito: false, motivo: "partido-ou-org-bloqueada" });
+  });
+
+  it("regressao com fixtures reais (cache detalhes-v2): Himmler e bin Laden rejeitados SEM lista do dono", () => {
+    // Extraido de web/tools/.cache-famosos/detalhes-v2-3600.json (Q43067)
+    const himmlerReal = {
+      qid: "Q43067",
+      nome: "Heinrich Himmler",
+      ano: 1900,
+      ocupacao: "Holocaust perpetrator",
+      area: "outros",
+      ocupacoesQids: ["Q134499738"],
+      ocupacoesRotulos: ["Holocaust perpetrator"],
+      cargosQids: ["Q162312", "Q707492", "Q1068918", "Q2855502", "Q17850767", "Q17856046", "Q56598597", "Q104165710"],
+      cargosRotulos: [],
+      condenacoes: [],
+      acusacoes: [],
+      partidosOrgsQids: [],
+      partidosOrgsRotulos: [],
+    };
+    expect(avaliarFamoso(himmlerReal, []).aceito).toBe(false);
+
+    // Extraido de web/tools/.cache-famosos/detalhes-v2-500.json (Q1317)
+    const binLadenReal = {
+      qid: "Q1317",
+      nome: "Osama bin Laden",
+      ano: 1957,
+      ocupacao: "empresario",
+      area: "outros",
+      ocupacoesQids: ["Q43845", "Q12414919", "Q13582652", "Q21512362", "Q63755054"],
+      ocupacoesRotulos: ["businessperson", "empresário", "terrorist", "terrorista", "civil engineer", "jihadist", "building contractor"],
+      cargosQids: ["Q56543065"],
+      cargosRotulos: [],
+      condenacoes: [],
+      acusacoes: [],
+      partidosOrgsQids: [],
+      partidosOrgsRotulos: [],
+    };
+    expect(avaliarFamoso(binLadenReal, []).aceito).toBe(false);
+  });
+
+  it("dados reais: lista de bloqueados nao e vazia (>= 2) e nenhum registro de famosos.json casa com ela", () => {
+    const listaBloq = bloqueadosJson as { qid?: string; nome?: string }[];
+    expect(listaBloq.length).toBeGreaterThanOrEqual(2);
+    expect(listaBloq.some((b) => b.qid === "Q43067")).toBe(true);
+    expect(listaBloq.some((b) => b.qid === "Q1317")).toBe(true);
+
     const CURADAS = new Set([
       "01-01", "01-08", "01-15", "02-11", "02-12", "02-29", "03-12", "03-14",
       "03-15", "04-15", "04-19", "05-10", "06-21", "06-23", "07-06", "08-07",
       "09-07", "10-23", "11-29", "12-10",
     ]);
     const nomesBloq = new Set(
-      (bloqueadosJson as { nome?: string }[])
+      listaBloq
         .map((b) => (b.nome ?? "").trim().toLowerCase())
         .filter(Boolean),
     );
