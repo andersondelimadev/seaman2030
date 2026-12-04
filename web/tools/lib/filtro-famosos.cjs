@@ -4,6 +4,30 @@
 const EXCLUIR_AREAS = ["politica"];
 const CANDIDATOS_POR_DATA = 15;
 
+const AREAS_PERMITIDAS = new Set([
+  "musica",
+  "cinema-tv",
+  "desenho-artes",
+  "culinaria",
+  "esporte",
+  "ciencia",
+  "literatura",
+  "politica",
+  "outros",
+]);
+
+const NOMES_BLOQUEADOS_FIXOS = new Set([
+  "adolf hitler",
+  "joseph stalin",
+  "iosif stalin",
+  "benito mussolini",
+  "pol pot",
+  "heinrich himmler",
+  "joseph goebbels",
+  "osama bin laden",
+  "gurbanguly berdimuhamedow",
+]);
+
 // Mapa fixo de QIDs de ocupacao (P106) ou cargo (P39) bloqueados (ADR-0029),
 // todos verificados ao vivo na Wikidata (2026-12-04):
 const QIDS_BLOQUEADOS_CARGO_OCUPACAO = new Set([
@@ -156,7 +180,39 @@ function selecionarFamosos(candidatos, bloqueados, limite = 3, excluirAreas = EX
   return { aceitos, excluidos };
 }
 
+function validarRegistroFinal(chave, p, bloqueados) {
+  const erros = [];
+  if (!AREAS_PERMITIDAS.has(p.area)) {
+    erros.push(`area-invalida:${chave}:${p.nome}:${p.area}`);
+  }
+  if (estaBloqueadoPeloDono(p, bloqueados)) {
+    erros.push(`bloqueado:${chave}:${p.nome}`);
+  }
+  if (NOMES_BLOQUEADOS_FIXOS.has(normalizarTexto(p.nome))) {
+    erros.push(`ditador-fixo:${chave}:${p.nome}`);
+  }
+  const palavra = buscarPalavraBloqueada({
+    ocupacoesRotulos: [p.ocupacao, p.nome].filter(Boolean),
+    cargosRotulos: [],
+  });
+  if (palavra) {
+    erros.push(`palavra-chave:${chave}:${p.nome}:${palavra}`);
+  }
+  return erros;
+}
+
+function validarTabelaFamososFinal(tabela, bloqueados) {
+  const erros = [];
+  for (const [chave, lista] of Object.entries(tabela || {})) {
+    for (const p of lista || []) {
+      erros.push(...validarRegistroFinal(chave, p, bloqueados));
+    }
+  }
+  return erros;
+}
+
 module.exports = {
+  AREAS_PERMITIDAS,
   CANDIDATOS_POR_DATA,
   EXCLUIR_AREAS,
   PALAVRAS_BLOQUEADAS_CARGO_OCUPACAO,
@@ -164,4 +220,5 @@ module.exports = {
   QIDS_PARTIDOS_ORG_BLOQUEADOS,
   avaliarFamoso,
   selecionarFamosos,
+  validarTabelaFamososFinal,
 };
