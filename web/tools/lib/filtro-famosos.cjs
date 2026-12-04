@@ -81,6 +81,11 @@ function temCargoOuOcupacaoBloqueada(candidato) {
   return todosQids.some((qid) => QIDS_BLOQUEADOS_CARGO_OCUPACAO.has(qid));
 }
 
+function palavraCombina(rotulo, palavra) {
+  if (palavra === "nazi") return /(?:^|[^a-z])(?:neo-?)?nazi(?!onal)/.test(rotulo);
+  return rotulo.includes(palavra);
+}
+
 function buscarPalavraBloqueada(candidato) {
   const rotulos = [
     ...(candidato.ocupacoesRotulos || []),
@@ -88,7 +93,7 @@ function buscarPalavraBloqueada(candidato) {
   ].map(normalizarTexto);
   for (const rotulo of rotulos) {
     if (!rotulo) continue;
-    const achada = PALAVRAS_BLOQUEADAS_CARGO_OCUPACAO.find((p) => rotulo.includes(p));
+    const achada = PALAVRAS_BLOQUEADAS_CARGO_OCUPACAO.find((p) => palavraCombina(rotulo, p));
     if (achada) return achada;
   }
   return null;
@@ -99,7 +104,7 @@ function temPartidoOuOrgBloqueada(candidato) {
   if (qids.some((qid) => QIDS_PARTIDOS_ORG_BLOQUEADOS.has(qid))) return true;
   const rotulos = (candidato.partidosOrgsRotulos || []).map(normalizarTexto);
   return rotulos.some(
-    (r) => r.includes("nazi") || r.includes("fascis") || r.includes("al-qaeda"),
+    (r) => palavraCombina(r, "nazi") || r.includes("fascis") || r.includes("al-qaeda"),
   );
 }
 

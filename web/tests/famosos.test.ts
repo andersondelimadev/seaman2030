@@ -537,6 +537,14 @@ describe("filtro de figuras nao controversas (offline com fixtures, ADR-0029)", 
       partidosOrgsRotulos: ["Partido Fascista Local"],
     };
     expect(avaliarFamoso(filiadoRotulo, [])).toEqual({ aceito: false, motivo: "partido-ou-org-bloqueada" });
+
+    // "Accademia Nazionale dei Lincei" nao deve dar falso positivo em "nazi"
+    const lincei = {
+      ...limpo(25),
+      partidosOrgsQids: ["Q338432"],
+      partidosOrgsRotulos: ["Accademia Nazionale dei Lincei"],
+    };
+    expect(avaliarFamoso(lincei, [])).toEqual({ aceito: true });
   });
 
   it("regressao com fixtures reais (cache detalhes-v2): Himmler e bin Laden rejeitados SEM lista do dono", () => {

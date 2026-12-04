@@ -351,7 +351,7 @@ SELECT ?item ?tipo ?val ?lblPt ?lblEn WHERE {
   return detalhes;
 }
 
-function areaDominante(lista) {
+function areaDominante(lista, minimo = MINIMO_AREA) {
   const cont = new Map();
   for (const p of lista) {
     const area = p.area || "outros";
@@ -370,7 +370,7 @@ function areaDominante(lista) {
       empate = true;
     }
   }
-  if (empate || max < MINIMO_AREA) return null;
+  if (empate || max < minimo) return null;
   return melhor;
 }
 
@@ -384,13 +384,23 @@ function normalizarCurada(lista) {
   }));
 }
 
-function gerarRelatorio(tabela, excluidosTodos, curadasRejeitadas, divergencias) {
+const DIST_ANTES = new Map([
+  ["cinema-tv", 363],
+  ["literatura", 241],
+  ["ciencia", 215],
+  ["musica", 117],
+  ["outros", 57],
+  ["esporte", 54],
+  ["desenho-artes", 45],
+  ["politica", 5],
+  ["culinaria", 1],
+]);
+
+function resumirTabela(tabela) {
   const chaves = Object.keys(tabela).sort();
-  let totalPessoas = 0;
-  let brasileiros = 0;
-  const menosDe3 = [];
+  let totalPessoas = 0, brasileiros = 0;
+  const menosDe3 = [], dominantes2 = [], dominantes3 = [];
   const porArea = new Map();
-  const dominantes = [];
 
   for (const ch of chaves) {
     const lista = tabela[ch];
@@ -401,28 +411,51 @@ function gerarRelatorio(tabela, excluidosTodos, curadasRejeitadas, divergencias)
       const a = p.area || "outros";
       porArea.set(a, (porArea.get(a) || 0) + 1);
     }
-    const dom = areaDominante(lista);
-    if (dom) dominantes.push(`${ch} -> ${dom}`);
+    const dom2 = areaDominante(lista, 2);
+    if (dom2) dominantes2.push(`${ch} -> ${dom2}`);
+    const dom3 = areaDominante(lista, 3);
+    if (dom3) dominantes3.push(`${ch} -> ${dom3}`);
   }
+  return { chaves, totalPessoas, brasileiros, menosDe3, porArea, dominantes2, dominantes3 };
+}
+
+function formatarPessoaLinha(ch, p, outrasPorPessoa) {
+  const outras = outrasPorPessoa?.get(`${ch}|${p.nome}`) || [];
+  const textoOutras = outras.length > 0 ? outras.join(", ") : "-";
+  return `${p.nome} (${p.ano}, escolhida: ${p.ocupacao}, outras: [${textoOutras}], ${p.area}${p.brasil ? ", BR" : ""})`;
+}
+
+function gerarRelatorio(tabela, excluidosTodos, curadasRejeitadas, divergencias, outrasPorPessoa) {
+  const r = resumirTabela(tabela);
+  const todasAreas = [...new Set([...DIST_ANTES.keys(), ...r.porArea.keys()])];
+  todasAreas.sort((a, b) => (r.porArea.get(b) || 0) - (r.porArea.get(a) || 0));
 
   return [
-    "# Revisao da tabela de famosos (366 datas, com filtro de controversia)",
+    "# Revisao da tabela de famosos (366 datas, T26.5)",
     "",
-    `- **Total de datas:** ${chaves.length}`,
-    `- **Total de pessoas:** ${totalPessoas}`,
+    `- **Total de datas:** ${r.chaves.length}`,
+    `- **Total de pessoas:** ${r.totalPessoas}`,
     `- **Datas curadas preservadas:** ${CURADAS_CHAVES.size}`,
-    `- **Brasileiros (\`brasil: true\`):** ${brasileiros}`,
-    `- **Datas com menos de 3 pessoas apos filtro:** ${menosDe3.length} (${menosDe3.length > 0 ? menosDe3.join(", ") : "nenhuma"})`,
-    `- **Datas com area dominante (>= ${MINIMO_AREA}):** ${dominantes.length}`,
+    `- **Brasileiros (\`brasil: true\`):** ${r.brasileiros}`,
+    `- **Datas com menos de 3 pessoas apos filtro:** ${r.menosDe3.length} (${r.menosDe3.length > 0 ? r.menosDe3.join(", ") : "nenhuma"})`,
+    `- **Datas com area dominante (\`MINIMO_AREA = 2\`, atual em \`config.ts\`):** ${r.dominantes2.length} (antes: 195)`,
+    `- **Datas com area dominante (\`MINIMO_AREA = 3\`):** ${r.dominantes3.length} (antes: 25)`,
     `- **Total de candidatos excluidos pelo filtro:** ${excluidosTodos.length}`,
     "",
-    "## Distribuicao por area",
+    "## Distribuicao por area (ANTES x DEPOIS)",
     "",
-    "| Area | Quantidade |",
-    "|---|---|",
-    ...[...porArea.entries()].sort((a, b) => b[1] - a[1]).map(([a, n]) => `| ${a} | ${n} |`),
+    "| Area | Antes (7356da3) | Depois (T26.5) | Diferenca |",
+    "|---|---|---|---|",
+    ...todasAreas.map((a) => {
+      const ant = DIST_ANTES.get(a) || 0;
+      const dep = r.porArea.get(a) || 0;
+      const diff = dep - ant;
+      return `| ${a} | ${ant} | ${dep} | ${diff >= 0 ? "+" + diff : diff} |`;
+    }),
     "",
-    "## Entradas curadas que seriam rejeitadas pelo filtro (nao alteradas; decisao do dono)",
+    "## Entradas curadas de politica (5 curadas; nao alteradas; decisao do dono)",
+    "",
+    "Observacao: **Getulio Vargas** e **Jacques Chirac** nao foram reconhecidos por `condenacao-P1399` nem por `cargo-ou-ocupacao-bloqueada` porque entradas curadas sao avaliadas offline sem consultar QID/P1399/P106 completos na Wikidata; caem no filtro apenas por `area-excluida` (`politica`).",
     "",
     "| Data | Nome | Area | Motivo |",
     "|---|---|---|---|",
@@ -436,22 +469,20 @@ function gerarRelatorio(tabela, excluidosTodos, curadasRejeitadas, divergencias)
     "|---|---|---|---|",
     ...excluidosTodos.map((e) => `| ${e.data} | ${e.nome} | ${e.qid} | ${e.motivo} |`),
     "",
-    "## Datas com area dominante",
+    "## Datas com area dominante (MINIMO_AREA = 2)",
     "",
-    ...dominantes.map((d) => `- ${d}`),
+    ...r.dominantes2.map((d) => `- ${d}`),
     "",
     "## Divergencias nas 20 datas curadas (nao alteradas)",
     "",
     ...(divergencias.length > 0 ? divergencias.map((d) => `- ${d}`) : ["- Nenhuma."]),
     "",
-    "## Tabela completa para conferencia",
+    "## Tabela completa para conferencia (ocupacao escolhida e outras ocupacoes)",
     "",
-    "| Data | Pessoas (nome / ano / ocupacao / area) |",
+    "| Data | Pessoas (nome / ano / escolhida / outras / area) |",
     "|---|---|",
-    ...chaves.map((ch) => {
-      const desc = tabela[ch]
-        .map((p) => `${p.nome} (${p.ano}, ${p.ocupacao}, ${p.area}${p.brasil ? ", BR" : ""})`)
-        .join("; ");
+    ...r.chaves.map((ch) => {
+      const desc = tabela[ch].map((p) => formatarPessoaLinha(ch, p, outrasPorPessoa)).join("; ");
       return `| ${ch} | ${desc} |`;
     }),
     "",
