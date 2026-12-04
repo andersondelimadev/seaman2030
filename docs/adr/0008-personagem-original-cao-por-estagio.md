@@ -25,3 +25,6 @@ O MVP precisa mostrar o bicho. O dono pediu "um cão com rosto de humano no esti
 ## Pendências
 - Revisão visual pelo dono.
 - Nome de trabalho do projeto.
+
+## Referências
+- ADR-0030 (2026-12-03): o dono decidiu que o visual passa a ser 3D com three.js. A alternativa "3D (fora do MVP)" listada acima como descartada deixa de valer para o **visual**; o personagem, a interpretação de "estilo de Seaman" (tom cômico e perturbador, nunca cópia) e as chaves de estágio continuam como aqui. A modelagem 3D do Dogman está especificada em `docs/tarefas/t0i-modelagem-dogman.md`.
