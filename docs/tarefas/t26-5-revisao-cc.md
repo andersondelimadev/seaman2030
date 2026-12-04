@@ -23,7 +23,9 @@ Dalí=ator; Nadal=modelo; Michael Schumacher=piloto de mota; Luis Suárez (1987)
 Não fundir. Corrigir: (a) bloquear a lista acima conforme decisão do dono; (b) teste que valide o domínio de `area` e a tabela final contra o filtro; (c) ocupação: usar curadoria ou desistir de ocupação por Wikidata e derivar só `area` mais curadoria manual; (d) normalizar acentos.
 
 ## DECIDIDO (dono, 2026-12-04)
-Bloquear os **10 de risco alto**: Andrew Tate, Mao Tsé-Tung, Muammar al-Gaddafi, Ruhollah Khomeini, Robert Mugabe, Aleksandr Lukashenko, Gurbanguly Berdimuhamedow, Qassem Soleimani, Leni Riefenstahl, Mia Khalifa. **EM ABERTO:** colaboração com nazismo/fascismo (Céline, Hamsun, Pound, Jünger, Rommel); polêmicos e políticos vivos; o que fazer com a ocupação (curar à mão, derivar só a `area`, ou falar sem ocupação); acentos.
+Bloquear os **10 de risco alto**: Andrew Tate, Mao Tsé-Tung, Muammar al-Gaddafi, Ruhollah Khomeini, Robert Mugabe, Aleksandr Lukashenko, Gurbanguly Berdimuhamedow, Qassem Soleimani, Leni Riefenstahl, Mia Khalifa. - **Ocupação (dono, 2026-12-04): "só a `area`".** O campo `ocupacao` sai da tabela e do tipo; o bicho passa a falar só a área (por exemplo "do cinema"). Isso muda as 6 falas de `web/src/brain/scenes/falas-famosos.ts` (que hoje usam `${p.ocupacao}`) e o ADR-0029. Ganhamos: some a fonte do erro (Dalí=ator etc.) e a curadoria; pagamos: a fala fica menos específica ("Dalí, do desenho/artes" em vez de "pintor") e `outros` precisa de uma expressão neutra.
+
+**EM ABERTO:** colaboração com nazismo/fascismo (Céline, Hamsun, Pound, Jünger, Rommel); polêmicos e políticos vivos; qualidade da própria `area` (ex.: `outros` 149, escritor derivado errado vira `literatura` para quem não é); acentos deixam de importar (sem ocupação).
 
 ## Prompt para o Antigravity (T26.5.1; enviar só com o OK do dono)
 ```text
@@ -37,5 +39,7 @@ C) Regere famosos.json e famosos-revisao.md. Cada data continua com 1 a 3 pessoa
 D) Mutação manual em cópia (git worktree add ../rev HEAD), md5 conferido: Hitler e Stalin trocados por outro nome (devem morrer agora), cada um dos 10 do dono de volta, area inválida, remover um QID da lista.
 E) Saída REAL de npm test, npm run typecheck e node tools/complexidade.cjs; sobreviventes e se são equivalentes.
 
-NÃO FAÇA: mexer em ocupação, acentos ou nas outras listas de risco (decisão do dono em aberto); código além disto. Se algo contradisser um ADR ou ficar ambíguo, PARE e pergunte.
+F) Ocupação sai (decisão do dono: "só a area"): remova `ocupacao` de web/src/domain/famosos.ts, de famosos.json (inclusive as 20 curadas: ficam nome, ano e area) e dos scripts. Crie uma tabela configurável area -> expressão (ex.: cinema-tv -> "do cinema ou da TV", musica -> "da música"; `outros` -> expressão neutra como "figura conhecida"), validada (ADR-0024; nenhuma área sem expressão, teste de cobertura). Reescreva as 6 falas de falas-famosos.ts para usar a expressão em vez de `${p.ocupacao}`; testes de Guard e de integração continuam verdes e o teste-armadilha do Brain (nunca recebe nome nem data) continua. Mutante: expressão vazia ou área sem expressão deve falhar. Atualize o ADR-0029 (Referências/Decisões) e o relatório.
+
+NÃO FAÇA: mexer nas outras listas de risco (decisão do dono em aberto); código além disto. Se algo contradisser um ADR ou ficar ambíguo, PARE e pergunte.
 ```
