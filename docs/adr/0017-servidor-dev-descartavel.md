@@ -38,3 +38,6 @@ Regras preservadas:
 - **Fronteiras:** `dev/` é a raiz de composição descartável; pode importar `domain/`, `brain/`, `chat/` e `data/`, mas nenhum módulo abaixo importa `dev/`.
 - **Conascência aceita:** nome/formato das rotas HTTP (`/abertura`, `/turn`, `/reset`) entre `server.ts` e `index.html` (conascência de nome e algoritmo; distância curta dentro de `web/src/dev/`, aceita por ser protótipo descartável).
 - **Conascência removida:** avanço condicional do roteiro (`avancarCondicionais`) movido para `proximaCena` em `domain/scene.ts`; tabela de famosos injetada pelo `server.ts` em vez de importada em `chat/`.
+
+## Referências
+- ADR-0030 (2026-12-03): o visual passa a ser 3D com three.js. O spike de render (`docs/tarefas/fatia-0h-spike-render.md`) roda neste servidor dev; nada do que este ADR decide muda.
