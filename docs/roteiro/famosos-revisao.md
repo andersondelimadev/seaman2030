@@ -1,27 +1,27 @@
-# Revisao da tabela de famosos (366 datas, T26.5)
+# Revisao da tabela de famosos (366 datas, T26.5.2)
 
 - **Total de datas:** 366
 - **Total de pessoas:** 1098
 - **Datas curadas preservadas:** 20
 - **Brasileiros (`brasil: true`):** 22
 - **Datas com menos de 3 pessoas apos filtro:** 0 (nenhuma)
-- **Datas com area dominante (`MINIMO_AREA = 2`, atual em `config.ts`):** 204 (antes: 195)
-- **Datas com area dominante (`MINIMO_AREA = 3`):** 28 (antes: 25)
+- **Datas com area dominante (`MINIMO_AREA = 2`, atual em `config.ts`):** 158 (antes: 204)
+- **Datas com area dominante (`MINIMO_AREA = 3`):** 10 (antes: 28)
 - **Total de candidatos excluidos pelo filtro:** 1067
 
 ## Distribuicao por area (ANTES x DEPOIS)
 
-| Area | Antes (7356da3) | Depois (T26.5) | Diferenca |
+| Area | Antes (T26.5.1) | Depois (T26.5.2) | Diferenca |
 |---|---|---|---|
-| literatura | 241 | 393 | +152 |
-| cinema-tv | 363 | 309 | -54 |
-| outros | 57 | 144 | +87 |
-| ciencia | 215 | 131 | -84 |
-| musica | 117 | 63 | -54 |
-| esporte | 54 | 44 | -10 |
-| desenho-artes | 45 | 9 | -36 |
+| literatura | 393 | 308 | -85 |
+| cinema-tv | 309 | 234 | -75 |
+| outros | 144 | 181 | +37 |
+| ciencia | 131 | 152 | +21 |
+| musica | 63 | 117 | +54 |
+| esporte | 44 | 68 | +24 |
+| desenho-artes | 9 | 33 | +24 |
 | politica | 5 | 5 | +0 |
-| culinaria | 1 | 0 | -1 |
+| culinaria | 0 | 0 | +0 |
 
 ## Entradas curadas de politica (5 curadas; nao alteradas; decisao do dono)
 
@@ -1117,202 +1117,156 @@ Observacao: **Getulio Vargas** e **Jacques Chirac** nao foram reconhecidos por `
 - 01-07 -> cinema-tv
 - 01-08 -> musica
 - 01-09 -> literatura
-- 01-10 -> literatura
-- 01-11 -> ciencia
+- 01-10 -> ciencia
 - 01-12 -> literatura
-- 01-14 -> cinema-tv
-- 01-16 -> literatura
-- 01-17 -> literatura
+- 01-13 -> ciencia
 - 01-18 -> cinema-tv
-- 01-22 -> literatura
-- 01-24 -> literatura
 - 01-25 -> literatura
 - 01-26 -> cinema-tv
+- 01-28 -> literatura
+- 01-29 -> literatura
 - 02-01 -> cinema-tv
 - 02-02 -> literatura
-- 02-03 -> literatura
 - 02-05 -> cinema-tv
-- 02-06 -> cinema-tv
 - 02-07 -> literatura
 - 02-08 -> literatura
 - 02-09 -> literatura
+- 02-10 -> literatura
 - 02-11 -> cinema-tv
+- 02-13 -> ciencia
 - 02-15 -> literatura
 - 02-19 -> ciencia
-- 02-20 -> cinema-tv
+- 02-20 -> musica
 - 02-21 -> cinema-tv
-- 02-22 -> literatura
+- 02-23 -> cinema-tv
 - 02-24 -> literatura
-- 02-26 -> literatura
 - 02-27 -> literatura
-- 02-28 -> literatura
+- 02-28 -> ciencia
 - 03-03 -> ciencia
+- 03-04 -> musica
 - 03-06 -> literatura
-- 03-09 -> literatura
 - 03-10 -> cinema-tv
 - 03-13 -> literatura
 - 03-15 -> cinema-tv
-- 03-16 -> literatura
-- 03-17 -> cinema-tv
-- 03-18 -> literatura
-- 03-19 -> cinema-tv
+- 03-20 -> literatura
+- 03-21 -> esporte
 - 03-22 -> cinema-tv
-- 03-23 -> literatura
+- 03-23 -> ciencia
 - 03-24 -> cinema-tv
 - 03-25 -> musica
-- 03-26 -> literatura
-- 03-27 -> cinema-tv
 - 03-28 -> literatura
+- 03-30 -> desenho-artes
 - 03-31 -> musica
 - 04-02 -> literatura
 - 04-03 -> cinema-tv
 - 04-04 -> cinema-tv
 - 04-05 -> cinema-tv
+- 04-07 -> literatura
 - 04-09 -> cinema-tv
 - 04-10 -> cinema-tv
 - 04-14 -> ciencia
-- 04-17 -> cinema-tv
-- 04-18 -> literatura
 - 04-22 -> literatura
-- 04-24 -> cinema-tv
-- 04-27 -> literatura
-- 04-29 -> cinema-tv
-- 05-02 -> literatura
-- 05-04 -> cinema-tv
 - 05-05 -> literatura
 - 05-06 -> cinema-tv
 - 05-07 -> musica
-- 05-08 -> literatura
 - 05-14 -> cinema-tv
 - 05-16 -> cinema-tv
-- 05-19 -> literatura
 - 05-20 -> literatura
 - 05-21 -> ciencia
-- 05-23 -> literatura
 - 05-24 -> literatura
-- 05-26 -> cinema-tv
 - 05-28 -> literatura
-- 05-29 -> literatura
-- 05-30 -> literatura
+- 05-31 -> literatura
 - 06-01 -> cinema-tv
 - 06-02 -> literatura
 - 06-04 -> esporte
 - 06-05 -> ciencia
 - 06-06 -> literatura
-- 06-08 -> literatura
 - 06-09 -> cinema-tv
-- 06-11 -> literatura
-- 06-13 -> literatura
 - 06-19 -> literatura
+- 06-21 -> literatura
+- 06-22 -> literatura
 - 06-24 -> literatura
 - 06-28 -> literatura
 - 06-29 -> literatura
 - 07-02 -> literatura
-- 07-04 -> literatura
-- 07-09 -> cinema-tv
-- 07-10 -> ciencia
+- 07-07 -> musica
 - 07-12 -> literatura
 - 07-13 -> cinema-tv
 - 07-15 -> literatura
 - 07-17 -> cinema-tv
 - 07-18 -> cinema-tv
-- 07-19 -> cinema-tv
-- 07-20 -> cinema-tv
 - 07-22 -> cinema-tv
 - 07-23 -> cinema-tv
 - 07-24 -> literatura
-- 07-25 -> literatura
-- 07-26 -> literatura
-- 07-27 -> literatura
-- 07-28 -> literatura
-- 07-29 -> literatura
-- 08-02 -> literatura
+- 08-01 -> ciencia
 - 08-03 -> cinema-tv
 - 08-04 -> literatura
-- 08-09 -> cinema-tv
-- 08-10 -> literatura
-- 08-11 -> cinema-tv
 - 08-13 -> cinema-tv
 - 08-14 -> cinema-tv
 - 08-15 -> literatura
-- 08-16 -> cinema-tv
 - 08-17 -> cinema-tv
 - 08-18 -> cinema-tv
-- 08-20 -> cinema-tv
+- 08-21 -> esporte
 - 08-22 -> literatura
+- 08-23 -> ciencia
 - 08-24 -> literatura
 - 08-25 -> cinema-tv
 - 08-27 -> literatura
-- 08-29 -> literatura
 - 08-31 -> ciencia
+- 09-01 -> literatura
 - 09-02 -> cinema-tv
 - 09-03 -> ciencia
+- 09-04 -> literatura
 - 09-07 -> musica
-- 09-09 -> cinema-tv
 - 09-12 -> cinema-tv
-- 09-14 -> ciencia
 - 09-15 -> literatura
 - 09-20 -> literatura
 - 09-21 -> literatura
+- 09-22 -> ciencia
 - 09-23 -> musica
 - 09-24 -> literatura
 - 09-25 -> literatura
-- 09-27 -> cinema-tv
-- 09-29 -> ciencia
 - 09-30 -> literatura
-- 10-02 -> literatura
 - 10-03 -> literatura
 - 10-04 -> cinema-tv
 - 10-05 -> literatura
-- 10-06 -> literatura
 - 10-08 -> cinema-tv
 - 10-10 -> literatura
-- 10-12 -> literatura
-- 10-14 -> literatura
 - 10-15 -> literatura
 - 10-16 -> literatura
-- 10-17 -> literatura
-- 10-18 -> literatura
+- 10-19 -> literatura
 - 10-20 -> literatura
 - 10-22 -> literatura
 - 10-23 -> cinema-tv
+- 10-25 -> musica
 - 10-26 -> cinema-tv
-- 10-27 -> literatura
 - 10-28 -> cinema-tv
 - 10-30 -> literatura
-- 11-03 -> literatura
-- 11-06 -> musica
+- 10-31 -> desenho-artes
 - 11-08 -> literatura
 - 11-09 -> literatura
 - 11-11 -> literatura
 - 11-13 -> cinema-tv
-- 11-14 -> literatura
 - 11-16 -> literatura
 - 11-17 -> cinema-tv
-- 11-19 -> literatura
 - 11-20 -> literatura
 - 11-22 -> literatura
 - 11-28 -> literatura
-- 12-02 -> cinema-tv
+- 11-30 -> literatura
+- 12-02 -> musica
+- 12-04 -> literatura
 - 12-06 -> literatura
-- 12-09 -> literatura
+- 12-08 -> musica
 - 12-10 -> literatura
 - 12-11 -> literatura
-- 12-13 -> cinema-tv
 - 12-14 -> cinema-tv
-- 12-15 -> ciencia
 - 12-16 -> literatura
-- 12-17 -> literatura
 - 12-18 -> cinema-tv
-- 12-19 -> cinema-tv
 - 12-20 -> esporte
-- 12-21 -> cinema-tv
-- 12-23 -> literatura
-- 12-25 -> cinema-tv
-- 12-26 -> literatura
 - 12-27 -> cinema-tv
+- 12-28 -> ciencia
 - 12-29 -> cinema-tv
-- 12-30 -> literatura
+- 12-30 -> esporte
 
 ## Divergencias nas 20 datas curadas (nao alteradas)
 
@@ -1343,367 +1297,367 @@ Observacao: **Getulio Vargas** e **Jacques Chirac** nao foram reconhecidos por `
 |---|---|
 | 01-01 | J. D. Salinger (1919, literatura); E. M. Forster (1879, literatura); Pierre de Coubertin (1863, outros) |
 | 01-02 | Isaac Asimov (1920, literatura); Teresa de Lisieux (1873, literatura); Rudolf Clausius (1822, ciencia) |
-| 01-03 | J. R. R. Tolkien (1892, outros); Michael Schumacher (1969, outros); Mel Gibson (1956, cinema-tv) |
+| 01-03 | J. R. R. Tolkien (1892, literatura); Michael Schumacher (1969, esporte); Mel Gibson (1956, cinema-tv) |
 | 01-04 | Isaac Newton (1643, ciencia); Gao Xingjian (1940, literatura); Louis Braille (1809, ciencia) |
 | 01-05 | Umberto Eco (1932, literatura); Bradley Cooper (1975, cinema-tv); Hayao Miyazaki (1941, cinema-tv) |
 | 01-06 | Khalil Gibran (1883, literatura); Rowan Atkinson (1955, cinema-tv); Carl Sandburg (1878, literatura) |
-| 01-07 | Jeremy Renner (1971, cinema-tv); Nicolas Cage (1964, cinema-tv); Lewis Hamilton (1985, outros) |
+| 01-07 | Jeremy Renner (1971, cinema-tv); Nicolas Cage (1964, cinema-tv); Lewis Hamilton (1985, esporte) |
 | 01-08 | Stephen Hawking (1942, ciencia); David Bowie (1947, musica); Elvis Presley (1935, musica) |
 | 01-09 | Simone de Beauvoir (1908, literatura); Karel Čapek (1890, literatura); Catherine Princesa de Gales (1982, outros) |
-| 01-10 | Donald Knuth (1938, literatura); Robert Woodrow Wilson (1936, ciencia); Alexei Nikolaevich Tolstói (1883, literatura) |
-| 01-11 | William James (1842, ciencia); Alexander Hamilton (1757, literatura); Kailash Satyarthi (1954, ciencia) |
+| 01-10 | Donald Knuth (1938, ciencia); Robert Woodrow Wilson (1936, ciencia); Alexei Nikolaevich Tolstói (1883, literatura) |
+| 01-11 | William James (1842, ciencia); Alexander Hamilton (1757, outros); Kailash Satyarthi (1954, outros) |
 | 01-12 | Jack London (1876, literatura); Swami Vivekananda (1863, outros); Haruki Murakami (1949, literatura) |
-| 01-13 | Orlando Bloom (1977, cinema-tv); Wilhelm Wien (1864, outros); Sydney Brenner (1927, ciencia) |
-| 01-14 | Albert Schweitzer (1875, ciencia); Yukio Mishima (1925, cinema-tv); Jason Bateman (1969, cinema-tv) |
+| 01-13 | Orlando Bloom (1977, cinema-tv); Wilhelm Wien (1864, ciencia); Sydney Brenner (1927, ciencia) |
+| 01-14 | Albert Schweitzer (1875, ciencia); Yukio Mishima (1925, literatura); Jason Bateman (1969, cinema-tv) |
 | 01-15 | Martin Luther King Jr. (1929, politica); Moliere (1622, literatura); Aristoteles Onassis (1906, outros) |
-| 01-16 | Susan Sontag (1933, literatura); Jennie (1996, musica); Dian Fossey (1932, literatura) |
-| 01-17 | Benjamin Franklin (1706, literatura); Muhammad Ali (1942, esporte); Michelle Obama (1964, literatura) |
+| 01-16 | Susan Sontag (1933, literatura); Jennie (1996, musica); Dian Fossey (1932, ciencia) |
+| 01-17 | Benjamin Franklin (1706, outros); Muhammad Ali (1942, esporte); Michelle Obama (1964, outros) |
 | 01-18 | Charles de Montesquieu (1689, literatura); Kevin Costner (1955, cinema-tv); Cary Grant (1904, cinema-tv) |
-| 01-19 | Edgar Allan Poe (1809, literatura); James Watt (1736, ciencia); Paul Cézanne (1839, outros) |
-| 01-20 | Federico Fellini (1920, literatura); André-Marie Ampère (1775, ciencia); Buzz Aldrin (1930, outros) |
-| 01-21 | Gianluigi Buffon (1978, esporte); Paul Allen (1953, musica); Plácido Domingo (1941, cinema-tv) |
-| 01-22 | Lorde Byron (1788, literatura); Serguei Eisenstein (1898, cinema-tv); Antonio Gramsci (1891, literatura) |
-| 01-23 | David Hilbert (1862, ciencia); Stendhal (1783, literatura); Édouard Manet (1832, outros) |
-| 01-24 | Frederico II da Prússia (1712, outros); Luis Suárez (1987, literatura); Pierre-Augustin Caron de Beaumarchais (1732, literatura) |
-| 01-25 | Virginia Woolf (1882, literatura); Robert Burns (1759, literatura); Vladimir Vysotsky (1938, cinema-tv) |
+| 01-19 | Edgar Allan Poe (1809, literatura); James Watt (1736, ciencia); Paul Cézanne (1839, desenho-artes) |
+| 01-20 | Federico Fellini (1920, cinema-tv); André-Marie Ampère (1775, ciencia); Buzz Aldrin (1930, outros) |
+| 01-21 | Gianluigi Buffon (1978, esporte); Paul Allen (1953, outros); Plácido Domingo (1941, musica) |
+| 01-22 | Lorde Byron (1788, literatura); Serguei Eisenstein (1898, cinema-tv); Antonio Gramsci (1891, outros) |
+| 01-23 | David Hilbert (1862, ciencia); Stendhal (1783, literatura); Édouard Manet (1832, desenho-artes) |
+| 01-24 | Frederico II da Prússia (1712, outros); Luis Suárez (1987, esporte); Pierre-Augustin Caron de Beaumarchais (1732, literatura) |
+| 01-25 | Virginia Woolf (1882, literatura); Robert Burns (1759, literatura); Vladimir Vysotsky (1938, musica) |
 | 01-26 | Douglas MacArthur (1880, outros); Paul Newman (1925, cinema-tv); Ellen DeGeneres (1958, cinema-tv) |
 | 01-27 | Wolfgang Amadeus Mozart (1756, musica); Lewis Carroll (1832, literatura); Guilherme II da Alemanha (1859, outros) |
-| 01-28 | Jackson Pollock (1912, outros); José Martí (1853, literatura); Colette (1873, cinema-tv) |
-| 01-29 | Anton Tchekhov (1860, ciencia); Romain Rolland (1866, outros); Oprah Winfrey (1954, cinema-tv) |
+| 01-28 | Jackson Pollock (1912, desenho-artes); José Martí (1853, literatura); Colette (1873, literatura) |
+| 01-29 | Anton Tchekhov (1860, literatura); Romain Rolland (1866, literatura); Oprah Winfrey (1954, cinema-tv) |
 | 01-30 | Czesław Miłosz (1911, literatura); Filipe VI da Espanha (1968, outros); Christian Bale (1974, cinema-tv) |
-| 01-31 | Franz Schubert (1797, outros); Kenzaburo Oe (1935, literatura); Preity Zinta (1975, cinema-tv) |
+| 01-31 | Franz Schubert (1797, musica); Kenzaburo Oe (1935, literatura); Preity Zinta (1975, cinema-tv) |
 | 02-01 | Clark Gable (1901, cinema-tv); John Ford (1894, cinema-tv); Langston Hughes (1901, literatura) |
-| 02-02 | James Joyce (1882, outros); Ayn Rand (1905, literatura); Charles-Maurice de Talleyrand-Périgord (1754, literatura) |
-| 02-03 | Felix Mendelssohn Bartholdy (1809, literatura); Svante Arrhenius (1859, ciencia); Simone Weil (1909, literatura) |
-| 02-04 | Rosa Parks (1913, outros); Charles Lindbergh (1902, literatura); Conrad Bain (1923, cinema-tv) |
+| 02-02 | James Joyce (1882, literatura); Ayn Rand (1905, literatura); Charles-Maurice de Talleyrand-Périgord (1754, outros) |
+| 02-03 | Felix Mendelssohn Bartholdy (1809, musica); Svante Arrhenius (1859, ciencia); Simone Weil (1909, literatura) |
+| 02-04 | Rosa Parks (1913, outros); Charles Lindbergh (1902, outros); Conrad Bain (1923, cinema-tv) |
 | 02-05 | Neymar (1992, esporte, BR); Charlotte Rampling (1946, cinema-tv); Abhishek Bachchan (1976, cinema-tv) |
-| 02-06 | Ronald Reagan (1911, cinema-tv); Bob Marley (1945, musica); François Truffaut (1932, cinema-tv) |
+| 02-06 | Ronald Reagan (1911, outros); Bob Marley (1945, musica); François Truffaut (1932, cinema-tv) |
 | 02-07 | Charles Dickens (1812, literatura); Sinclair Lewis (1885, literatura); Alfred Adler (1870, ciencia) |
 | 02-08 | Júlio Verne (1828, literatura); Dmitri Mendeleiev (1834, ciencia); John Ruskin (1819, literatura) |
-| 02-09 | Thomas Paine (1737, literatura); J. M. Coetzee (1940, literatura); Alice Walker (1944, cinema-tv) |
-| 02-10 | Bertolt Brecht (1898, cinema-tv); Boris Pasternak (1890, literatura); Walter Houser Brattain (1902, ciencia) |
+| 02-09 | Thomas Paine (1737, literatura); J. M. Coetzee (1940, literatura); Alice Walker (1944, literatura) |
+| 02-10 | Bertolt Brecht (1898, literatura); Boris Pasternak (1890, literatura); Walter Houser Brattain (1902, ciencia) |
 | 02-11 | Thomas Edison (1847, ciencia); Jennifer Aniston (1969, cinema-tv); Burt Reynolds (1936, cinema-tv) |
 | 02-12 | Charles Darwin (1809, ciencia); Abraham Lincoln (1809, politica); Martinho da Vila (1938, musica, BR) |
-| 02-13 | Thomas Malthus (1766, literatura); William Bradford Shockley (1910, ciencia); Robbie Williams (1974, musica) |
-| 02-14 | Mark Rutte (1967, outros); Simon Pegg (1970, cinema-tv); Frederick Douglass (1818, literatura) |
-| 02-15 | Jeremy Bentham (1748, literatura); Alfred North Whitehead (1861, literatura); Susan B. Anthony (1820, literatura) |
+| 02-13 | Thomas Malthus (1766, ciencia); William Bradford Shockley (1910, ciencia); Robbie Williams (1974, musica) |
+| 02-14 | Mark Rutte (1967, outros); Simon Pegg (1970, cinema-tv); Frederick Douglass (1818, outros) |
+| 02-15 | Jeremy Bentham (1748, literatura); Alfred North Whitehead (1861, literatura); Susan B. Anthony (1820, outros) |
 | 02-16 | Octave Mirbeau (1848, literatura); Ernst Haeckel (1834, ciencia); Elizabeth Olsen (1989, cinema-tv) |
-| 02-17 | Michael Jordan (1963, outros); Mo Yan (1955, outros); Ed Sheeran (1991, cinema-tv) |
+| 02-17 | Michael Jordan (1963, esporte); Mo Yan (1955, literatura); Ed Sheeran (1991, musica) |
 | 02-18 | Toni Morrison (1931, literatura); Alessandro Volta (1745, ciencia); John Travolta (1954, cinema-tv) |
 | 02-19 | André Breton (1896, literatura); Jennifer Doudna (1964, ciencia); David Gross (1941, ciencia) |
-| 02-20 | Rihanna (1988, cinema-tv); Kurt Cobain (1967, musica); Sidney Poitier (1927, cinema-tv) |
+| 02-20 | Rihanna (1988, musica); Kurt Cobain (1967, musica); Sidney Poitier (1927, cinema-tv) |
 | 02-21 | Corbin Bleu (1989, cinema-tv); W. H. Auden (1907, literatura); Alan Rickman (1946, cinema-tv) |
-| 02-22 | George Washington (1732, literatura); Arthur Schopenhauer (1788, literatura); Heinrich Hertz (1857, ciencia) |
-| 02-23 | Karl Jaspers (1883, ciencia); Emily Blunt (1983, cinema-tv); Dakota Fanning (1994, musica) |
-| 02-24 | Steve Jobs (1955, cinema-tv); Judith Butler (1956, literatura); Yuval Noah Harari (1976, literatura) |
-| 02-25 | George Harrison (1943, cinema-tv); Pierre-Auguste Renoir (1841, outros); Lesya Ukrainka (1871, literatura) |
-| 02-26 | Victor Hugo (1802, literatura); Johnny Cash (1932, cinema-tv); Ahmet Davutoğlu (1959, literatura) |
+| 02-22 | George Washington (1732, outros); Arthur Schopenhauer (1788, literatura); Heinrich Hertz (1857, ciencia) |
+| 02-23 | Karl Jaspers (1883, ciencia); Emily Blunt (1983, cinema-tv); Dakota Fanning (1994, cinema-tv) |
+| 02-24 | Steve Jobs (1955, outros); Judith Butler (1956, literatura); Yuval Noah Harari (1976, literatura) |
+| 02-25 | George Harrison (1943, musica); Pierre-Auguste Renoir (1841, desenho-artes); Lesya Ukrainka (1871, literatura) |
+| 02-26 | Victor Hugo (1802, literatura); Johnny Cash (1932, musica); Ahmet Davutoğlu (1959, outros) |
 | 02-27 | John Steinbeck (1902, literatura); Elizabeth Taylor (1932, cinema-tv); Henry Wadsworth Longfellow (1807, literatura) |
-| 02-28 | Linus Pauling (1901, ciencia); Paul Krugman (1953, literatura); Ernest Renan (1823, literatura) |
+| 02-28 | Linus Pauling (1901, ciencia); Paul Krugman (1953, ciencia); Ernest Renan (1823, literatura) |
 | 02-29 | Gioachino Rossini (1792, musica); Pedro Sanchez (1972, outros); Antonio Sabato Jr. (1972, cinema-tv) |
 | 03-01 | Frédéric Chopin (1810, musica); Ryūnosuke Akutagawa (1892, literatura); Javier Bardem (1969, cinema-tv) |
-| 03-02 | Papa Pio XII (1876, outros); Papa Leão XIII (1810, literatura); Daniel Craig (1968, cinema-tv) |
+| 03-02 | Papa Pio XII (1876, outros); Papa Leão XIII (1810, outros); Daniel Craig (1968, cinema-tv) |
 | 03-03 | Alexander Graham Bell (1847, ciencia); Georg Cantor (1845, ciencia); Jessica Biel (1982, cinema-tv) |
-| 03-04 | Antonio Vivaldi (1678, musica); Miriam Makeba (1932, cinema-tv); Khaled Hosseini (1965, ciencia) |
-| 03-05 | Georg Friedrich Händel (1685, musica); Pier Paolo Pasolini (1922, cinema-tv); Daniel Kahneman (1934, outros) |
-| 03-06 | Gabriel García Márquez (1927, literatura); Elizabeth Barrett Browning (1806, literatura); Shaquille O'Neal (1972, cinema-tv) |
+| 03-04 | Antonio Vivaldi (1678, musica); Miriam Makeba (1932, musica); Khaled Hosseini (1965, literatura) |
+| 03-05 | Georg Friedrich Händel (1685, musica); Pier Paolo Pasolini (1922, cinema-tv); Daniel Kahneman (1934, ciencia) |
+| 03-06 | Gabriel García Márquez (1927, literatura); Elizabeth Barrett Browning (1806, literatura); Shaquille O'Neal (1972, esporte) |
 | 03-07 | Alessandro Manzoni (1785, literatura); Maurice Ravel (1875, musica); Sanae Takaichi (1961, outros) |
 | 03-08 | Hebe Camargo (1929, musica, BR); Marjorie Estiano (1982, cinema-tv, BR); Otto Hahn (1879, ciencia) |
-| 03-09 | Taras Shevtchenko (1814, literatura); Bobby Fischer (1943, literatura); Juliette Binoche (1964, cinema-tv) |
+| 03-09 | Taras Shevtchenko (1814, literatura); Bobby Fischer (1943, esporte); Juliette Binoche (1964, cinema-tv) |
 | 03-10 | Chuck Norris (1940, cinema-tv); Sharon Stone (1958, cinema-tv); Samuel Eto'o (1981, esporte) |
 | 03-11 | Rupert Murdoch (1931, outros); Didier Drogba (1978, esporte); Nicolaas Bloembergen (1920, ciencia) |
 | 03-12 | Liza Minnelli (1946, musica); Jack Kerouac (1922, literatura); Gustav Kirchhoff (1824, ciencia) |
 | 03-13 | Giórgos Seféris (1900, literatura); Papa Inocêncio XII (1615, outros); Mahmoud Darwish (1941, literatura) |
 | 03-14 | Albert Einstein (1879, ciencia); Glauber Rocha (1939, cinema-tv, BR); Quincy Jones (1933, musica) |
 | 03-15 | Eva Longoria (1975, cinema-tv); will.i.am (1975, musica); David Cronenberg (1943, cinema-tv) |
-| 03-16 | James Madison (1751, literatura); Richard Stallman (1953, ciencia); Sully Prudhomme (1839, literatura) |
-| 03-17 | Sheikh Mujibur Rahman (1920, literatura); Nat King Cole (1919, cinema-tv); Kurt Russell (1951, cinema-tv) |
-| 03-18 | Grover Cleveland (1837, literatura); David Livingstone (1813, literatura); Rudolf Diesel (1858, ciencia) |
-| 03-19 | Valery Leontiev (1949, cinema-tv); Philip Roth (1933, literatura); Glenn Close (1947, cinema-tv) |
-| 03-20 | Henrik Ibsen (1828, literatura); Nikolai Gogol (1809, outros); Chester Bennington (1976, cinema-tv) |
-| 03-21 | Jean-Baptiste Joseph Fourier (1768, ciencia); Ronaldinho Gaúcho (1980, literatura, BR); Ayrton Senna (1960, outros, BR) |
+| 03-16 | James Madison (1751, outros); Richard Stallman (1953, ciencia); Sully Prudhomme (1839, literatura) |
+| 03-17 | Sheikh Mujibur Rahman (1920, outros); Nat King Cole (1919, musica); Kurt Russell (1951, cinema-tv) |
+| 03-18 | Grover Cleveland (1837, outros); David Livingstone (1813, outros); Rudolf Diesel (1858, ciencia) |
+| 03-19 | Valery Leontiev (1949, musica); Philip Roth (1933, literatura); Glenn Close (1947, cinema-tv) |
+| 03-20 | Henrik Ibsen (1828, literatura); Nikolai Gogol (1809, literatura); Chester Bennington (1976, musica) |
+| 03-21 | Jean-Baptiste Joseph Fourier (1768, ciencia); Ronaldinho Gaúcho (1980, esporte, BR); Ayrton Senna (1960, esporte, BR) |
 | 03-22 | Robert Andrews Millikan (1868, ciencia); Reese Witherspoon (1976, cinema-tv); William Shatner (1931, cinema-tv) |
-| 03-23 | Akira Kurosawa (1910, literatura); Pierre Simon Laplace (1749, literatura); Erich Fromm (1900, literatura) |
-| 03-24 | Dario Fo (1926, cinema-tv); Harry Houdini (1874, cinema-tv); Nathalia Dill (1986, cinema-tv, BR) |
+| 03-23 | Akira Kurosawa (1910, cinema-tv); Pierre Simon Laplace (1749, ciencia); Erich Fromm (1900, ciencia) |
+| 03-24 | Dario Fo (1926, cinema-tv); Harry Houdini (1874, outros); Nathalia Dill (1986, cinema-tv, BR) |
 | 03-25 | Elton John (1947, musica); Aretha Franklin (1942, musica); Norman Borlaug (1914, ciencia) |
-| 03-26 | Richard Dawkins (1941, cinema-tv); Robert Frost (1874, literatura); Nancy Pelosi (1940, literatura) |
-| 03-27 | Wilhelm Conrad Röntgen (1845, ciencia); Mariah Carey (1969, cinema-tv); Quentin Tarantino (1963, cinema-tv) |
-| 03-28 | Máximo Gorki (1868, literatura); Mario Vargas Llosa (1936, literatura); Aristide Briand (1862, literatura) |
+| 03-26 | Richard Dawkins (1941, ciencia); Robert Frost (1874, literatura); Nancy Pelosi (1940, outros) |
+| 03-27 | Wilhelm Conrad Röntgen (1845, ciencia); Mariah Carey (1969, musica); Quentin Tarantino (1963, cinema-tv) |
+| 03-28 | Máximo Gorki (1868, literatura); Mario Vargas Llosa (1936, literatura); Aristide Briand (1862, outros) |
 | 03-29 | N'Golo Kanté (1991, esporte); Vangelis (1943, musica); Ernst Jünger (1895, literatura) |
-| 03-30 | Vincent van Gogh (1853, desenho-artes); Francisco de Goya (1746, outros); Céline Dion (1968, musica) |
-| 03-31 | Johann Sebastian Bach (1685, musica); Joseph Haydn (1732, musica); Al Gore (1948, literatura) |
-| 04-01 | Otto von Bismarck (1815, literatura); Wangari Maathai (1940, outros); Toshiro Mifune (1920, cinema-tv) |
+| 03-30 | Vincent van Gogh (1853, desenho-artes); Francisco de Goya (1746, desenho-artes); Céline Dion (1968, musica) |
+| 03-31 | Johann Sebastian Bach (1685, musica); Joseph Haydn (1732, musica); Al Gore (1948, outros) |
+| 04-01 | Otto von Bismarck (1815, outros); Wangari Maathai (1940, outros); Toshiro Mifune (1920, cinema-tv) |
 | 04-02 | Hans Christian Andersen (1805, literatura); Émile Zola (1840, literatura); Giacomo Casanova (1725, literatura) |
 | 04-03 | Marlon Brando (1924, cinema-tv); Eddie Murphy (1961, cinema-tv); Washington Irving (1783, literatura) |
 | 04-04 | Maya Angelou (1928, literatura); Robert Downey Jr. (1965, cinema-tv); Heath Ledger (1979, cinema-tv) |
 | 04-05 | Bette Davis (1908, cinema-tv); Gregory Peck (1916, cinema-tv); Spencer Tracy (1900, cinema-tv) |
-| 04-06 | James Watson (1928, literatura); Aleksandr Ivanovitch Herzen (1812, outros); Paul Rudd (1969, cinema-tv) |
-| 04-07 | Jackie Chan (1954, cinema-tv); William Wordsworth (1770, literatura); Gabriela Mistral (1889, outros) |
+| 04-06 | James Watson (1928, ciencia); Aleksandr Ivanovitch Herzen (1812, literatura); Paul Rudd (1969, cinema-tv) |
+| 04-07 | Jackie Chan (1954, cinema-tv); William Wordsworth (1770, literatura); Gabriela Mistral (1889, literatura) |
 | 04-08 | Mary Pickford (1892, cinema-tv); Edmund Husserl (1859, ciencia); Emil Cioran (1911, literatura) |
 | 04-09 | Charles Baudelaire (1821, literatura); Jean-Paul Belmondo (1933, cinema-tv); Kristen Stewart (1990, cinema-tv) |
 | 04-10 | Steven Seagal (1952, cinema-tv); Sadio Mané (1992, esporte); Omar Sharif (1932, cinema-tv) |
-| 04-11 | Alessandra Ambrósio (1981, cinema-tv, BR); Andrew Wiles (1953, ciencia); George Canning (1770, literatura) |
+| 04-11 | Alessandra Ambrósio (1981, outros, BR); Andrew Wiles (1953, ciencia); George Canning (1770, outros) |
 | 04-12 | Lisa Gerrard (1961, musica); Tom Clancy (1947, literatura); David Letterman (1947, cinema-tv) |
-| 04-13 | Thomas Jefferson (1743, outros); Samuel Beckett (1906, outros); Garry Kasparov (1963, literatura) |
+| 04-13 | Thomas Jefferson (1743, outros); Samuel Beckett (1906, literatura); Garry Kasparov (1963, esporte) |
 | 04-14 | Christiaan Huygens (1629, ciencia); Arnold J. Toynbee (1889, ciencia); Adrien Brody (1973, cinema-tv) |
-| 04-15 | Leonardo da Vinci (1452, outros); Emma Watson (1990, cinema-tv); Leonhard Euler (1707, ciencia) |
-| 04-16 | Charlie Chaplin (1889, cinema-tv); Papa Bento XVI (1927, ciencia); Anatole France (1844, literatura) |
-| 04-17 | Victoria Beckham (1974, cinema-tv); Karen Blixen (1885, outros); Jennifer Garner (1972, cinema-tv) |
-| 04-18 | David Ricardo (1772, literatura); Michael Higgins (1941, literatura); Samuel P. Huntington (1927, outros) |
+| 04-15 | Leonardo da Vinci (1452, desenho-artes); Emma Watson (1990, cinema-tv); Leonhard Euler (1707, ciencia) |
+| 04-16 | Charlie Chaplin (1889, cinema-tv); Papa Bento XVI (1927, outros); Anatole France (1844, literatura) |
+| 04-17 | Victoria Beckham (1974, musica); Karen Blixen (1885, literatura); Jennifer Garner (1972, cinema-tv) |
+| 04-18 | David Ricardo (1772, ciencia); Michael Higgins (1941, literatura); Samuel P. Huntington (1927, outros) |
 | 04-19 | Roberto Carlos (1941, musica, BR); Getulio Vargas (1882, politica, BR); Maria Sharapova (1987, esporte) |
-| 04-20 | Napoleão III de França (1808, literatura); Joan Miró (1893, outros); Gro Harlem Brundtland (1939, ciencia) |
-| 04-21 | Charlotte Brontë (1816, outros); Narges Mohammadi (1972, literatura); Anthony Quinn (1915, cinema-tv) |
+| 04-20 | Napoleão III de França (1808, outros); Joan Miró (1893, desenho-artes); Gro Harlem Brundtland (1939, outros) |
+| 04-21 | Charlotte Brontë (1816, literatura); Narges Mohammadi (1972, outros); Anthony Quinn (1915, cinema-tv) |
 | 04-22 | Immanuel Kant (1724, literatura); Vladimir Nabokov (1899, literatura); Robert Oppenheimer (1904, ciencia) |
 | 04-23 | Max Planck (1858, ciencia); Halldór Laxness (1902, literatura); Shirley Temple (1928, cinema-tv) |
-| 04-24 | Barbra Streisand (1942, cinema-tv); Carl Spitteler (1845, literatura); Shirley MacLaine (1934, cinema-tv) |
-| 04-25 | Al Pacino (1940, cinema-tv); Johan Cruijff (1947, esporte); Wolfgang Pauli (1900, outros) |
-| 04-26 | Ludwig Wittgenstein (1889, outros); Eugène Delacroix (1798, desenho-artes); Melania Trump (1970, literatura) |
-| 04-27 | Ulysses S. Grant (1822, literatura); Mary Wollstonecraft (1759, literatura); Herbert Spencer (1820, literatura) |
-| 04-28 | James Monroe (1758, literatura); Penélope Cruz (1974, cinema-tv); Kurt Gödel (1906, ciencia) |
-| 04-29 | Anggun (1974, cinema-tv); Henri Poincaré (1854, literatura); Daniel Day-Lewis (1957, cinema-tv) |
-| 04-30 | Carl Friedrich Gauss (1777, ciencia); Stephen Harper (1959, literatura); Kirsten Dunst (1982, cinema-tv) |
+| 04-24 | Barbra Streisand (1942, musica); Carl Spitteler (1845, literatura); Shirley MacLaine (1934, cinema-tv) |
+| 04-25 | Al Pacino (1940, cinema-tv); Johan Cruijff (1947, esporte); Wolfgang Pauli (1900, ciencia) |
+| 04-26 | Ludwig Wittgenstein (1889, outros); Eugène Delacroix (1798, desenho-artes); Melania Trump (1970, outros) |
+| 04-27 | Ulysses S. Grant (1822, outros); Mary Wollstonecraft (1759, outros); Herbert Spencer (1820, literatura) |
+| 04-28 | James Monroe (1758, outros); Penélope Cruz (1974, cinema-tv); Kurt Gödel (1906, ciencia) |
+| 04-29 | Anggun (1974, musica); Henri Poincaré (1854, ciencia); Daniel Day-Lewis (1957, cinema-tv) |
+| 04-30 | Carl Friedrich Gauss (1777, ciencia); Stephen Harper (1959, outros); Kirsten Dunst (1982, cinema-tv) |
 | 05-01 | Santiago Ramón y Cajal (1852, ciencia); Joseph Addison (1672, literatura); Mother Jones (1837, outros) |
-| 05-02 | Satyajit Ray (1921, literatura); David Beckham (1975, cinema-tv); Novalis (1772, literatura) |
-| 05-03 | Golda Meir (1898, outros); Bing Crosby (1903, cinema-tv); Steven Weinberg (1933, literatura) |
-| 05-04 | Audrey Hepburn (1929, cinema-tv); Umm Kulthum (1904, cinema-tv); Thomas Henry Huxley (1825, literatura) |
-| 05-05 | Karl Marx (1818, literatura); Søren Kierkegaard (1813, literatura); Henryk Sienkiewicz (1846, literatura) |
-| 05-06 | Sigmund Freud (1856, outros); George Clooney (1961, cinema-tv); Orson Welles (1915, cinema-tv) |
-| 05-07 | Rabindranath Tagore (1861, cinema-tv); Piotr Ilitch Tchaikovsky (1840, musica); Johannes Brahms (1833, musica) |
-| 05-08 | Friedrich Hayek (1899, ciencia); Henri Dunant (1828, literatura); Edward Gibbon (1737, literatura) |
-| 05-09 | James Matthew Barrie (1860, literatura); Howard Carter (1874, outros); Glenda Jackson (1936, cinema-tv) |
+| 05-02 | Satyajit Ray (1921, cinema-tv); David Beckham (1975, esporte); Novalis (1772, literatura) |
+| 05-03 | Golda Meir (1898, outros); Bing Crosby (1903, musica); Steven Weinberg (1933, ciencia) |
+| 05-04 | Audrey Hepburn (1929, cinema-tv); Umm Kulthum (1904, musica); Thomas Henry Huxley (1825, ciencia) |
+| 05-05 | Karl Marx (1818, outros); Søren Kierkegaard (1813, literatura); Henryk Sienkiewicz (1846, literatura) |
+| 05-06 | Sigmund Freud (1856, ciencia); George Clooney (1961, cinema-tv); Orson Welles (1915, cinema-tv) |
+| 05-07 | Rabindranath Tagore (1861, literatura); Piotr Ilitch Tchaikovsky (1840, musica); Johannes Brahms (1833, musica) |
+| 05-08 | Friedrich Hayek (1899, ciencia); Henri Dunant (1828, outros); Edward Gibbon (1737, literatura) |
+| 05-09 | James Matthew Barrie (1860, literatura); Howard Carter (1874, ciencia); Glenda Jackson (1936, cinema-tv) |
 | 05-10 | Bono (1960, musica); Fred Astaire (1899, outros); Vanderlei Luxemburgo (1952, esporte, BR) |
-| 05-11 | Salvador Dalí (1904, cinema-tv); Richard Feynman (1918, literatura); Andrés Iniesta (1984, esporte) |
+| 05-11 | Salvador Dalí (1904, desenho-artes); Richard Feynman (1918, ciencia); Andrés Iniesta (1984, esporte) |
 | 05-12 | Florence Nightingale (1820, outros); Katharine Hepburn (1907, cinema-tv); Dorothy Crowfoot Hodgkin (1910, ciencia) |
-| 05-13 | Alphonse Daudet (1840, literatura); Stevie Wonder (1950, cinema-tv); Ronald Ross (1857, ciencia) |
+| 05-13 | Alphonse Daudet (1840, literatura); Stevie Wonder (1950, musica); Ronald Ross (1857, ciencia) |
 | 05-14 | Mark Zuckerberg (1984, outros); George Lucas (1944, cinema-tv); Cate Blanchett (1969, cinema-tv) |
-| 05-15 | Mikhail Bulgákov (1891, ciencia); Madeleine Albright (1937, literatura); Layal Abboud (1982, cinema-tv) |
-| 05-16 | Megan Fox (1986, cinema-tv); Janet Jackson (1966, cinema-tv); Pierce Brosnan (1953, cinema-tv) |
+| 05-15 | Mikhail Bulgákov (1891, literatura); Madeleine Albright (1937, outros); Layal Abboud (1982, cinema-tv) |
+| 05-16 | Megan Fox (1986, cinema-tv); Janet Jackson (1966, musica); Pierce Brosnan (1953, cinema-tv) |
 | 05-17 | Enya (1961, musica); Edward Jenner (1749, ciencia); Henri Barbusse (1873, literatura) |
 | 05-18 | Papa João Paulo II (1920, outros); Bertrand Russell (1872, literatura); Walter Gropius (1883, outros) |
-| 05-19 | Johann Gottlieb Fichte (1762, literatura); Natalia Oreiro (1977, cinema-tv); Ashraf Ghani (1949, literatura) |
-| 05-20 | Honoré de Balzac (1799, literatura); John Stuart Mill (1806, literatura); Cher (1946, cinema-tv) |
+| 05-19 | Johann Gottlieb Fichte (1762, literatura); Natalia Oreiro (1977, cinema-tv); Ashraf Ghani (1949, outros) |
+| 05-20 | Honoré de Balzac (1799, literatura); John Stuart Mill (1806, literatura); Cher (1946, musica) |
 | 05-21 | John Bardeen (1908, ciencia); Mario Mandžukić (1986, esporte); Willem Einthoven (1860, ciencia) |
-| 05-22 | Richard Wagner (1813, literatura); Arthur Conan Doyle (1859, ciencia); Novak Đoković (1987, esporte) |
-| 05-23 | Lineu (1707, ciencia); Pär Lagerkvist (1891, literatura); Anatoly Karpov (1951, literatura) |
-| 05-24 | Bob Dylan (1941, cinema-tv); Joseph Brodsky (1940, literatura); Mikhail Sholokhov (1905, literatura) |
+| 05-22 | Richard Wagner (1813, musica); Arthur Conan Doyle (1859, literatura); Novak Đoković (1987, esporte) |
+| 05-23 | Lineu (1707, ciencia); Pär Lagerkvist (1891, literatura); Anatoly Karpov (1951, esporte) |
+| 05-24 | Bob Dylan (1941, musica); Joseph Brodsky (1940, literatura); Mikhail Sholokhov (1905, literatura) |
 | 05-25 | Ralph Waldo Emerson (1803, literatura); Pieter Zeeman (1865, ciencia); Ian McKellen (1939, cinema-tv) |
-| 05-26 | John Wayne (1907, cinema-tv); Isadora Duncan (1877, literatura); Miles Davis (1926, cinema-tv) |
-| 05-27 | Rachel Carson (1907, literatura); Christopher Lee (1922, cinema-tv); Louis-Ferdinand Céline (1894, ciencia) |
-| 05-28 | Kylie Minogue (1968, cinema-tv); Ian Fleming (1908, literatura); Patrick White (1912, literatura) |
-| 05-29 | John F. Kennedy (1917, literatura); G. K. Chesterton (1874, literatura); Peter Higgs (1929, ciencia) |
-| 05-30 | Mikhail Bakunin (1814, literatura); Steven Gerrard (1980, esporte); Aleksei Leonov (1934, literatura) |
-| 05-31 | Walt Whitman (1819, outros); Clint Eastwood (1930, cinema-tv); Alexander Pope (1688, literatura) |
+| 05-26 | John Wayne (1907, cinema-tv); Isadora Duncan (1877, outros); Miles Davis (1926, musica) |
+| 05-27 | Rachel Carson (1907, ciencia); Christopher Lee (1922, cinema-tv); Louis-Ferdinand Céline (1894, literatura) |
+| 05-28 | Kylie Minogue (1968, musica); Ian Fleming (1908, literatura); Patrick White (1912, literatura) |
+| 05-29 | John F. Kennedy (1917, outros); G. K. Chesterton (1874, literatura); Peter Higgs (1929, ciencia) |
+| 05-30 | Mikhail Bakunin (1814, outros); Steven Gerrard (1980, esporte); Aleksei Leonov (1934, outros) |
+| 05-31 | Walt Whitman (1819, literatura); Clint Eastwood (1930, cinema-tv); Alexander Pope (1688, literatura) |
 | 06-01 | Marilyn Monroe (1926, cinema-tv); Morgan Freeman (1937, cinema-tv); Tom Holland (1996, cinema-tv) |
 | 06-02 | Thomas Hardy (1840, literatura); Papa Pio X (1835, outros); Karl Adolph Gjellerup (1857, literatura) |
-| 06-03 | Rafael Nadal (1986, outros); Josephine Baker (1906, cinema-tv); Allen Ginsberg (1926, outros) |
+| 06-03 | Rafael Nadal (1986, esporte); Josephine Baker (1906, cinema-tv); Allen Ginsberg (1926, literatura) |
 | 06-04 | Lukas Podolski (1985, esporte); François Quesnay (1694, ciencia); Lorenzo Insigne (1991, esporte) |
 | 06-05 | Federico García Lorca (1898, literatura); Dennis Gabor (1900, ciencia); Allvar Gullstrand (1862, ciencia) |
 | 06-06 | Alexandre Pushkin (1799, literatura); Thomas Mann (1875, literatura); Pierre Corneille (1606, literatura) |
-| 06-07 | Orhan Pamuk (1952, literatura); Paul Gauguin (1848, outros); Prince (1958, cinema-tv) |
-| 06-08 | Frank Lloyd Wright (1867, literatura); Tim Berners-Lee (1955, ciencia); Robert Schumann (1810, literatura) |
+| 06-07 | Orhan Pamuk (1952, literatura); Paul Gauguin (1848, desenho-artes); Prince (1958, musica) |
+| 06-08 | Frank Lloyd Wright (1867, desenho-artes); Tim Berners-Lee (1955, ciencia); Robert Schumann (1810, musica) |
 | 06-09 | Pedro I da Rússia (1672, outros); Johnny Depp (1963, cinema-tv); Natalie Portman (1981, cinema-tv) |
 | 06-10 | Judy Garland (1922, cinema-tv); Filipe Duque de Edimburgo (1921, outros); Saul Bellow (1915, literatura) |
-| 06-11 | Yasunari Kawabata (1899, literatura); Gene Wilder (1933, cinema-tv); Jacques-Yves Cousteau (1910, literatura) |
-| 06-12 | Anne Frank (1929, outros); Jordan Peterson (1962, literatura); Adriana Lima (1981, outros, BR) |
-| 06-13 | James Clerk Maxwell (1831, outros); William Butler Yeats (1865, literatura); Ban Ki-moon (1944, literatura) |
-| 06-14 | Che Guevara (1928, ciencia); Harriet Beecher Stowe (1811, literatura); Charles Augustin de Coulomb (1736, outros) |
+| 06-11 | Yasunari Kawabata (1899, literatura); Gene Wilder (1933, cinema-tv); Jacques-Yves Cousteau (1910, outros) |
+| 06-12 | Anne Frank (1929, outros); Jordan Peterson (1962, ciencia); Adriana Lima (1981, outros, BR) |
+| 06-13 | James Clerk Maxwell (1831, ciencia); William Butler Yeats (1865, literatura); Ban Ki-moon (1944, outros) |
+| 06-14 | Che Guevara (1928, outros); Harriet Beecher Stowe (1811, literatura); Charles Augustin de Coulomb (1736, ciencia) |
 | 06-15 | Edvard Grieg (1843, musica); Mohamed Salah (1992, esporte); Courteney Cox (1964, cinema-tv) |
 | 06-16 | Barbara McClintock (1902, ciencia); Jürgen Klopp (1967, esporte); Gerônimo (1829, outros) |
-| 06-17 | Ígor Stravinski (1882, musica); Venus Williams (1980, literatura); Maurits Cornelis Escher (1898, outros) |
-| 06-18 | Paul McCartney (1942, musica); Jürgen Habermas (1929, ciencia); Roger Ebert (1942, literatura) |
-| 06-19 | Blaise Pascal (1623, literatura); Aung San Suu Kyi (1945, literatura); Salman Rushdie (1947, cinema-tv) |
+| 06-17 | Ígor Stravinski (1882, musica); Venus Williams (1980, esporte); Maurits Cornelis Escher (1898, desenho-artes) |
+| 06-18 | Paul McCartney (1942, musica); Jürgen Habermas (1929, ciencia); Roger Ebert (1942, cinema-tv) |
+| 06-19 | Blaise Pascal (1623, literatura); Aung San Suu Kyi (1945, outros); Salman Rushdie (1947, literatura) |
 | 06-20 | Nicole Kidman (1967, cinema-tv); Jacques Offenbach (1819, musica); Frank Lampard (1978, esporte) |
-| 06-21 | Machado de Assis (1839, literatura, BR); Jean-Paul Sartre (1905, ciencia); Lana Del Rey (1985, musica) |
-| 06-22 | Meryl Streep (1949, cinema-tv); Erich Maria Remarque (1898, outros); Dan Brown (1964, outros) |
+| 06-21 | Machado de Assis (1839, literatura, BR); Jean-Paul Sartre (1905, literatura); Lana Del Rey (1985, musica) |
+| 06-22 | Meryl Streep (1949, cinema-tv); Erich Maria Remarque (1898, literatura); Dan Brown (1964, literatura) |
 | 06-23 | Alan Turing (1912, ciencia); Zinedine Zidane (1972, esporte); Frances McDormand (1957, cinema-tv) |
-| 06-24 | Ambrose Bierce (1842, literatura); Julia Kristeva (1941, literatura); Juan Manuel Fangio (1911, outros) |
+| 06-24 | Ambrose Bierce (1842, literatura); Julia Kristeva (1941, literatura); Juan Manuel Fangio (1911, esporte) |
 | 06-25 | George Orwell (1903, literatura); Antoni Gaudí (1852, desenho-artes); George Michael (1963, musica) |
-| 06-26 | Ariana Grande (1993, cinema-tv); Pearl S. Buck (1892, outros); Salvador Allende (1908, ciencia) |
+| 06-26 | Ariana Grande (1993, musica); Pearl S. Buck (1892, literatura); Salvador Allende (1908, outros) |
 | 06-27 | Helen Keller (1880, literatura); Isabelle Adjani (1955, cinema-tv); Raúl González (1977, esporte) |
 | 06-28 | Jean-Jacques Rousseau (1712, literatura); Luigi Pirandello (1867, literatura); Muhammad Yunus (1940, outros) |
 | 06-29 | Antoine de Saint-Exupéry (1900, literatura); Giacomo Leopardi (1798, literatura); Oriana Fallaci (1929, literatura) |
 | 06-30 | Michael Phelps (1985, esporte); Martin Weinek (1964, cinema-tv); Frédéric Bastiat (1801, literatura) |
-| 07-01 | Gottfried Leibniz (1646, literatura); Diana Princesa de Gales (1961, outros); Agnes Monica (1986, cinema-tv) |
+| 07-01 | Gottfried Leibniz (1646, literatura); Diana Princesa de Gales (1961, outros); Agnes Monica (1986, musica) |
 | 07-02 | Hermann Hesse (1877, literatura); Wisława Szymborska (1923, literatura); William Henry Bragg (1862, ciencia) |
-| 07-03 | Franz Kafka (1883, literatura); Tom Cruise (1962, cinema-tv); Sebastian Vettel (1987, outros) |
-| 07-04 | Giuseppe Garibaldi (1807, literatura); Nathaniel Hawthorne (1804, literatura); Gina Lollobrigida (1927, cinema-tv) |
-| 07-05 | Jean Cocteau (1889, cinema-tv); P. T. Barnum (1810, literatura); Hernán Crespo (1975, esporte) |
+| 07-03 | Franz Kafka (1883, literatura); Tom Cruise (1962, cinema-tv); Sebastian Vettel (1987, esporte) |
+| 07-04 | Giuseppe Garibaldi (1807, outros); Nathaniel Hawthorne (1804, literatura); Gina Lollobrigida (1927, cinema-tv) |
+| 07-05 | Jean Cocteau (1889, cinema-tv); P. T. Barnum (1810, outros); Hernán Crespo (1975, esporte) |
 | 07-06 | Frida Kahlo (1907, desenho-artes); Dalai Lama (1935, outros); Sylvester Stallone (1946, cinema-tv) |
-| 07-07 | Gustav Mahler (1860, musica); Ringo Starr (1940, outros); Robert A. Heinlein (1907, literatura) |
-| 07-08 | Jean de La Fontaine (1621, literatura); John Davison Rockefeller (1839, outros); Pyotr Kapitsa (1894, outros) |
-| 07-09 | Tom Hanks (1956, cinema-tv); Courtney Love (1964, cinema-tv); Amélie Nothomb (1966, literatura) |
-| 07-10 | Nikola Tesla (1856, ciencia); Marcel Proust (1871, literatura); Mahathir bin Mohamad (1925, ciencia) |
-| 07-11 | John Quincy Adams (1767, literatura); Giorgio Armani (1934, outros); Aleksandr Prokhorov (1916, ciencia) |
-| 07-12 | Pablo Neruda (1904, literatura); Malala Yousafzai (1997, literatura); Henry David Thoreau (1817, literatura) |
-| 07-13 | Harrison Ford (1942, cinema-tv); Wole Soyinka (1934, cinema-tv); Patrick Stewart (1940, cinema-tv) |
-| 07-14 | Ingmar Bergman (1918, cinema-tv); Isaac Bashevis Singer (1904, literatura); Gustav Klimt (1862, outros) |
-| 07-15 | Rembrandt (1606, outros); Jacques Derrida (1930, literatura); Walter Benjamin (1892, literatura) |
-| 07-16 | Roald Amundsen (1872, literatura); Larry Sanger (1968, ciencia); Gareth Bale (1989, esporte) |
+| 07-07 | Gustav Mahler (1860, musica); Ringo Starr (1940, musica); Robert A. Heinlein (1907, literatura) |
+| 07-08 | Jean de La Fontaine (1621, literatura); John Davison Rockefeller (1839, outros); Pyotr Kapitsa (1894, ciencia) |
+| 07-09 | Tom Hanks (1956, cinema-tv); Courtney Love (1964, musica); Amélie Nothomb (1966, literatura) |
+| 07-10 | Nikola Tesla (1856, ciencia); Marcel Proust (1871, literatura); Mahathir bin Mohamad (1925, outros) |
+| 07-11 | John Quincy Adams (1767, outros); Giorgio Armani (1934, outros); Aleksandr Prokhorov (1916, ciencia) |
+| 07-12 | Pablo Neruda (1904, literatura); Malala Yousafzai (1997, outros); Henry David Thoreau (1817, literatura) |
+| 07-13 | Harrison Ford (1942, cinema-tv); Wole Soyinka (1934, literatura); Patrick Stewart (1940, cinema-tv) |
+| 07-14 | Ingmar Bergman (1918, cinema-tv); Isaac Bashevis Singer (1904, literatura); Gustav Klimt (1862, desenho-artes) |
+| 07-15 | Rembrandt (1606, desenho-artes); Jacques Derrida (1930, literatura); Walter Benjamin (1892, literatura) |
+| 07-16 | Roald Amundsen (1872, outros); Larry Sanger (1968, ciencia); Gareth Bale (1989, esporte) |
 | 07-17 | Donald Sutherland (1935, cinema-tv); James Cagney (1899, cinema-tv); Camila do Reino Unido (1947, outros) |
 | 07-18 | Hendrik Lorentz (1853, ciencia); Priyanka Chopra (1982, cinema-tv); Vin Diesel (1967, cinema-tv) |
-| 07-19 | Vladimir Maiakovski (1893, cinema-tv); Edgar Degas (1834, literatura); Brian May (1947, cinema-tv) |
-| 07-20 | Gregor Mendel (1822, outros); Gisele Bündchen (1980, cinema-tv, BR); Carlos Alazraqui (1962, cinema-tv) |
+| 07-19 | Vladimir Maiakovski (1893, literatura); Edgar Degas (1834, desenho-artes); Brian May (1947, musica) |
+| 07-20 | Gregor Mendel (1822, ciencia); Gisele Bündchen (1980, outros, BR); Carlos Alazraqui (1962, cinema-tv) |
 | 07-21 | Ernest Hemingway (1899, literatura); Robin Williams (1951, cinema-tv); Erling Haaland (2000, esporte) |
 | 07-22 | Selena Gomez (1992, cinema-tv); Gustav Ludwig Hertz (1887, ciencia); Willem Dafoe (1955, cinema-tv) |
 | 07-23 | Daniel Radcliffe (1989, cinema-tv); Philip Seymour Hoffman (1967, cinema-tv); Raymond Chandler (1888, literatura) |
 | 07-24 | Alexandre Dumas (1802, literatura); Jennifer Lopez (1969, cinema-tv); Henrik Pontoppidan (1857, literatura) |
-| 07-25 | Rosalind Franklin (1920, ciencia); Elias Canetti (1905, literatura); Arthur Balfour (1848, literatura) |
-| 07-26 | George Bernard Shaw (1856, literatura); Stanley Kubrick (1928, literatura); Carl Gustav Jung (1875, desenho-artes) |
-| 07-27 | Giosuè Carducci (1835, literatura); Jean Baudrillard (1929, ciencia); Murad IV (1612, literatura) |
-| 07-28 | Ludwig Feuerbach (1804, literatura); Jacqueline Kennedy Onassis (1929, literatura); Robert Hooke (1635, ciencia) |
-| 07-29 | Dag Hammarskjöld (1905, literatura); Fernando Alonso (1981, cinema-tv); Alexis de Tocqueville (1805, literatura) |
-| 07-30 | Henry Ford (1863, literatura); Arnold Schwarzenegger (1947, cinema-tv); Emily Brontë (1818, outros) |
-| 07-31 | J. K. Rowling (1965, outros); Milton Friedman (1912, outros); Louis de Funès (1914, cinema-tv) |
-| 08-01 | Herman Melville (1819, outros); Jean-Baptiste de Lamarck (1744, literatura); Pierre Bourdieu (1930, ciencia) |
-| 08-02 | Shimon Peres (1923, literatura); JD Vance (1984, literatura); Peter O'Toole (1932, cinema-tv) |
+| 07-25 | Rosalind Franklin (1920, ciencia); Elias Canetti (1905, literatura); Arthur Balfour (1848, outros) |
+| 07-26 | George Bernard Shaw (1856, literatura); Stanley Kubrick (1928, cinema-tv); Carl Gustav Jung (1875, desenho-artes) |
+| 07-27 | Giosuè Carducci (1835, literatura); Jean Baudrillard (1929, ciencia); Murad IV (1612, outros) |
+| 07-28 | Ludwig Feuerbach (1804, literatura); Jacqueline Kennedy Onassis (1929, outros); Robert Hooke (1635, ciencia) |
+| 07-29 | Dag Hammarskjöld (1905, outros); Fernando Alonso (1981, esporte); Alexis de Tocqueville (1805, literatura) |
+| 07-30 | Henry Ford (1863, outros); Arnold Schwarzenegger (1947, cinema-tv); Emily Brontë (1818, literatura) |
+| 07-31 | J. K. Rowling (1965, literatura); Milton Friedman (1912, ciencia); Louis de Funès (1914, cinema-tv) |
+| 08-01 | Herman Melville (1819, literatura); Jean-Baptiste de Lamarck (1744, ciencia); Pierre Bourdieu (1930, ciencia) |
+| 08-02 | Shimon Peres (1923, outros); JD Vance (1984, outros); Peter O'Toole (1932, cinema-tv) |
 | 08-03 | James Hetfield (1963, musica); Evangeline Lilly (1979, cinema-tv); Martin Sheen (1940, cinema-tv) |
-| 08-04 | Louis Armstrong (1901, cinema-tv); Percy Bysshe Shelley (1792, literatura); Knut Hamsun (1859, literatura) |
-| 08-05 | Neil Armstrong (1930, outros); Guy de Maupassant (1850, literatura); Ilya Yefimovich Repin (1844, outros) |
-| 08-06 | Andy Warhol (1928, outros); Alexander Fleming (1881, ciencia); Alfred Tennyson (1809, literatura) |
+| 08-04 | Louis Armstrong (1901, musica); Percy Bysshe Shelley (1792, literatura); Knut Hamsun (1859, literatura) |
+| 08-05 | Neil Armstrong (1930, outros); Guy de Maupassant (1850, literatura); Ilya Yefimovich Repin (1844, desenho-artes) |
+| 08-06 | Andy Warhol (1928, desenho-artes); Alexander Fleming (1881, ciencia); Alfred Tennyson (1809, literatura) |
 | 08-07 | Caetano Veloso (1942, musica, BR); Charlize Theron (1975, cinema-tv); Mata Hari (1876, outros) |
-| 08-08 | Paul Dirac (1902, outros); Shmuel Yosef Agnon (1887, literatura); Emiliano Zapata (1879, outros) |
-| 08-09 | Whitney Houston (1963, cinema-tv); Jean Piaget (1896, ciencia); Gillian Anderson (1968, cinema-tv) |
-| 08-10 | Herbert Hoover (1874, literatura); Antonio Banderas (1960, cinema-tv); Camilo Benso conde de Cavour (1810, literatura) |
-| 08-11 | Edgar von Wahl (1867, outros); Steve Wozniak (1950, cinema-tv); Chris Hemsworth (1983, cinema-tv) |
+| 08-08 | Paul Dirac (1902, ciencia); Shmuel Yosef Agnon (1887, literatura); Emiliano Zapata (1879, outros) |
+| 08-09 | Whitney Houston (1963, musica); Jean Piaget (1896, ciencia); Gillian Anderson (1968, cinema-tv) |
+| 08-10 | Herbert Hoover (1874, outros); Antonio Banderas (1960, cinema-tv); Camilo Benso conde de Cavour (1810, outros) |
+| 08-11 | Edgar von Wahl (1867, outros); Steve Wozniak (1950, outros); Chris Hemsworth (1983, cinema-tv) |
 | 08-12 | Erwin Schrödinger (1887, ciencia); Jacinto Benavente (1866, literatura); Mario Balotelli (1990, esporte) |
 | 08-13 | Alfred Hitchcock (1899, cinema-tv); Frederick Sanger (1918, ciencia); Sridevi (1963, cinema-tv) |
 | 08-14 | Halle Berry (1966, cinema-tv); Mila Kunis (1983, cinema-tv); John Galsworthy (1867, literatura) |
 | 08-15 | Walter Scott (1771, literatura); Jennifer Lawrence (1990, cinema-tv); Sri Aurobindo (1872, literatura) |
-| 08-16 | Madonna (1958, cinema-tv); James Cameron (1954, cinema-tv); Charles Bukowski (1920, cinema-tv) |
+| 08-16 | Madonna (1958, musica); James Cameron (1954, cinema-tv); Charles Bukowski (1920, literatura) |
 | 08-17 | Robert De Niro (1943, cinema-tv); Herta Müller (1953, literatura); Mae West (1893, cinema-tv) |
 | 08-18 | Robert Redford (1936, cinema-tv); Edward Norton (1969, cinema-tv); Patrick Swayze (1952, cinema-tv) |
 | 08-19 | Bill Clinton (1946, outros); Coco Chanel (1883, outros); John Dryden (1631, literatura) |
-| 08-20 | Benjamin Harrison (1833, literatura); Demi Lovato (1992, cinema-tv); Andrew Garfield (1983, cinema-tv) |
-| 08-21 | Usain Bolt (1986, outros); Robert Lewandowski (1988, esporte); Sergey Brin (1973, outros) |
+| 08-20 | Benjamin Harrison (1833, outros); Demi Lovato (1992, musica); Andrew Garfield (1983, cinema-tv) |
+| 08-21 | Usain Bolt (1986, esporte); Robert Lewandowski (1988, esporte); Sergey Brin (1973, outros) |
 | 08-22 | Claude Debussy (1862, musica); Ray Bradbury (1920, literatura); Jules Michelet (1798, literatura) |
-| 08-23 | Gene Kelly (1912, cinema-tv); Georges Cuvier (1769, literatura); Konstantin Novoselov (1974, ciencia) |
+| 08-23 | Gene Kelly (1912, cinema-tv); Georges Cuvier (1769, ciencia); Konstantin Novoselov (1974, ciencia) |
 | 08-24 | Jorge Luis Borges (1899, literatura); Paulo Coelho (1947, literatura, BR); Rupert Grint (1988, cinema-tv) |
 | 08-25 | Sean Connery (1930, cinema-tv); Johann Gottfried von Herder (1744, literatura); Tim Burton (1958, cinema-tv) |
-| 08-26 | Madre Teresa de Calcutá (1910, musica); Antoine Lavoisier (1743, literatura); Chris Pine (1980, cinema-tv) |
+| 08-26 | Madre Teresa de Calcutá (1910, outros); Antoine Lavoisier (1743, ciencia); Chris Pine (1980, cinema-tv) |
 | 08-27 | Hegel (1770, literatura); Lyndon B. Johnson (1908, outros); Ivan Franko (1856, literatura) |
 | 08-28 | Johann Wolfgang von Goethe (1749, literatura); Jack Black (1969, cinema-tv); Shania Twain (1965, musica) |
-| 08-29 | Michael Jackson (1958, musica); John McCain (1936, literatura); Maurice Maeterlinck (1862, literatura) |
+| 08-29 | Michael Jackson (1958, musica); John McCain (1936, outros); Maurice Maeterlinck (1862, literatura) |
 | 08-30 | Warren Buffett (1930, outros); Mary Shelley (1797, literatura); Cameron Diaz (1972, cinema-tv) |
 | 08-31 | Maria Montessori (1870, ciencia); Richard Gere (1949, cinema-tv); Hermann von Helmholtz (1821, ciencia) |
-| 09-01 | Zendaya (1996, musica); Annie Ernaux (1940, outros); Edgar Rice Burroughs (1875, literatura) |
-| 09-02 | Keanu Reeves (1964, cinema-tv); Salma Hayek (1966, cinema-tv); Wilhelm Ostwald (1853, outros) |
+| 09-01 | Zendaya (1996, cinema-tv); Annie Ernaux (1940, literatura); Edgar Rice Burroughs (1875, literatura) |
+| 09-02 | Keanu Reeves (1964, cinema-tv); Salma Hayek (1966, cinema-tv); Wilhelm Ostwald (1853, ciencia) |
 | 09-03 | Jean Perrin (1870, ciencia); Carl David Anderson (1905, ciencia); Charlie Sheen (1965, cinema-tv) |
-| 09-04 | François-René de Chateaubriand (1768, literatura); Anton Bruckner (1824, outros); Antonin Artaud (1896, cinema-tv) |
-| 09-05 | Luís XIV de França (1638, cinema-tv); Freddie Mercury (1946, literatura); Caspar David Friedrich (1774, outros) |
-| 09-06 | John Dalton (1766, ciencia); Jane Addams (1860, literatura); Idris Elba (1972, cinema-tv) |
+| 09-04 | François-René de Chateaubriand (1768, literatura); Anton Bruckner (1824, musica); Antonin Artaud (1896, literatura) |
+| 09-05 | Luís XIV de França (1638, outros); Freddie Mercury (1946, musica); Caspar David Friedrich (1774, desenho-artes) |
+| 09-06 | John Dalton (1766, ciencia); Jane Addams (1860, outros); Idris Elba (1972, cinema-tv) |
 | 09-07 | Elizabeth I (1533, politica); Buddy Holly (1936, musica); Gloria Gaynor (1943, musica) |
-| 09-08 | John Locke (1632, ciencia); Antonín Dvořák (1841, outros); Frédéric Mistral (1830, literatura) |
-| 09-09 | Lila Downs (1968, cinema-tv); Luka Modrić (1985, esporte); Adam Sandler (1966, cinema-tv) |
+| 09-08 | John Locke (1632, ciencia); Antonín Dvořák (1841, musica); Frédéric Mistral (1830, literatura) |
+| 09-09 | Lila Downs (1968, musica); Luka Modrić (1985, esporte); Adam Sandler (1966, cinema-tv) |
 | 09-10 | Jack Ma (1964, outros); Arthur Holly Compton (1892, ciencia); Colin Firth (1960, cinema-tv) |
-| 09-11 | Sung Jae-ki (1967, outros); Franz Beckenbauer (1945, musica); D. H. Lawrence (1885, literatura) |
-| 09-12 | Stanisław Lem (1921, ciencia); Paul Walker (1973, cinema-tv); Emmy Rossum (1986, cinema-tv) |
+| 09-11 | Sung Jae-ki (1967, outros); Franz Beckenbauer (1945, esporte); D. H. Lawrence (1885, literatura) |
+| 09-12 | Stanisław Lem (1921, literatura); Paul Walker (1973, cinema-tv); Emmy Rossum (1986, cinema-tv) |
 | 09-13 | Roald Dahl (1916, literatura); Thomas Müller (1989, esporte); Claudette Colbert (1903, cinema-tv) |
-| 09-14 | Leão XIV (1955, ciencia); Alexander von Humboldt (1769, ciencia); Amy Winehouse (1983, musica) |
-| 09-15 | Agatha Christie (1890, literatura); William Howard Taft (1857, literatura); François de La Rochefoucauld (1613, literatura) |
+| 09-14 | Leão XIV (1955, outros); Alexander von Humboldt (1769, ciencia); Amy Winehouse (1983, musica) |
+| 09-15 | Agatha Christie (1890, literatura); William Howard Taft (1857, outros); François de La Rochefoucauld (1613, literatura) |
 | 09-16 | Lauren Bacall (1924, cinema-tv); Frans Eemil Sillanpää (1888, literatura); Albert Szent-Györgyi (1893, ciencia) |
-| 09-17 | Narendra Modi (1950, literatura); Bernhard Riemann (1826, ciencia); Anastacia (1968, musica) |
-| 09-18 | Anna Netrebko (1971, cinema-tv); Samuel Johnson (1709, outros); Ronaldo Nazário (1976, esporte, BR) |
-| 09-19 | William Golding (1911, literatura); Jeremy Irons (1948, cinema-tv); Masatoshi Koshiba (1926, outros) |
-| 09-20 | George R. R. Martin (1948, literatura); Upton Sinclair (1878, literatura); Chulalongkorn (1853, literatura) |
-| 09-21 | H. G. Wells (1866, literatura); Kwame Nkrumah (1909, literatura); Stephen King (1947, cinema-tv) |
-| 09-22 | Michael Faraday (1791, literatura); Thiago Silva (1984, esporte, BR); Saul Perlmutter (1959, outros) |
+| 09-17 | Narendra Modi (1950, outros); Bernhard Riemann (1826, ciencia); Anastacia (1968, musica) |
+| 09-18 | Anna Netrebko (1971, musica); Samuel Johnson (1709, literatura); Ronaldo Nazário (1976, esporte, BR) |
+| 09-19 | William Golding (1911, literatura); Jeremy Irons (1948, cinema-tv); Masatoshi Koshiba (1926, ciencia) |
+| 09-20 | George R. R. Martin (1948, literatura); Upton Sinclair (1878, literatura); Chulalongkorn (1853, outros) |
+| 09-21 | H. G. Wells (1866, literatura); Kwame Nkrumah (1909, outros); Stephen King (1947, literatura) |
+| 09-22 | Michael Faraday (1791, ciencia); Thiago Silva (1984, esporte, BR); Saul Perlmutter (1959, ciencia) |
 | 09-23 | Bruce Springsteen (1949, musica); Ray Charles (1930, musica); Jaroslav Seifert (1901, literatura) |
 | 09-24 | F. Scott Fitzgerald (1896, literatura); Horace Walpole (1717, literatura); Howard Florey (1898, ciencia) |
 | 09-25 | William Faulkner (1897, literatura); Will Smith (1968, cinema-tv); Lu Xun (1881, literatura) |
-| 09-26 | T. S. Eliot (1888, literatura); Serena Williams (1981, cinema-tv); Ivan Pavlov (1849, ciencia) |
-| 09-27 | Avril Lavigne (1984, cinema-tv); Gwyneth Paltrow (1972, cinema-tv); Francesco Totti (1976, esporte) |
+| 09-26 | T. S. Eliot (1888, literatura); Serena Williams (1981, esporte); Ivan Pavlov (1849, ciencia) |
+| 09-27 | Avril Lavigne (1984, musica); Gwyneth Paltrow (1972, cinema-tv); Francesco Totti (1976, esporte) |
 | 09-28 | Georges Clemenceau (1841, outros); Marcello Mastroianni (1924, cinema-tv); Prosper Mérimée (1803, literatura) |
-| 09-29 | Enrico Fermi (1901, ciencia); Michelle Bachelet (1951, ciencia); Ian McShane (1942, cinema-tv) |
+| 09-29 | Enrico Fermi (1901, ciencia); Michelle Bachelet (1951, outros); Ian McShane (1942, cinema-tv) |
 | 09-30 | Monica Bellucci (1964, cinema-tv); Elie Wiesel (1928, literatura); Truman Capote (1924, literatura) |
-| 10-01 | Jimmy Carter (1924, literatura); Julie Andrews (1935, cinema-tv); Paulo I da Rússia (1754, outros) |
-| 10-02 | Mahatma Gandhi (1869, literatura); Graham Greene (1904, literatura); Sting (1951, cinema-tv) |
-| 10-03 | Zlatan Ibrahimović (1981, cinema-tv); Serguei Iessienin (1895, literatura); Louis Aragon (1897, literatura) |
+| 10-01 | Jimmy Carter (1924, outros); Julie Andrews (1935, cinema-tv); Paulo I da Rússia (1754, outros) |
+| 10-02 | Mahatma Gandhi (1869, outros); Graham Greene (1904, literatura); Sting (1951, musica) |
+| 10-03 | Zlatan Ibrahimović (1981, esporte); Serguei Iessienin (1895, literatura); Louis Aragon (1897, literatura) |
 | 10-04 | Susan Sarandon (1946, cinema-tv); Buster Keaton (1895, cinema-tv); Charlton Heston (1923, cinema-tv) |
 | 10-05 | Denis Diderot (1713, literatura); Václav Havel (1936, literatura); Kate Winslet (1975, cinema-tv) |
-| 10-06 | Le Corbusier (1887, literatura); Thor Heyerdahl (1914, literatura); Luís Filipe I de França (1773, outros) |
+| 10-06 | Le Corbusier (1887, desenho-artes); Thor Heyerdahl (1914, outros); Luís Filipe I de França (1773, outros) |
 | 10-07 | Niels Bohr (1885, ciencia); Desmond Tutu (1931, outros); Diego Costa (1988, esporte, BR) |
-| 10-08 | Sigourney Weaver (1949, cinema-tv); Ursula von der Leyen (1958, ciencia); Matt Damon (1970, cinema-tv) |
-| 10-09 | John Lennon (1940, cinema-tv); Max von Laue (1879, ciencia); Léopold Sédar Senghor (1906, outros) |
-| 10-10 | Giuseppe Verdi (1813, literatura); Ivo Andrić (1892, literatura); Harold Pinter (1930, cinema-tv) |
+| 10-08 | Sigourney Weaver (1949, cinema-tv); Ursula von der Leyen (1958, outros); Matt Damon (1970, cinema-tv) |
+| 10-09 | John Lennon (1940, musica); Max von Laue (1879, ciencia); Léopold Sédar Senghor (1906, outros) |
+| 10-10 | Giuseppe Verdi (1813, musica); Ivo Andrić (1892, literatura); Harold Pinter (1930, literatura) |
 | 10-11 | Eleanor Roosevelt (1884, outros); Amitabh Bachchan (1942, cinema-tv); François Mauriac (1885, literatura) |
-| 10-12 | Hugh Jackman (1968, cinema-tv); Eugenio Montale (1896, literatura); Pedro I do Brasil (1798, literatura) |
-| 10-13 | Alexandria Ocasio-Cortez (1989, outros); Jamal Khashoggi (1958, literatura); Sacha Baron Cohen (1971, cinema-tv) |
-| 10-14 | Dwight D. Eisenhower (1890, literatura); Hannah Arendt (1906, literatura); Mohammad Khatami (1943, literatura) |
+| 10-12 | Hugh Jackman (1968, cinema-tv); Eugenio Montale (1896, literatura); Pedro I do Brasil (1798, outros) |
+| 10-13 | Alexandria Ocasio-Cortez (1989, outros); Jamal Khashoggi (1958, outros); Sacha Baron Cohen (1971, cinema-tv) |
+| 10-14 | Dwight D. Eisenhower (1890, outros); Hannah Arendt (1906, literatura); Mohammad Khatami (1943, outros) |
 | 10-15 | Friedrich Nietzsche (1844, literatura); Mikhail Lérmontov (1814, literatura); Mesut Özil (1988, esporte) |
 | 10-16 | Günter Grass (1927, literatura); Eugene O'Neill (1888, literatura); Naomi Ōsaka (1997, esporte) |
-| 10-17 | Eminem (1972, cinema-tv); Papa João Paulo I (1912, literatura); Arthur Miller (1915, literatura) |
-| 10-18 | Henri Bergson (1859, literatura); Martina Navrátilová (1956, literatura); Jean-Claude Van Damme (1960, cinema-tv) |
-| 10-19 | Miguel Ángel Asturias (1899, literatura); Subrahmanyan Chandrasekhar (1910, ciencia); John le Carré (1931, cinema-tv) |
-| 10-20 | Kamala Harris (1964, literatura); Arthur Rimbaud (1854, literatura); Elfriede Jelinek (1946, literatura) |
-| 10-21 | Alfred Nobel (1833, ciencia); Samuel Taylor Coleridge (1772, literatura); Kim Kardashian (1980, cinema-tv) |
-| 10-22 | Doris Lessing (1919, literatura); Franz Liszt (1811, literatura); Ivan Bunin (1870, literatura) |
+| 10-17 | Eminem (1972, musica); Papa João Paulo I (1912, outros); Arthur Miller (1915, literatura) |
+| 10-18 | Henri Bergson (1859, literatura); Martina Navrátilová (1956, esporte); Jean-Claude Van Damme (1960, cinema-tv) |
+| 10-19 | Miguel Ángel Asturias (1899, literatura); Subrahmanyan Chandrasekhar (1910, ciencia); John le Carré (1931, literatura) |
+| 10-20 | Kamala Harris (1964, outros); Arthur Rimbaud (1854, literatura); Elfriede Jelinek (1946, literatura) |
+| 10-21 | Alfred Nobel (1833, ciencia); Samuel Taylor Coleridge (1772, literatura); Kim Kardashian (1980, outros) |
+| 10-22 | Doris Lessing (1919, literatura); Franz Liszt (1811, musica); Ivan Bunin (1870, literatura) |
 | 10-23 | Pele (1940, esporte, BR); Ang Lee (1954, cinema-tv); Ryan Reynolds (1976, cinema-tv) |
-| 10-24 | Anton van Leeuwenhoek (1632, ciencia); Wayne Rooney (1985, esporte); Drake (1986, cinema-tv) |
-| 10-25 | Pablo Picasso (1881, literatura); Katy Perry (1984, cinema-tv); Georges Bizet (1838, musica) |
+| 10-24 | Anton van Leeuwenhoek (1632, ciencia); Wayne Rooney (1985, esporte); Drake (1986, musica) |
+| 10-25 | Pablo Picasso (1881, desenho-artes); Katy Perry (1984, musica); Georges Bizet (1838, musica) |
 | 10-26 | Bob Hoskins (1942, cinema-tv); Seth MacFarlane (1973, cinema-tv); Helmuth von Moltke (1800, outros) |
-| 10-27 | Theodore Roosevelt (1858, literatura); James Cook (1728, outros); Sylvia Plath (1932, literatura) |
+| 10-27 | Theodore Roosevelt (1858, outros); James Cook (1728, outros); Sylvia Plath (1932, literatura) |
 | 10-28 | Bill Gates (1955, outros); Julia Roberts (1967, cinema-tv); Joaquin Phoenix (1974, cinema-tv) |
-| 10-29 | Ellen Johnson Sirleaf (1938, literatura); Winona Ryder (1971, cinema-tv); Edwin van der Sar (1970, esporte) |
-| 10-30 | John Adams (1735, literatura); Ezra Pound (1885, literatura); Paul Valéry (1871, literatura) |
-| 10-31 | Katsushika Hokusai (1760, outros); John Keats (1795, ciencia); Johannes Vermeer (1632, outros) |
+| 10-29 | Ellen Johnson Sirleaf (1938, outros); Winona Ryder (1971, cinema-tv); Edwin van der Sar (1970, esporte) |
+| 10-30 | John Adams (1735, outros); Ezra Pound (1885, literatura); Paul Valéry (1871, literatura) |
+| 10-31 | Katsushika Hokusai (1760, desenho-artes); John Keats (1795, literatura); Johannes Vermeer (1632, desenho-artes) |
 | 11-01 | Aishwarya Rai (1973, cinema-tv); Edward Said (1935, literatura); Alfred Wegener (1880, ciencia) |
 | 11-02 | Shahrukh Khan (1965, cinema-tv); Maria Antonieta (1755, outros); George Boole (1815, ciencia) |
-| 11-03 | Kendall Jenner (1995, cinema-tv); Amartya Sen (1933, literatura); André Malraux (1901, literatura) |
+| 11-03 | Kendall Jenner (1995, outros); Amartya Sen (1933, ciencia); André Malraux (1901, literatura) |
 | 11-04 | Laura Bush (1946, outros); Matthew McConaughey (1969, cinema-tv); Luís Figo (1972, esporte) |
 | 11-05 | Vivien Leigh (1913, cinema-tv); Bryan Adams (1959, musica); Vandana Shiva (1952, literatura) |
-| 11-06 | Sally Field (1946, musica); Robert Musil (1880, literatura); Conchita Wurst (1988, musica) |
-| 11-07 | Albert Camus (1913, cinema-tv); Leon Trótski (1879, literatura); Chandrasekhara Venkata Raman (1888, ciencia) |
+| 11-06 | Sally Field (1946, cinema-tv); Robert Musil (1880, literatura); Conchita Wurst (1988, musica) |
+| 11-07 | Albert Camus (1913, literatura); Leon Trótski (1879, outros); Chandrasekhara Venkata Raman (1888, ciencia) |
 | 11-08 | Alain Delon (1935, cinema-tv); Kazuo Ishiguro (1954, literatura); Bram Stoker (1847, literatura) |
-| 11-09 | Ivan Turgueniev (1818, literatura); Carl Sagan (1934, literatura); Muhammad Iqbal (1877, literatura) |
-| 11-10 | Friedrich Schiller (1759, ciencia); Mikhail Kalashnikov (1919, outros); Ennio Morricone (1928, musica) |
+| 11-09 | Ivan Turgueniev (1818, literatura); Carl Sagan (1934, ciencia); Muhammad Iqbal (1877, literatura) |
+| 11-10 | Friedrich Schiller (1759, literatura); Mikhail Kalashnikov (1919, outros); Ennio Morricone (1928, musica) |
 | 11-11 | Fiódor Dostoiévski (1821, literatura); Leonardo DiCaprio (1974, cinema-tv); Kurt Vonnegut (1922, literatura) |
-| 11-12 | Sun Yat-sen (1866, ciencia); Auguste Rodin (1840, outros); Hassan Rohani (1948, literatura) |
+| 11-12 | Sun Yat-sen (1866, outros); Auguste Rodin (1840, desenho-artes); Hassan Rohani (1948, outros) |
 | 11-13 | Robert Louis Stevenson (1850, literatura); Whoopi Goldberg (1955, cinema-tv); Garry Marshall (1934, cinema-tv) |
-| 11-14 | Jawaharlal Nehru (1889, literatura); Carlos III do Reino Unido (1948, literatura); Claude Monet (1840, desenho-artes) |
-| 11-15 | Gerhart Hauptmann (1862, literatura); William Herschel (1738, musica); Erwin Rommel (1891, outros) |
+| 11-14 | Jawaharlal Nehru (1889, outros); Carlos III do Reino Unido (1948, outros); Claude Monet (1840, desenho-artes) |
+| 11-15 | Gerhart Hauptmann (1862, literatura); William Herschel (1738, ciencia); Erwin Rommel (1891, outros) |
 | 11-16 | José Saramago (1922, literatura); Jean Le Rond d Alembert (1717, literatura); Chinua Achebe (1930, literatura) |
 | 11-17 | Martin Scorsese (1942, cinema-tv); Eugene Paul Wigner (1902, ciencia); Rachel McAdams (1978, cinema-tv) |
 | 11-18 | Margaret Atwood (1939, literatura); Qaboos bin Said Al Said (1940, outros); Louis Daguerre (1787, desenho-artes) |
-| 11-19 | Indira Gandhi (1917, literatura); James A. Garfield (1831, literatura); Jodie Foster (1962, cinema-tv) |
-| 11-20 | Joe Biden (1942, literatura); Selma Lagerlöf (1858, outros); Nadine Gordimer (1923, literatura) |
-| 11-21 | Voltaire (1694, literatura); Papa Bento XV (1854, outros); Björk (1965, cinema-tv) |
+| 11-19 | Indira Gandhi (1917, outros); James A. Garfield (1831, outros); Jodie Foster (1962, cinema-tv) |
+| 11-20 | Joe Biden (1942, outros); Selma Lagerlöf (1858, literatura); Nadine Gordimer (1923, literatura) |
+| 11-21 | Voltaire (1694, literatura); Papa Bento XV (1854, outros); Björk (1965, musica) |
 | 11-22 | Scarlett Johansson (1984, cinema-tv); André Gide (1869, literatura); George Eliot (1819, literatura) |
-| 11-23 | Miley (1992, cinema-tv); Johannes Diderik van der Waals (1837, outros); Joan Fuster (1922, literatura) |
-| 11-24 | Baruch Espinoza (1632, ciencia); Dale Carnegie (1888, outros); Arundhati Roy (1961, cinema-tv) |
-| 11-25 | Papa João XXIII (1881, outros); Andrew Carnegie (1835, literatura); Karl Benz (1844, ciencia) |
-| 11-26 | Tina Turner (1939, cinema-tv); Ferdinand de Saussure (1857, outros); Eugène Ionesco (1909, outros) |
+| 11-23 | Miley (1992, cinema-tv); Johannes Diderik van der Waals (1837, ciencia); Joan Fuster (1922, literatura) |
+| 11-24 | Baruch Espinoza (1632, ciencia); Dale Carnegie (1888, outros); Arundhati Roy (1961, literatura) |
+| 11-25 | Papa João XXIII (1881, outros); Andrew Carnegie (1835, outros); Karl Benz (1844, ciencia) |
+| 11-26 | Tina Turner (1939, musica); Ferdinand de Saussure (1857, outros); Eugène Ionesco (1909, literatura) |
 | 11-27 | Bruce Lee (1940, cinema-tv); Jimi Hendrix (1942, musica); Han Kang (1970, literatura) |
-| 11-28 | Friedrich Engels (1820, literatura); William Blake (1757, literatura); Stefan Zweig (1881, literatura) |
+| 11-28 | Friedrich Engels (1820, outros); William Blake (1757, literatura); Stefan Zweig (1881, literatura) |
 | 11-29 | C. S. Lewis (1898, literatura); Jacques Chirac (1932, politica); Don Cheadle (1964, cinema-tv) |
-| 11-30 | Mark Twain (1835, outros); Jonathan Swift (1667, literatura); Woody Allen (1935, cinema-tv) |
+| 11-30 | Mark Twain (1835, literatura); Jonathan Swift (1667, literatura); Woody Allen (1935, cinema-tv) |
 | 12-01 | Nikolai Lobachevsky (1792, ciencia); Bette Midler (1945, cinema-tv); Salvatore Schillaci (1964, esporte) |
-| 12-02 | Britney Spears (1981, cinema-tv); Maria Callas (1923, cinema-tv); Nelly Furtado (1978, cinema-tv) |
+| 12-02 | Britney Spears (1981, musica); Maria Callas (1923, musica); Nelly Furtado (1978, musica) |
 | 12-03 | Joseph Conrad (1857, literatura); Julianne Moore (1960, cinema-tv); Ozzy Osbourne (1948, musica) |
-| 12-04 | Rainer Maria Rilke (1875, literatura); Thomas Carlyle (1795, outros); Wassily Kandinsky (1866, outros) |
-| 12-05 | Walt Disney (1901, cinema-tv); Martin Van Buren (1782, literatura); Bhumibol Adulyadej (1927, outros) |
+| 12-04 | Rainer Maria Rilke (1875, literatura); Thomas Carlyle (1795, literatura); Wassily Kandinsky (1866, desenho-artes) |
+| 12-05 | Walt Disney (1901, cinema-tv); Martin Van Buren (1782, outros); Bhumibol Adulyadej (1927, outros) |
 | 12-06 | Peter Handke (1942, literatura); Max Müller (1823, literatura); Geoffrey Hinton (1947, ciencia) |
 | 12-07 | Noam Chomsky (1928, literatura); John Terry (1980, esporte); Nicholas Hoult (1989, cinema-tv) |
-| 12-08 | Jim Morrison (1943, cinema-tv); Bjørnstjerne Bjørnson (1832, literatura); Jean Sibelius (1865, musica) |
-| 12-09 | John Milton (1608, literatura); Piotr Kropotkin (1842, literatura); Kirk Douglas (1916, cinema-tv) |
+| 12-08 | Jim Morrison (1943, musica); Bjørnstjerne Bjørnson (1832, literatura); Jean Sibelius (1865, musica) |
+| 12-09 | John Milton (1608, literatura); Piotr Kropotkin (1842, outros); Kirk Douglas (1916, cinema-tv) |
 | 12-10 | Ada Lovelace (1815, ciencia); Clarice Lispector (1920, literatura, BR); Emily Dickinson (1830, literatura) |
-| 12-11 | Naguib Mahfouz (1911, literatura); Alexander Soljenítsin (1918, outros); Hector Berlioz (1803, literatura) |
-| 12-12 | Gustave Flaubert (1821, literatura); Frank Sinatra (1915, cinema-tv); Edvard Munch (1863, desenho-artes) |
-| 12-13 | Taylor Swift (1989, cinema-tv); Heinrich Heine (1797, literatura); Christopher Plummer (1929, cinema-tv) |
+| 12-11 | Naguib Mahfouz (1911, literatura); Alexander Soljenítsin (1918, literatura); Hector Berlioz (1803, musica) |
+| 12-12 | Gustave Flaubert (1821, literatura); Frank Sinatra (1915, musica); Edvard Munch (1863, desenho-artes) |
+| 12-13 | Taylor Swift (1989, musica); Heinrich Heine (1797, literatura); Christopher Plummer (1929, cinema-tv) |
 | 12-14 | Vanessa Hudgens (1988, cinema-tv); Michael Owen (1979, esporte); Raj Kapoor (1924, cinema-tv) |
-| 12-15 | Ludwik Lejzer Zamenhof (1859, ciencia); Antoine Henri Becquerel (1852, ciencia); Gustave Eiffel (1832, desenho-artes) |
+| 12-15 | Ludwik Lejzer Zamenhof (1859, outros); Antoine Henri Becquerel (1852, ciencia); Gustave Eiffel (1832, desenho-artes) |
 | 12-16 | Ludwig van Beethoven (1770, musica); Jane Austen (1775, literatura); Arthur C. Clarke (1917, literatura) |
-| 12-17 | Papa Francisco (1936, literatura); Humphry Davy (1778, literatura); Milla Jovovich (1975, cinema-tv) |
-| 12-18 | Steven Spielberg (1946, cinema-tv); Brad Pitt (1963, cinema-tv); Christina Aguilera (1980, cinema-tv) |
-| 12-19 | Édith Piaf (1915, cinema-tv); Albert Abraham Michelson (1852, ciencia); Jake Gyllenhaal (1980, cinema-tv) |
+| 12-17 | Papa Francisco (1936, outros); Humphry Davy (1778, ciencia); Milla Jovovich (1975, cinema-tv) |
+| 12-18 | Steven Spielberg (1946, cinema-tv); Brad Pitt (1963, cinema-tv); Christina Aguilera (1980, musica) |
+| 12-19 | Édith Piaf (1915, musica); Albert Abraham Michelson (1852, ciencia); Jake Gyllenhaal (1980, cinema-tv) |
 | 12-20 | Kylian Mbappé (1998, esporte); Abdulrazak Gurnah (1948, literatura); Ashley Cole (1980, esporte) |
-| 12-21 | Jane Fonda (1937, cinema-tv); Heinrich Böll (1917, literatura); Frank Zappa (1940, cinema-tv) |
+| 12-21 | Jane Fonda (1937, cinema-tv); Heinrich Böll (1917, literatura); Frank Zappa (1940, musica) |
 | 12-22 | Basshunter (1984, musica); Jean Racine (1639, literatura); Srinivāsa Rāmānujan (1887, ciencia) |
-| 12-23 | Helmut Schmidt (1918, literatura); Juan Ramón Jiménez (1881, literatura); Jean-François Champollion (1790, outros) |
-| 12-24 | James Prescott Joule (1818, ciencia); Atal Bihari Vajpayee (1924, literatura); Ava Gardner (1922, cinema-tv) |
-| 12-25 | Justin Trudeau (1971, cinema-tv); Humphrey Bogart (1899, cinema-tv); Papa Pio VI (1717, outros) |
-| 12-26 | Charles Babbage (1791, literatura); Henry Miller (1891, literatura); Jared Leto (1971, cinema-tv) |
+| 12-23 | Helmut Schmidt (1918, outros); Juan Ramón Jiménez (1881, literatura); Jean-François Champollion (1790, ciencia) |
+| 12-24 | James Prescott Joule (1818, ciencia); Atal Bihari Vajpayee (1924, outros); Ava Gardner (1922, cinema-tv) |
+| 12-25 | Justin Trudeau (1971, outros); Humphrey Bogart (1899, cinema-tv); Papa Pio VI (1717, outros) |
+| 12-26 | Charles Babbage (1791, ciencia); Henry Miller (1891, literatura); Jared Leto (1971, cinema-tv) |
 | 12-27 | Louis Pasteur (1822, ciencia); Marlene Dietrich (1901, cinema-tv); Salman Khan (1965, cinema-tv) |
-| 12-28 | Woodrow Wilson (1856, outros); Linus Torvalds (1969, literatura); John von Neumann (1903, ciencia) |
-| 12-29 | Jon Voight (1938, cinema-tv); William Ewart Gladstone (1809, literatura); Jude Law (1972, cinema-tv) |
-| 12-30 | Rudyard Kipling (1865, literatura); LeBron James (1984, cinema-tv); Tiger Woods (1975, literatura) |
-| 12-31 | Henri Matisse (1869, outros); Anthony Hopkins (1937, cinema-tv); Alex Ferguson (1941, literatura) |
+| 12-28 | Woodrow Wilson (1856, outros); Linus Torvalds (1969, ciencia); John von Neumann (1903, ciencia) |
+| 12-29 | Jon Voight (1938, cinema-tv); William Ewart Gladstone (1809, outros); Jude Law (1972, cinema-tv) |
+| 12-30 | Rudyard Kipling (1865, literatura); LeBron James (1984, esporte); Tiger Woods (1975, esporte) |
+| 12-31 | Henri Matisse (1869, desenho-artes); Anthony Hopkins (1937, cinema-tv); Alex Ferguson (1941, esporte) |

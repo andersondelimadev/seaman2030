@@ -37,12 +37,12 @@
     {
       "nome": "J. R. R. Tolkien",
       "ano": 1892,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Michael Schumacher",
       "ano": 1969,
-      "area": "outros"
+      "area": "esporte"
     },
     {
       "nome": "Mel Gibson",
@@ -115,7 +115,7 @@
     {
       "nome": "Lewis Hamilton",
       "ano": 1985,
-      "area": "outros"
+      "area": "esporte"
     }
   ],
   "01-08": [
@@ -156,7 +156,7 @@
     {
       "nome": "Donald Knuth",
       "ano": 1938,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Robert Woodrow Wilson",
@@ -178,12 +178,12 @@
     {
       "nome": "Alexander Hamilton",
       "ano": 1757,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Kailash Satyarthi",
       "ano": 1954,
-      "area": "ciencia"
+      "area": "outros"
     }
   ],
   "01-12": [
@@ -212,7 +212,7 @@
     {
       "nome": "Wilhelm Wien",
       "ano": 1864,
-      "area": "outros"
+      "area": "ciencia"
     },
     {
       "nome": "Sydney Brenner",
@@ -229,7 +229,7 @@
     {
       "nome": "Yukio Mishima",
       "ano": 1925,
-      "area": "cinema-tv"
+      "area": "literatura"
     },
     {
       "nome": "Jason Bateman",
@@ -268,14 +268,14 @@
     {
       "nome": "Dian Fossey",
       "ano": 1932,
-      "area": "literatura"
+      "area": "ciencia"
     }
   ],
   "01-17": [
     {
       "nome": "Benjamin Franklin",
       "ano": 1706,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Muhammad Ali",
@@ -285,7 +285,7 @@
     {
       "nome": "Michelle Obama",
       "ano": 1964,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "01-18": [
@@ -319,14 +319,14 @@
     {
       "nome": "Paul Cézanne",
       "ano": 1839,
-      "area": "outros"
+      "area": "desenho-artes"
     }
   ],
   "01-20": [
     {
       "nome": "Federico Fellini",
       "ano": 1920,
-      "area": "literatura"
+      "area": "cinema-tv"
     },
     {
       "nome": "André-Marie Ampère",
@@ -348,12 +348,12 @@
     {
       "nome": "Paul Allen",
       "ano": 1953,
-      "area": "musica"
+      "area": "outros"
     },
     {
       "nome": "Plácido Domingo",
       "ano": 1941,
-      "area": "cinema-tv"
+      "area": "musica"
     }
   ],
   "01-22": [
@@ -370,7 +370,7 @@
     {
       "nome": "Antonio Gramsci",
       "ano": 1891,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "01-23": [
@@ -387,7 +387,7 @@
     {
       "nome": "Édouard Manet",
       "ano": 1832,
-      "area": "outros"
+      "area": "desenho-artes"
     }
   ],
   "01-24": [
@@ -399,7 +399,7 @@
     {
       "nome": "Luis Suárez",
       "ano": 1987,
-      "area": "literatura"
+      "area": "esporte"
     },
     {
       "nome": "Pierre-Augustin Caron de Beaumarchais",
@@ -421,7 +421,7 @@
     {
       "nome": "Vladimir Vysotsky",
       "ano": 1938,
-      "area": "cinema-tv"
+      "area": "musica"
     }
   ],
   "01-26": [
@@ -462,7 +462,7 @@
     {
       "nome": "Jackson Pollock",
       "ano": 1912,
-      "area": "outros"
+      "area": "desenho-artes"
     },
     {
       "nome": "José Martí",
@@ -472,19 +472,19 @@
     {
       "nome": "Colette",
       "ano": 1873,
-      "area": "cinema-tv"
+      "area": "literatura"
     }
   ],
   "01-29": [
     {
       "nome": "Anton Tchekhov",
       "ano": 1860,
-      "area": "ciencia"
+      "area": "literatura"
     },
     {
       "nome": "Romain Rolland",
       "ano": 1866,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Oprah Winfrey",
@@ -513,7 +513,7 @@
     {
       "nome": "Franz Schubert",
       "ano": 1797,
-      "area": "outros"
+      "area": "musica"
     },
     {
       "nome": "Kenzaburo Oe",
@@ -547,7 +547,7 @@
     {
       "nome": "James Joyce",
       "ano": 1882,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Ayn Rand",
@@ -557,14 +557,14 @@
     {
       "nome": "Charles-Maurice de Talleyrand-Périgord",
       "ano": 1754,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "02-03": [
     {
       "nome": "Felix Mendelssohn Bartholdy",
       "ano": 1809,
-      "area": "literatura"
+      "area": "musica"
     },
     {
       "nome": "Svante Arrhenius",
@@ -586,7 +586,7 @@
     {
       "nome": "Charles Lindbergh",
       "ano": 1902,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Conrad Bain",
@@ -616,7 +616,7 @@
     {
       "nome": "Ronald Reagan",
       "ano": 1911,
-      "area": "cinema-tv"
+      "area": "outros"
     },
     {
       "nome": "Bob Marley",
@@ -677,14 +677,14 @@
     {
       "nome": "Alice Walker",
       "ano": 1944,
-      "area": "cinema-tv"
+      "area": "literatura"
     }
   ],
   "02-10": [
     {
       "nome": "Bertolt Brecht",
       "ano": 1898,
-      "area": "cinema-tv"
+      "area": "literatura"
     },
     {
       "nome": "Boris Pasternak",
@@ -736,7 +736,7 @@
     {
       "nome": "Thomas Malthus",
       "ano": 1766,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "William Bradford Shockley",
@@ -763,7 +763,7 @@
     {
       "nome": "Frederick Douglass",
       "ano": 1818,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "02-15": [
@@ -780,7 +780,7 @@
     {
       "nome": "Susan B. Anthony",
       "ano": 1820,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "02-16": [
@@ -804,17 +804,17 @@
     {
       "nome": "Michael Jordan",
       "ano": 1963,
-      "area": "outros"
+      "area": "esporte"
     },
     {
       "nome": "Mo Yan",
       "ano": 1955,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Ed Sheeran",
       "ano": 1991,
-      "area": "cinema-tv"
+      "area": "musica"
     }
   ],
   "02-18": [
@@ -855,7 +855,7 @@
     {
       "nome": "Rihanna",
       "ano": 1988,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Kurt Cobain",
@@ -889,7 +889,7 @@
     {
       "nome": "George Washington",
       "ano": 1732,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Arthur Schopenhauer",
@@ -916,14 +916,14 @@
     {
       "nome": "Dakota Fanning",
       "ano": 1994,
-      "area": "musica"
+      "area": "cinema-tv"
     }
   ],
   "02-24": [
     {
       "nome": "Steve Jobs",
       "ano": 1955,
-      "area": "cinema-tv"
+      "area": "outros"
     },
     {
       "nome": "Judith Butler",
@@ -940,12 +940,12 @@
     {
       "nome": "George Harrison",
       "ano": 1943,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Pierre-Auguste Renoir",
       "ano": 1841,
-      "area": "outros"
+      "area": "desenho-artes"
     },
     {
       "nome": "Lesya Ukrainka",
@@ -962,12 +962,12 @@
     {
       "nome": "Johnny Cash",
       "ano": 1932,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Ahmet Davutoğlu",
       "ano": 1959,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "02-27": [
@@ -996,7 +996,7 @@
     {
       "nome": "Paul Krugman",
       "ano": 1953,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Ernest Renan",
@@ -1047,7 +1047,7 @@
     {
       "nome": "Papa Leão XIII",
       "ano": 1810,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Daniel Craig",
@@ -1081,12 +1081,12 @@
     {
       "nome": "Miriam Makeba",
       "ano": 1932,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Khaled Hosseini",
       "ano": 1965,
-      "area": "ciencia"
+      "area": "literatura"
     }
   ],
   "03-05": [
@@ -1103,7 +1103,7 @@
     {
       "nome": "Daniel Kahneman",
       "ano": 1934,
-      "area": "outros"
+      "area": "ciencia"
     }
   ],
   "03-06": [
@@ -1120,7 +1120,7 @@
     {
       "nome": "Shaquille O'Neal",
       "ano": 1972,
-      "area": "cinema-tv"
+      "area": "esporte"
     }
   ],
   "03-07": [
@@ -1168,7 +1168,7 @@
     {
       "nome": "Bobby Fischer",
       "ano": 1943,
-      "area": "literatura"
+      "area": "esporte"
     },
     {
       "nome": "Juliette Binoche",
@@ -1283,7 +1283,7 @@
     {
       "nome": "James Madison",
       "ano": 1751,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Richard Stallman",
@@ -1300,12 +1300,12 @@
     {
       "nome": "Sheikh Mujibur Rahman",
       "ano": 1920,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Nat King Cole",
       "ano": 1919,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Kurt Russell",
@@ -1317,12 +1317,12 @@
     {
       "nome": "Grover Cleveland",
       "ano": 1837,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "David Livingstone",
       "ano": 1813,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Rudolf Diesel",
@@ -1334,7 +1334,7 @@
     {
       "nome": "Valery Leontiev",
       "ano": 1949,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Philip Roth",
@@ -1356,12 +1356,12 @@
     {
       "nome": "Nikolai Gogol",
       "ano": 1809,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Chester Bennington",
       "ano": 1976,
-      "area": "cinema-tv"
+      "area": "musica"
     }
   ],
   "03-21": [
@@ -1374,13 +1374,13 @@
       "nome": "Ronaldinho Gaúcho",
       "ano": 1980,
       "brasil": true,
-      "area": "literatura"
+      "area": "esporte"
     },
     {
       "nome": "Ayrton Senna",
       "ano": 1960,
       "brasil": true,
-      "area": "outros"
+      "area": "esporte"
     }
   ],
   "03-22": [
@@ -1404,17 +1404,17 @@
     {
       "nome": "Akira Kurosawa",
       "ano": 1910,
-      "area": "literatura"
+      "area": "cinema-tv"
     },
     {
       "nome": "Pierre Simon Laplace",
       "ano": 1749,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Erich Fromm",
       "ano": 1900,
-      "area": "literatura"
+      "area": "ciencia"
     }
   ],
   "03-24": [
@@ -1426,7 +1426,7 @@
     {
       "nome": "Harry Houdini",
       "ano": 1874,
-      "area": "cinema-tv"
+      "area": "outros"
     },
     {
       "nome": "Nathalia Dill",
@@ -1456,7 +1456,7 @@
     {
       "nome": "Richard Dawkins",
       "ano": 1941,
-      "area": "cinema-tv"
+      "area": "ciencia"
     },
     {
       "nome": "Robert Frost",
@@ -1466,7 +1466,7 @@
     {
       "nome": "Nancy Pelosi",
       "ano": 1940,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "03-27": [
@@ -1478,7 +1478,7 @@
     {
       "nome": "Mariah Carey",
       "ano": 1969,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Quentin Tarantino",
@@ -1500,7 +1500,7 @@
     {
       "nome": "Aristide Briand",
       "ano": 1862,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "03-29": [
@@ -1529,7 +1529,7 @@
     {
       "nome": "Francisco de Goya",
       "ano": 1746,
-      "area": "outros"
+      "area": "desenho-artes"
     },
     {
       "nome": "Céline Dion",
@@ -1551,14 +1551,14 @@
     {
       "nome": "Al Gore",
       "ano": 1948,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "04-01": [
     {
       "nome": "Otto von Bismarck",
       "ano": 1815,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Wangari Maathai",
@@ -1643,12 +1643,12 @@
     {
       "nome": "James Watson",
       "ano": 1928,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Aleksandr Ivanovitch Herzen",
       "ano": 1812,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Paul Rudd",
@@ -1670,7 +1670,7 @@
     {
       "nome": "Gabriela Mistral",
       "ano": 1889,
-      "area": "outros"
+      "area": "literatura"
     }
   ],
   "04-08": [
@@ -1729,7 +1729,7 @@
       "nome": "Alessandra Ambrósio",
       "ano": 1981,
       "brasil": true,
-      "area": "cinema-tv"
+      "area": "outros"
     },
     {
       "nome": "Andrew Wiles",
@@ -1739,7 +1739,7 @@
     {
       "nome": "George Canning",
       "ano": 1770,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "04-12": [
@@ -1768,12 +1768,12 @@
     {
       "nome": "Samuel Beckett",
       "ano": 1906,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Garry Kasparov",
       "ano": 1963,
-      "area": "literatura"
+      "area": "esporte"
     }
   ],
   "04-14": [
@@ -1797,7 +1797,7 @@
     {
       "nome": "Leonardo da Vinci",
       "ano": 1452,
-      "area": "outros"
+      "area": "desenho-artes"
     },
     {
       "nome": "Emma Watson",
@@ -1819,7 +1819,7 @@
     {
       "nome": "Papa Bento XVI",
       "ano": 1927,
-      "area": "ciencia"
+      "area": "outros"
     },
     {
       "nome": "Anatole France",
@@ -1831,12 +1831,12 @@
     {
       "nome": "Victoria Beckham",
       "ano": 1974,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Karen Blixen",
       "ano": 1885,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Jennifer Garner",
@@ -1848,7 +1848,7 @@
     {
       "nome": "David Ricardo",
       "ano": 1772,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Michael Higgins",
@@ -1884,29 +1884,29 @@
     {
       "nome": "Napoleão III de França",
       "ano": 1808,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Joan Miró",
       "ano": 1893,
-      "area": "outros"
+      "area": "desenho-artes"
     },
     {
       "nome": "Gro Harlem Brundtland",
       "ano": 1939,
-      "area": "ciencia"
+      "area": "outros"
     }
   ],
   "04-21": [
     {
       "nome": "Charlotte Brontë",
       "ano": 1816,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Narges Mohammadi",
       "ano": 1972,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Anthony Quinn",
@@ -1952,7 +1952,7 @@
     {
       "nome": "Barbra Streisand",
       "ano": 1942,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Carl Spitteler",
@@ -1979,7 +1979,7 @@
     {
       "nome": "Wolfgang Pauli",
       "ano": 1900,
-      "area": "outros"
+      "area": "ciencia"
     }
   ],
   "04-26": [
@@ -1996,19 +1996,19 @@
     {
       "nome": "Melania Trump",
       "ano": 1970,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "04-27": [
     {
       "nome": "Ulysses S. Grant",
       "ano": 1822,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Mary Wollstonecraft",
       "ano": 1759,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Herbert Spencer",
@@ -2020,7 +2020,7 @@
     {
       "nome": "James Monroe",
       "ano": 1758,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Penélope Cruz",
@@ -2037,12 +2037,12 @@
     {
       "nome": "Anggun",
       "ano": 1974,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Henri Poincaré",
       "ano": 1854,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Daniel Day-Lewis",
@@ -2059,7 +2059,7 @@
     {
       "nome": "Stephen Harper",
       "ano": 1959,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Kirsten Dunst",
@@ -2088,12 +2088,12 @@
     {
       "nome": "Satyajit Ray",
       "ano": 1921,
-      "area": "literatura"
+      "area": "cinema-tv"
     },
     {
       "nome": "David Beckham",
       "ano": 1975,
-      "area": "cinema-tv"
+      "area": "esporte"
     },
     {
       "nome": "Novalis",
@@ -2110,12 +2110,12 @@
     {
       "nome": "Bing Crosby",
       "ano": 1903,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Steven Weinberg",
       "ano": 1933,
-      "area": "literatura"
+      "area": "ciencia"
     }
   ],
   "05-04": [
@@ -2127,19 +2127,19 @@
     {
       "nome": "Umm Kulthum",
       "ano": 1904,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Thomas Henry Huxley",
       "ano": 1825,
-      "area": "literatura"
+      "area": "ciencia"
     }
   ],
   "05-05": [
     {
       "nome": "Karl Marx",
       "ano": 1818,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Søren Kierkegaard",
@@ -2156,7 +2156,7 @@
     {
       "nome": "Sigmund Freud",
       "ano": 1856,
-      "area": "outros"
+      "area": "ciencia"
     },
     {
       "nome": "George Clooney",
@@ -2173,7 +2173,7 @@
     {
       "nome": "Rabindranath Tagore",
       "ano": 1861,
-      "area": "cinema-tv"
+      "area": "literatura"
     },
     {
       "nome": "Piotr Ilitch Tchaikovsky",
@@ -2195,7 +2195,7 @@
     {
       "nome": "Henri Dunant",
       "ano": 1828,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Edward Gibbon",
@@ -2212,7 +2212,7 @@
     {
       "nome": "Howard Carter",
       "ano": 1874,
-      "area": "outros"
+      "area": "ciencia"
     },
     {
       "nome": "Glenda Jackson",
@@ -2242,12 +2242,12 @@
     {
       "nome": "Salvador Dalí",
       "ano": 1904,
-      "area": "cinema-tv"
+      "area": "desenho-artes"
     },
     {
       "nome": "Richard Feynman",
       "ano": 1918,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Andrés Iniesta",
@@ -2281,7 +2281,7 @@
     {
       "nome": "Stevie Wonder",
       "ano": 1950,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Ronald Ross",
@@ -2310,12 +2310,12 @@
     {
       "nome": "Mikhail Bulgákov",
       "ano": 1891,
-      "area": "ciencia"
+      "area": "literatura"
     },
     {
       "nome": "Madeleine Albright",
       "ano": 1937,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Layal Abboud",
@@ -2332,7 +2332,7 @@
     {
       "nome": "Janet Jackson",
       "ano": 1966,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Pierce Brosnan",
@@ -2388,7 +2388,7 @@
     {
       "nome": "Ashraf Ghani",
       "ano": 1949,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "05-20": [
@@ -2405,7 +2405,7 @@
     {
       "nome": "Cher",
       "ano": 1946,
-      "area": "cinema-tv"
+      "area": "musica"
     }
   ],
   "05-21": [
@@ -2429,12 +2429,12 @@
     {
       "nome": "Richard Wagner",
       "ano": 1813,
-      "area": "literatura"
+      "area": "musica"
     },
     {
       "nome": "Arthur Conan Doyle",
       "ano": 1859,
-      "area": "ciencia"
+      "area": "literatura"
     },
     {
       "nome": "Novak Đoković",
@@ -2456,14 +2456,14 @@
     {
       "nome": "Anatoly Karpov",
       "ano": 1951,
-      "area": "literatura"
+      "area": "esporte"
     }
   ],
   "05-24": [
     {
       "nome": "Bob Dylan",
       "ano": 1941,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Joseph Brodsky",
@@ -2502,19 +2502,19 @@
     {
       "nome": "Isadora Duncan",
       "ano": 1877,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Miles Davis",
       "ano": 1926,
-      "area": "cinema-tv"
+      "area": "musica"
     }
   ],
   "05-27": [
     {
       "nome": "Rachel Carson",
       "ano": 1907,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Christopher Lee",
@@ -2524,14 +2524,14 @@
     {
       "nome": "Louis-Ferdinand Céline",
       "ano": 1894,
-      "area": "ciencia"
+      "area": "literatura"
     }
   ],
   "05-28": [
     {
       "nome": "Kylie Minogue",
       "ano": 1968,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Ian Fleming",
@@ -2548,7 +2548,7 @@
     {
       "nome": "John F. Kennedy",
       "ano": 1917,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "G. K. Chesterton",
@@ -2565,7 +2565,7 @@
     {
       "nome": "Mikhail Bakunin",
       "ano": 1814,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Steven Gerrard",
@@ -2575,14 +2575,14 @@
     {
       "nome": "Aleksei Leonov",
       "ano": 1934,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "05-31": [
     {
       "nome": "Walt Whitman",
       "ano": 1819,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Clint Eastwood",
@@ -2633,7 +2633,7 @@
     {
       "nome": "Rafael Nadal",
       "ano": 1986,
-      "area": "outros"
+      "area": "esporte"
     },
     {
       "nome": "Josephine Baker",
@@ -2643,7 +2643,7 @@
     {
       "nome": "Allen Ginsberg",
       "ano": 1926,
-      "area": "outros"
+      "area": "literatura"
     }
   ],
   "06-04": [
@@ -2706,19 +2706,19 @@
     {
       "nome": "Paul Gauguin",
       "ano": 1848,
-      "area": "outros"
+      "area": "desenho-artes"
     },
     {
       "nome": "Prince",
       "ano": 1958,
-      "area": "cinema-tv"
+      "area": "musica"
     }
   ],
   "06-08": [
     {
       "nome": "Frank Lloyd Wright",
       "ano": 1867,
-      "area": "literatura"
+      "area": "desenho-artes"
     },
     {
       "nome": "Tim Berners-Lee",
@@ -2728,7 +2728,7 @@
     {
       "nome": "Robert Schumann",
       "ano": 1810,
-      "area": "literatura"
+      "area": "musica"
     }
   ],
   "06-09": [
@@ -2779,7 +2779,7 @@
     {
       "nome": "Jacques-Yves Cousteau",
       "ano": 1910,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "06-12": [
@@ -2791,7 +2791,7 @@
     {
       "nome": "Jordan Peterson",
       "ano": 1962,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Adriana Lima",
@@ -2804,7 +2804,7 @@
     {
       "nome": "James Clerk Maxwell",
       "ano": 1831,
-      "area": "outros"
+      "area": "ciencia"
     },
     {
       "nome": "William Butler Yeats",
@@ -2814,14 +2814,14 @@
     {
       "nome": "Ban Ki-moon",
       "ano": 1944,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "06-14": [
     {
       "nome": "Che Guevara",
       "ano": 1928,
-      "area": "ciencia"
+      "area": "outros"
     },
     {
       "nome": "Harriet Beecher Stowe",
@@ -2831,7 +2831,7 @@
     {
       "nome": "Charles Augustin de Coulomb",
       "ano": 1736,
-      "area": "outros"
+      "area": "ciencia"
     }
   ],
   "06-15": [
@@ -2877,12 +2877,12 @@
     {
       "nome": "Venus Williams",
       "ano": 1980,
-      "area": "literatura"
+      "area": "esporte"
     },
     {
       "nome": "Maurits Cornelis Escher",
       "ano": 1898,
-      "area": "outros"
+      "area": "desenho-artes"
     }
   ],
   "06-18": [
@@ -2899,7 +2899,7 @@
     {
       "nome": "Roger Ebert",
       "ano": 1942,
-      "area": "literatura"
+      "area": "cinema-tv"
     }
   ],
   "06-19": [
@@ -2911,12 +2911,12 @@
     {
       "nome": "Aung San Suu Kyi",
       "ano": 1945,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Salman Rushdie",
       "ano": 1947,
-      "area": "cinema-tv"
+      "area": "literatura"
     }
   ],
   "06-20": [
@@ -2946,7 +2946,7 @@
     {
       "nome": "Jean-Paul Sartre",
       "ano": 1905,
-      "area": "ciencia"
+      "area": "literatura"
     },
     {
       "nome": "Lana Del Rey",
@@ -2963,12 +2963,12 @@
     {
       "nome": "Erich Maria Remarque",
       "ano": 1898,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Dan Brown",
       "ano": 1964,
-      "area": "outros"
+      "area": "literatura"
     }
   ],
   "06-23": [
@@ -3002,7 +3002,7 @@
     {
       "nome": "Juan Manuel Fangio",
       "ano": 1911,
-      "area": "outros"
+      "area": "esporte"
     }
   ],
   "06-25": [
@@ -3026,17 +3026,17 @@
     {
       "nome": "Ariana Grande",
       "ano": 1993,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Pearl S. Buck",
       "ano": 1892,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Salvador Allende",
       "ano": 1908,
-      "area": "ciencia"
+      "area": "outros"
     }
   ],
   "06-27": [
@@ -3121,7 +3121,7 @@
     {
       "nome": "Agnes Monica",
       "ano": 1986,
-      "area": "cinema-tv"
+      "area": "musica"
     }
   ],
   "07-02": [
@@ -3155,14 +3155,14 @@
     {
       "nome": "Sebastian Vettel",
       "ano": 1987,
-      "area": "outros"
+      "area": "esporte"
     }
   ],
   "07-04": [
     {
       "nome": "Giuseppe Garibaldi",
       "ano": 1807,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Nathaniel Hawthorne",
@@ -3184,7 +3184,7 @@
     {
       "nome": "P. T. Barnum",
       "ano": 1810,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Hernán Crespo",
@@ -3218,7 +3218,7 @@
     {
       "nome": "Ringo Starr",
       "ano": 1940,
-      "area": "outros"
+      "area": "musica"
     },
     {
       "nome": "Robert A. Heinlein",
@@ -3240,7 +3240,7 @@
     {
       "nome": "Pyotr Kapitsa",
       "ano": 1894,
-      "area": "outros"
+      "area": "ciencia"
     }
   ],
   "07-09": [
@@ -3252,7 +3252,7 @@
     {
       "nome": "Courtney Love",
       "ano": 1964,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Amélie Nothomb",
@@ -3274,14 +3274,14 @@
     {
       "nome": "Mahathir bin Mohamad",
       "ano": 1925,
-      "area": "ciencia"
+      "area": "outros"
     }
   ],
   "07-11": [
     {
       "nome": "John Quincy Adams",
       "ano": 1767,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Giorgio Armani",
@@ -3303,7 +3303,7 @@
     {
       "nome": "Malala Yousafzai",
       "ano": 1997,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Henry David Thoreau",
@@ -3320,7 +3320,7 @@
     {
       "nome": "Wole Soyinka",
       "ano": 1934,
-      "area": "cinema-tv"
+      "area": "literatura"
     },
     {
       "nome": "Patrick Stewart",
@@ -3342,14 +3342,14 @@
     {
       "nome": "Gustav Klimt",
       "ano": 1862,
-      "area": "outros"
+      "area": "desenho-artes"
     }
   ],
   "07-15": [
     {
       "nome": "Rembrandt",
       "ano": 1606,
-      "area": "outros"
+      "area": "desenho-artes"
     },
     {
       "nome": "Jacques Derrida",
@@ -3366,7 +3366,7 @@
     {
       "nome": "Roald Amundsen",
       "ano": 1872,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Larry Sanger",
@@ -3417,30 +3417,30 @@
     {
       "nome": "Vladimir Maiakovski",
       "ano": 1893,
-      "area": "cinema-tv"
+      "area": "literatura"
     },
     {
       "nome": "Edgar Degas",
       "ano": 1834,
-      "area": "literatura"
+      "area": "desenho-artes"
     },
     {
       "nome": "Brian May",
       "ano": 1947,
-      "area": "cinema-tv"
+      "area": "musica"
     }
   ],
   "07-20": [
     {
       "nome": "Gregor Mendel",
       "ano": 1822,
-      "area": "outros"
+      "area": "ciencia"
     },
     {
       "nome": "Gisele Bündchen",
       "ano": 1980,
       "brasil": true,
-      "area": "cinema-tv"
+      "area": "outros"
     },
     {
       "nome": "Carlos Alazraqui",
@@ -3530,7 +3530,7 @@
     {
       "nome": "Arthur Balfour",
       "ano": 1848,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "07-26": [
@@ -3542,7 +3542,7 @@
     {
       "nome": "Stanley Kubrick",
       "ano": 1928,
-      "area": "literatura"
+      "area": "cinema-tv"
     },
     {
       "nome": "Carl Gustav Jung",
@@ -3564,7 +3564,7 @@
     {
       "nome": "Murad IV",
       "ano": 1612,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "07-28": [
@@ -3576,7 +3576,7 @@
     {
       "nome": "Jacqueline Kennedy Onassis",
       "ano": 1929,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Robert Hooke",
@@ -3588,12 +3588,12 @@
     {
       "nome": "Dag Hammarskjöld",
       "ano": 1905,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Fernando Alonso",
       "ano": 1981,
-      "area": "cinema-tv"
+      "area": "esporte"
     },
     {
       "nome": "Alexis de Tocqueville",
@@ -3605,7 +3605,7 @@
     {
       "nome": "Henry Ford",
       "ano": 1863,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Arnold Schwarzenegger",
@@ -3615,19 +3615,19 @@
     {
       "nome": "Emily Brontë",
       "ano": 1818,
-      "area": "outros"
+      "area": "literatura"
     }
   ],
   "07-31": [
     {
       "nome": "J. K. Rowling",
       "ano": 1965,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Milton Friedman",
       "ano": 1912,
-      "area": "outros"
+      "area": "ciencia"
     },
     {
       "nome": "Louis de Funès",
@@ -3639,12 +3639,12 @@
     {
       "nome": "Herman Melville",
       "ano": 1819,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Jean-Baptiste de Lamarck",
       "ano": 1744,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Pierre Bourdieu",
@@ -3656,12 +3656,12 @@
     {
       "nome": "Shimon Peres",
       "ano": 1923,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "JD Vance",
       "ano": 1984,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Peter O'Toole",
@@ -3690,7 +3690,7 @@
     {
       "nome": "Louis Armstrong",
       "ano": 1901,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Percy Bysshe Shelley",
@@ -3717,14 +3717,14 @@
     {
       "nome": "Ilya Yefimovich Repin",
       "ano": 1844,
-      "area": "outros"
+      "area": "desenho-artes"
     }
   ],
   "08-06": [
     {
       "nome": "Andy Warhol",
       "ano": 1928,
-      "area": "outros"
+      "area": "desenho-artes"
     },
     {
       "nome": "Alexander Fleming",
@@ -3759,7 +3759,7 @@
     {
       "nome": "Paul Dirac",
       "ano": 1902,
-      "area": "outros"
+      "area": "ciencia"
     },
     {
       "nome": "Shmuel Yosef Agnon",
@@ -3776,7 +3776,7 @@
     {
       "nome": "Whitney Houston",
       "ano": 1963,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Jean Piaget",
@@ -3793,7 +3793,7 @@
     {
       "nome": "Herbert Hoover",
       "ano": 1874,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Antonio Banderas",
@@ -3803,7 +3803,7 @@
     {
       "nome": "Camilo Benso conde de Cavour",
       "ano": 1810,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "08-11": [
@@ -3815,7 +3815,7 @@
     {
       "nome": "Steve Wozniak",
       "ano": 1950,
-      "area": "cinema-tv"
+      "area": "outros"
     },
     {
       "nome": "Chris Hemsworth",
@@ -3895,7 +3895,7 @@
     {
       "nome": "Madonna",
       "ano": 1958,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "James Cameron",
@@ -3905,7 +3905,7 @@
     {
       "nome": "Charles Bukowski",
       "ano": 1920,
-      "area": "cinema-tv"
+      "area": "literatura"
     }
   ],
   "08-17": [
@@ -3963,12 +3963,12 @@
     {
       "nome": "Benjamin Harrison",
       "ano": 1833,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Demi Lovato",
       "ano": 1992,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Andrew Garfield",
@@ -3980,7 +3980,7 @@
     {
       "nome": "Usain Bolt",
       "ano": 1986,
-      "area": "outros"
+      "area": "esporte"
     },
     {
       "nome": "Robert Lewandowski",
@@ -4019,7 +4019,7 @@
     {
       "nome": "Georges Cuvier",
       "ano": 1769,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Konstantin Novoselov",
@@ -4066,12 +4066,12 @@
     {
       "nome": "Madre Teresa de Calcutá",
       "ano": 1910,
-      "area": "musica"
+      "area": "outros"
     },
     {
       "nome": "Antoine Lavoisier",
       "ano": 1743,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Chris Pine",
@@ -4122,7 +4122,7 @@
     {
       "nome": "John McCain",
       "ano": 1936,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Maurice Maeterlinck",
@@ -4168,12 +4168,12 @@
     {
       "nome": "Zendaya",
       "ano": 1996,
-      "area": "musica"
+      "area": "cinema-tv"
     },
     {
       "nome": "Annie Ernaux",
       "ano": 1940,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Edgar Rice Burroughs",
@@ -4195,7 +4195,7 @@
     {
       "nome": "Wilhelm Ostwald",
       "ano": 1853,
-      "area": "outros"
+      "area": "ciencia"
     }
   ],
   "09-03": [
@@ -4224,29 +4224,29 @@
     {
       "nome": "Anton Bruckner",
       "ano": 1824,
-      "area": "outros"
+      "area": "musica"
     },
     {
       "nome": "Antonin Artaud",
       "ano": 1896,
-      "area": "cinema-tv"
+      "area": "literatura"
     }
   ],
   "09-05": [
     {
       "nome": "Luís XIV de França",
       "ano": 1638,
-      "area": "cinema-tv"
+      "area": "outros"
     },
     {
       "nome": "Freddie Mercury",
       "ano": 1946,
-      "area": "literatura"
+      "area": "musica"
     },
     {
       "nome": "Caspar David Friedrich",
       "ano": 1774,
-      "area": "outros"
+      "area": "desenho-artes"
     }
   ],
   "09-06": [
@@ -4258,7 +4258,7 @@
     {
       "nome": "Jane Addams",
       "ano": 1860,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Idris Elba",
@@ -4292,7 +4292,7 @@
     {
       "nome": "Antonín Dvořák",
       "ano": 1841,
-      "area": "outros"
+      "area": "musica"
     },
     {
       "nome": "Frédéric Mistral",
@@ -4304,7 +4304,7 @@
     {
       "nome": "Lila Downs",
       "ano": 1968,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Luka Modrić",
@@ -4343,7 +4343,7 @@
     {
       "nome": "Franz Beckenbauer",
       "ano": 1945,
-      "area": "musica"
+      "area": "esporte"
     },
     {
       "nome": "D. H. Lawrence",
@@ -4355,7 +4355,7 @@
     {
       "nome": "Stanisław Lem",
       "ano": 1921,
-      "area": "ciencia"
+      "area": "literatura"
     },
     {
       "nome": "Paul Walker",
@@ -4389,7 +4389,7 @@
     {
       "nome": "Leão XIV",
       "ano": 1955,
-      "area": "ciencia"
+      "area": "outros"
     },
     {
       "nome": "Alexander von Humboldt",
@@ -4411,7 +4411,7 @@
     {
       "nome": "William Howard Taft",
       "ano": 1857,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "François de La Rochefoucauld",
@@ -4440,7 +4440,7 @@
     {
       "nome": "Narendra Modi",
       "ano": 1950,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Bernhard Riemann",
@@ -4457,12 +4457,12 @@
     {
       "nome": "Anna Netrebko",
       "ano": 1971,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Samuel Johnson",
       "ano": 1709,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Ronaldo Nazário",
@@ -4485,7 +4485,7 @@
     {
       "nome": "Masatoshi Koshiba",
       "ano": 1926,
-      "area": "outros"
+      "area": "ciencia"
     }
   ],
   "09-20": [
@@ -4502,7 +4502,7 @@
     {
       "nome": "Chulalongkorn",
       "ano": 1853,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "09-21": [
@@ -4514,19 +4514,19 @@
     {
       "nome": "Kwame Nkrumah",
       "ano": 1909,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Stephen King",
       "ano": 1947,
-      "area": "cinema-tv"
+      "area": "literatura"
     }
   ],
   "09-22": [
     {
       "nome": "Michael Faraday",
       "ano": 1791,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Thiago Silva",
@@ -4537,7 +4537,7 @@
     {
       "nome": "Saul Perlmutter",
       "ano": 1959,
-      "area": "outros"
+      "area": "ciencia"
     }
   ],
   "09-23": [
@@ -4600,7 +4600,7 @@
     {
       "nome": "Serena Williams",
       "ano": 1981,
-      "area": "cinema-tv"
+      "area": "esporte"
     },
     {
       "nome": "Ivan Pavlov",
@@ -4612,7 +4612,7 @@
     {
       "nome": "Avril Lavigne",
       "ano": 1984,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Gwyneth Paltrow",
@@ -4651,7 +4651,7 @@
     {
       "nome": "Michelle Bachelet",
       "ano": 1951,
-      "area": "ciencia"
+      "area": "outros"
     },
     {
       "nome": "Ian McShane",
@@ -4680,7 +4680,7 @@
     {
       "nome": "Jimmy Carter",
       "ano": 1924,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Julie Andrews",
@@ -4697,7 +4697,7 @@
     {
       "nome": "Mahatma Gandhi",
       "ano": 1869,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Graham Greene",
@@ -4707,14 +4707,14 @@
     {
       "nome": "Sting",
       "ano": 1951,
-      "area": "cinema-tv"
+      "area": "musica"
     }
   ],
   "10-03": [
     {
       "nome": "Zlatan Ibrahimović",
       "ano": 1981,
-      "area": "cinema-tv"
+      "area": "esporte"
     },
     {
       "nome": "Serguei Iessienin",
@@ -4765,12 +4765,12 @@
     {
       "nome": "Le Corbusier",
       "ano": 1887,
-      "area": "literatura"
+      "area": "desenho-artes"
     },
     {
       "nome": "Thor Heyerdahl",
       "ano": 1914,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Luís Filipe I de França",
@@ -4805,7 +4805,7 @@
     {
       "nome": "Ursula von der Leyen",
       "ano": 1958,
-      "area": "ciencia"
+      "area": "outros"
     },
     {
       "nome": "Matt Damon",
@@ -4817,7 +4817,7 @@
     {
       "nome": "John Lennon",
       "ano": 1940,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Max von Laue",
@@ -4834,7 +4834,7 @@
     {
       "nome": "Giuseppe Verdi",
       "ano": 1813,
-      "area": "literatura"
+      "area": "musica"
     },
     {
       "nome": "Ivo Andrić",
@@ -4844,7 +4844,7 @@
     {
       "nome": "Harold Pinter",
       "ano": 1930,
-      "area": "cinema-tv"
+      "area": "literatura"
     }
   ],
   "10-11": [
@@ -4878,7 +4878,7 @@
     {
       "nome": "Pedro I do Brasil",
       "ano": 1798,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "10-13": [
@@ -4890,7 +4890,7 @@
     {
       "nome": "Jamal Khashoggi",
       "ano": 1958,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Sacha Baron Cohen",
@@ -4902,7 +4902,7 @@
     {
       "nome": "Dwight D. Eisenhower",
       "ano": 1890,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Hannah Arendt",
@@ -4912,7 +4912,7 @@
     {
       "nome": "Mohammad Khatami",
       "ano": 1943,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "10-15": [
@@ -4953,12 +4953,12 @@
     {
       "nome": "Eminem",
       "ano": 1972,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Papa João Paulo I",
       "ano": 1912,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Arthur Miller",
@@ -4975,7 +4975,7 @@
     {
       "nome": "Martina Navrátilová",
       "ano": 1956,
-      "area": "literatura"
+      "area": "esporte"
     },
     {
       "nome": "Jean-Claude Van Damme",
@@ -4997,14 +4997,14 @@
     {
       "nome": "John le Carré",
       "ano": 1931,
-      "area": "cinema-tv"
+      "area": "literatura"
     }
   ],
   "10-20": [
     {
       "nome": "Kamala Harris",
       "ano": 1964,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Arthur Rimbaud",
@@ -5031,7 +5031,7 @@
     {
       "nome": "Kim Kardashian",
       "ano": 1980,
-      "area": "cinema-tv"
+      "area": "outros"
     }
   ],
   "10-22": [
@@ -5043,7 +5043,7 @@
     {
       "nome": "Franz Liszt",
       "ano": 1811,
-      "area": "literatura"
+      "area": "musica"
     },
     {
       "nome": "Ivan Bunin",
@@ -5083,19 +5083,19 @@
     {
       "nome": "Drake",
       "ano": 1986,
-      "area": "cinema-tv"
+      "area": "musica"
     }
   ],
   "10-25": [
     {
       "nome": "Pablo Picasso",
       "ano": 1881,
-      "area": "literatura"
+      "area": "desenho-artes"
     },
     {
       "nome": "Katy Perry",
       "ano": 1984,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Georges Bizet",
@@ -5124,7 +5124,7 @@
     {
       "nome": "Theodore Roosevelt",
       "ano": 1858,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "James Cook",
@@ -5158,7 +5158,7 @@
     {
       "nome": "Ellen Johnson Sirleaf",
       "ano": 1938,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Winona Ryder",
@@ -5175,7 +5175,7 @@
     {
       "nome": "John Adams",
       "ano": 1735,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Ezra Pound",
@@ -5192,17 +5192,17 @@
     {
       "nome": "Katsushika Hokusai",
       "ano": 1760,
-      "area": "outros"
+      "area": "desenho-artes"
     },
     {
       "nome": "John Keats",
       "ano": 1795,
-      "area": "ciencia"
+      "area": "literatura"
     },
     {
       "nome": "Johannes Vermeer",
       "ano": 1632,
-      "area": "outros"
+      "area": "desenho-artes"
     }
   ],
   "11-01": [
@@ -5243,12 +5243,12 @@
     {
       "nome": "Kendall Jenner",
       "ano": 1995,
-      "area": "cinema-tv"
+      "area": "outros"
     },
     {
       "nome": "Amartya Sen",
       "ano": 1933,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "André Malraux",
@@ -5294,7 +5294,7 @@
     {
       "nome": "Sally Field",
       "ano": 1946,
-      "area": "musica"
+      "area": "cinema-tv"
     },
     {
       "nome": "Robert Musil",
@@ -5311,12 +5311,12 @@
     {
       "nome": "Albert Camus",
       "ano": 1913,
-      "area": "cinema-tv"
+      "area": "literatura"
     },
     {
       "nome": "Leon Trótski",
       "ano": 1879,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Chandrasekhara Venkata Raman",
@@ -5350,7 +5350,7 @@
     {
       "nome": "Carl Sagan",
       "ano": 1934,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Muhammad Iqbal",
@@ -5362,7 +5362,7 @@
     {
       "nome": "Friedrich Schiller",
       "ano": 1759,
-      "area": "ciencia"
+      "area": "literatura"
     },
     {
       "nome": "Mikhail Kalashnikov",
@@ -5396,17 +5396,17 @@
     {
       "nome": "Sun Yat-sen",
       "ano": 1866,
-      "area": "ciencia"
+      "area": "outros"
     },
     {
       "nome": "Auguste Rodin",
       "ano": 1840,
-      "area": "outros"
+      "area": "desenho-artes"
     },
     {
       "nome": "Hassan Rohani",
       "ano": 1948,
-      "area": "literatura"
+      "area": "outros"
     }
   ],
   "11-13": [
@@ -5430,12 +5430,12 @@
     {
       "nome": "Jawaharlal Nehru",
       "ano": 1889,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Carlos III do Reino Unido",
       "ano": 1948,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Claude Monet",
@@ -5452,7 +5452,7 @@
     {
       "nome": "William Herschel",
       "ano": 1738,
-      "area": "musica"
+      "area": "ciencia"
     },
     {
       "nome": "Erwin Rommel",
@@ -5515,12 +5515,12 @@
     {
       "nome": "Indira Gandhi",
       "ano": 1917,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "James A. Garfield",
       "ano": 1831,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Jodie Foster",
@@ -5532,12 +5532,12 @@
     {
       "nome": "Joe Biden",
       "ano": 1942,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Selma Lagerlöf",
       "ano": 1858,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Nadine Gordimer",
@@ -5559,7 +5559,7 @@
     {
       "nome": "Björk",
       "ano": 1965,
-      "area": "cinema-tv"
+      "area": "musica"
     }
   ],
   "11-22": [
@@ -5588,7 +5588,7 @@
     {
       "nome": "Johannes Diderik van der Waals",
       "ano": 1837,
-      "area": "outros"
+      "area": "ciencia"
     },
     {
       "nome": "Joan Fuster",
@@ -5610,7 +5610,7 @@
     {
       "nome": "Arundhati Roy",
       "ano": 1961,
-      "area": "cinema-tv"
+      "area": "literatura"
     }
   ],
   "11-25": [
@@ -5622,7 +5622,7 @@
     {
       "nome": "Andrew Carnegie",
       "ano": 1835,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Karl Benz",
@@ -5634,7 +5634,7 @@
     {
       "nome": "Tina Turner",
       "ano": 1939,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Ferdinand de Saussure",
@@ -5644,7 +5644,7 @@
     {
       "nome": "Eugène Ionesco",
       "ano": 1909,
-      "area": "outros"
+      "area": "literatura"
     }
   ],
   "11-27": [
@@ -5668,7 +5668,7 @@
     {
       "nome": "Friedrich Engels",
       "ano": 1820,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "William Blake",
@@ -5702,7 +5702,7 @@
     {
       "nome": "Mark Twain",
       "ano": 1835,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Jonathan Swift",
@@ -5736,17 +5736,17 @@
     {
       "nome": "Britney Spears",
       "ano": 1981,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Maria Callas",
       "ano": 1923,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Nelly Furtado",
       "ano": 1978,
-      "area": "cinema-tv"
+      "area": "musica"
     }
   ],
   "12-03": [
@@ -5775,12 +5775,12 @@
     {
       "nome": "Thomas Carlyle",
       "ano": 1795,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Wassily Kandinsky",
       "ano": 1866,
-      "area": "outros"
+      "area": "desenho-artes"
     }
   ],
   "12-05": [
@@ -5792,7 +5792,7 @@
     {
       "nome": "Martin Van Buren",
       "ano": 1782,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Bhumibol Adulyadej",
@@ -5838,7 +5838,7 @@
     {
       "nome": "Jim Morrison",
       "ano": 1943,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Bjørnstjerne Bjørnson",
@@ -5860,7 +5860,7 @@
     {
       "nome": "Piotr Kropotkin",
       "ano": 1842,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Kirk Douglas",
@@ -5895,12 +5895,12 @@
     {
       "nome": "Alexander Soljenítsin",
       "ano": 1918,
-      "area": "outros"
+      "area": "literatura"
     },
     {
       "nome": "Hector Berlioz",
       "ano": 1803,
-      "area": "literatura"
+      "area": "musica"
     }
   ],
   "12-12": [
@@ -5912,7 +5912,7 @@
     {
       "nome": "Frank Sinatra",
       "ano": 1915,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Edvard Munch",
@@ -5924,7 +5924,7 @@
     {
       "nome": "Taylor Swift",
       "ano": 1989,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Heinrich Heine",
@@ -5958,7 +5958,7 @@
     {
       "nome": "Ludwik Lejzer Zamenhof",
       "ano": 1859,
-      "area": "ciencia"
+      "area": "outros"
     },
     {
       "nome": "Antoine Henri Becquerel",
@@ -5992,12 +5992,12 @@
     {
       "nome": "Papa Francisco",
       "ano": 1936,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Humphry Davy",
       "ano": 1778,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Milla Jovovich",
@@ -6019,14 +6019,14 @@
     {
       "nome": "Christina Aguilera",
       "ano": 1980,
-      "area": "cinema-tv"
+      "area": "musica"
     }
   ],
   "12-19": [
     {
       "nome": "Édith Piaf",
       "ano": 1915,
-      "area": "cinema-tv"
+      "area": "musica"
     },
     {
       "nome": "Albert Abraham Michelson",
@@ -6070,7 +6070,7 @@
     {
       "nome": "Frank Zappa",
       "ano": 1940,
-      "area": "cinema-tv"
+      "area": "musica"
     }
   ],
   "12-22": [
@@ -6094,7 +6094,7 @@
     {
       "nome": "Helmut Schmidt",
       "ano": 1918,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Juan Ramón Jiménez",
@@ -6104,7 +6104,7 @@
     {
       "nome": "Jean-François Champollion",
       "ano": 1790,
-      "area": "outros"
+      "area": "ciencia"
     }
   ],
   "12-24": [
@@ -6116,7 +6116,7 @@
     {
       "nome": "Atal Bihari Vajpayee",
       "ano": 1924,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Ava Gardner",
@@ -6128,7 +6128,7 @@
     {
       "nome": "Justin Trudeau",
       "ano": 1971,
-      "area": "cinema-tv"
+      "area": "outros"
     },
     {
       "nome": "Humphrey Bogart",
@@ -6145,7 +6145,7 @@
     {
       "nome": "Charles Babbage",
       "ano": 1791,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "Henry Miller",
@@ -6184,7 +6184,7 @@
     {
       "nome": "Linus Torvalds",
       "ano": 1969,
-      "area": "literatura"
+      "area": "ciencia"
     },
     {
       "nome": "John von Neumann",
@@ -6201,7 +6201,7 @@
     {
       "nome": "William Ewart Gladstone",
       "ano": 1809,
-      "area": "literatura"
+      "area": "outros"
     },
     {
       "nome": "Jude Law",
@@ -6218,19 +6218,19 @@
     {
       "nome": "LeBron James",
       "ano": 1984,
-      "area": "cinema-tv"
+      "area": "esporte"
     },
     {
       "nome": "Tiger Woods",
       "ano": 1975,
-      "area": "literatura"
+      "area": "esporte"
     }
   ],
   "12-31": [
     {
       "nome": "Henri Matisse",
       "ano": 1869,
-      "area": "outros"
+      "area": "desenho-artes"
     },
     {
       "nome": "Anthony Hopkins",
@@ -6240,7 +6240,7 @@
     {
       "nome": "Alex Ferguson",
       "ano": 1941,
-      "area": "literatura"
+      "area": "esporte"
     }
   ]
 }
