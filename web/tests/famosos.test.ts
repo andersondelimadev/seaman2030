@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
@@ -46,12 +47,19 @@ const {
   ) => string[];
 };
 const {
+  aplicarAreasCuradas,
   areaDaOcupacao,
   deduplicarGlobal,
   escolherOcupacao,
   filtrarDatasBestRank,
   limparTextoPreservandoAcentos,
+  validarAreasCuradas,
 } = require("../tools/lib/processar-famosos.cjs") as {
+  aplicarAreasCuradas: (
+    tabela: Record<string, readonly { nome: string; ano: number; area: string; brasil?: boolean }[]>,
+    mapa: Record<string, string>,
+    areasPermitidas: ReadonlySet<string>,
+  ) => Record<string, { nome: string; ano: number; area: string; brasil?: boolean }[]>;
   filtrarDatasBestRank: (
     regs: readonly { qid: string; ano: number; chave: string; rank: string; precisao: number; sitelinks: number }[],
   ) => Map<string, Map<string, { qid: string; ano: number; sitelinks: number }>>;
@@ -64,6 +72,10 @@ const {
     occs: readonly { qid: string; labelPt?: string; labelEn?: string; rank?: string; sitelinks?: number }[],
   ) => { qid: string; nome: string; outras: string[] } | null;
   areaDaOcupacao: (escolhida: { qid: string } | null, mapa: Record<string, string>) => string;
+  validarAreasCuradas: (
+    mapa: Record<string, string>,
+    areasPermitidas: ReadonlySet<string>,
+  ) => Record<string, string>;
 };
 import { MINIMO_AREA } from "../src/domain/config";
 import {
@@ -772,5 +784,198 @@ describe("filtro de figuras nao controversas (offline com fixtures, ADR-0029)", 
     delete semOutros.outros;
     expect(() => validarExpressoesArea(semOutros)).toThrow();
     expect(() => expressaoDaArea("musica", { ...EXPRESSOES_AREA, musica: "" })).toThrow();
+  });
+});
+
+function carregarAreasCuradasJson(): Record<string, string> {
+  const raw = readFileSync(new URL("../src/data/famosos-areas-curadas.json", import.meta.url), "utf8");
+  return JSON.parse(raw) as Record<string, string>;
+}
+
+describe("areas curadas dos famosos (T26.5.2)", () => {
+  it("(T26.5.2-1) todo nome de famosos-areas-curadas.json existe em famosos.json com exatamente a area curada", () => {
+    const mapa = carregarAreasCuradasJson();
+    const entradas = Object.entries(mapa);
+    expect(entradas.length).toBeGreaterThanOrEqual(317);
+
+    const porNome = new Map<string, Pessoa>();
+    for (const lista of Object.values(TABELA)) {
+      for (const p of lista) {
+        porNome.set(p.nome, p);
+      }
+    }
+
+    for (const [nome, areaEsperada] of entradas) {
+      const pessoa = porNome.get(nome);
+      expect(pessoa, `Nome ausente em famosos.json: ${nome}`).toBeDefined();
+      expect(pessoa!.area, `Area divergente para ${nome}`).toBe(areaEsperada);
+    }
+
+    const sentinelas: [string, Area][] = [
+      ["Salvador Dalí", "desenho-artes"],
+      ["Rihanna", "musica"],
+      ["Madre Teresa de Calcutá", "outros"],
+      ["Ronaldinho Gaúcho", "esporte"],
+      ["Che Guevara", "outros"],
+      ["Leonardo da Vinci", "desenho-artes"],
+      ["Jean-Paul Sartre", "literatura"],
+    ];
+    for (const [nome, area] of sentinelas) {
+      expect(mapa[nome]).toBe(area);
+      expect(porNome.get(nome)?.area).toBe(area);
+    }
+  });
+
+  it("(T26.5.2-2) todo valor do mapa esta no conjunto de areas permitido", () => {
+    const mapa = carregarAreasCuradasJson();
+    const entradas = Object.entries(mapa);
+    expect(entradas.length).toBeGreaterThan(0);
+
+    for (const [nome, area] of entradas) {
+      expect(nome.trim().length).toBeGreaterThan(0);
+      expect(AREAS_PERMITIDAS.has(area), `Area invalida para ${nome}: ${area}`).toBe(true);
+      expect(AREAS_TODAS).toContain(area);
+    }
+
+    expect(() => validarAreasCuradas(mapa, AREAS_PERMITIDAS)).not.toThrow();
+    expect(() => validarAreasCuradas({ "Pessoa Teste": "astronomia" }, AREAS_PERMITIDAS)).toThrow();
+    expect(() => validarAreasCuradas({}, AREAS_PERMITIDAS)).toThrow();
+  });
+
+  it("(T26.5.2-3) politica so aparece nas 5 pessoas curadas do dono, nenhuma outra", () => {
+    const POLITICA_CURADAS = new Set([
+      "Martin Luther King Jr.",
+      "Abraham Lincoln",
+      "Getulio Vargas",
+      "Elizabeth I",
+      "Jacques Chirac",
+    ]);
+
+    const emPolitica: string[] = [];
+    for (const lista of Object.values(TABELA)) {
+      for (const p of lista) {
+        if (p.area === "politica") emPolitica.push(p.nome);
+      }
+    }
+
+    expect(emPolitica).toHaveLength(5);
+    expect(new Set(emPolitica)).toEqual(POLITICA_CURADAS);
+
+    const mapa = carregarAreasCuradasJson();
+    expect(Object.values(mapa)).not.toContain("politica");
+  });
+
+  it("(T26.5.2-4) o gerador aplica o mapa depois de derivar a area e falha se algum nome sumir", () => {
+    const gerarSrc = readFileSync(new URL("../tools/gerar-famosos.cjs", import.meta.url), "utf8");
+    expect(gerarSrc).toContain("require.main === module");
+    const { montarTabelaGerada } = require("../tools/gerar-famosos.cjs") as {
+      montarTabelaGerada?: (opts: {
+        chaves: string[];
+        topPorData: Map<string, { qid: string; ano: number; sitelinks: number }[]>;
+        detalhes: Map<string, Record<string, unknown>>;
+        existentes: Record<string, Pessoa[]>;
+        bloqueados: { qid?: string; nome?: string; motivo?: string }[];
+        areasCuradas: Record<string, string>;
+      }) => {
+        tabelaAntes: Record<string, Pessoa[]>;
+        tabelaOrdenada: Record<string, Pessoa[]>;
+      };
+    };
+
+    expect(typeof montarTabelaGerada).toBe("function");
+
+    const topPorData = new Map([
+      [
+        "05-11",
+        [
+          { qid: "Q5577", ano: 1904, sitelinks: 150 },
+          { qid: "Q999001", ano: 1950, sitelinks: 50 },
+        ],
+      ],
+    ]);
+    const detalhes = new Map<string, Record<string, unknown>>([
+      [
+        "Q5577",
+        {
+          nome: "Salvador Dalí",
+          brasil: false,
+          ocupacoes: [{ qid: "Q33999", labelPt: "ator", rank: "normal", sitelinks: 100 }],
+          ocupacoesQids: new Set(["Q33999"]),
+          ocupacoesRotulos: new Set(["ator"]),
+          cargosQids: new Set(),
+          cargosRotulos: new Set(),
+          condenacoes: new Set(),
+          acusacoes: new Set(),
+          partidosOrgsQids: new Set(),
+          partidosOrgsRotulos: new Set(),
+        },
+      ],
+      [
+        "Q999001",
+        {
+          nome: "Pessoa Nao Mapeada",
+          brasil: false,
+          ocupacoes: [{ qid: "Q169470", labelPt: "físico", rank: "normal", sitelinks: 50 }],
+          ocupacoesQids: new Set(["Q169470"]),
+          ocupacoesRotulos: new Set(["físico"]),
+          cargosQids: new Set(),
+          cargosRotulos: new Set(),
+          condenacoes: new Set(),
+          acusacoes: new Set(),
+          partidosOrgsQids: new Set(),
+          partidosOrgsRotulos: new Set(),
+        },
+      ],
+    ]);
+
+    const res = montarTabelaGerada!({
+      chaves: ["05-11"],
+      topPorData,
+      detalhes,
+      existentes: {},
+      bloqueados: [],
+      areasCuradas: { "Salvador Dalí": "desenho-artes" },
+    });
+
+    expect(res.tabelaAntes["05-11"]![0]!.area).toBe("cinema-tv");
+    expect(res.tabelaOrdenada["05-11"]![0]!.area).toBe("desenho-artes");
+    expect(res.tabelaOrdenada["05-11"]![1]!.area).toBe("ciencia");
+
+    expect(() =>
+      montarTabelaGerada!({
+        chaves: ["05-11"],
+        topPorData,
+        detalhes,
+        existentes: {},
+        bloqueados: [],
+        areasCuradas: { "Salvador Dalí": "desenho-artes", "Pessoa Sumida": "musica" },
+      }),
+    ).toThrow(/Pessoa Sumida/);
+
+    expect(() =>
+      aplicarAreasCuradas(
+        { "05-11": [{ nome: "Salvador Dalí", ano: 1904, area: "cinema-tv" }] },
+        { "Pessoa Sumida": "musica" },
+        AREAS_PERMITIDAS,
+      ),
+    ).toThrow(/Pessoa Sumida/);
+
+    fc.assert(
+      fc.property(fc.constantFrom<Area>(...AREAS_TODAS), (areaCurada) => {
+        const aplicada = aplicarAreasCuradas(
+          {
+            "05-11": [
+              { nome: "Salvador Dalí", ano: 1904, area: "cinema-tv" },
+              { nome: "Outra Pessoa", ano: 1950, area: "ciencia" },
+            ],
+          },
+          { "Salvador Dalí": areaCurada },
+          AREAS_PERMITIDAS,
+        );
+        expect(aplicada["05-11"]![0]!.area).toBe(areaCurada);
+        expect(aplicada["05-11"]![1]!.area).toBe("ciencia");
+      }),
+      { numRuns: 100, seed: 20261204 },
+    );
   });
 });
