@@ -3,23 +3,27 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const {
+  AREAS_PERMITIDAS,
   CANDIDATOS_POR_DATA,
   EXCLUIR_AREAS,
   avaliarFamoso,
   selecionarFamosos,
 } = require("./lib/filtro-famosos.cjs");
 const {
+  aplicarAreasCuradas,
   areaDaOcupacao,
   deduplicarGlobal,
   escolherOcupacao,
   filtrarDatasBestRank,
   limparTextoPreservandoAcentos,
   nomeNormalizado,
+  validarAreasCuradas,
 } = require("./lib/processar-famosos.cjs");
 
 const RAIZ = path.resolve(__dirname, "../..");
 const CAMINHO_JSON = path.join(RAIZ, "web/src/data/famosos.json");
 const CAMINHO_BLOQUEADOS = path.join(RAIZ, "web/src/data/famosos-bloqueados.json");
+const CAMINHO_AREAS_CURADAS = path.join(RAIZ, "web/src/data/famosos-areas-curadas.json");
 const CAMINHO_CACHE = path.join(RAIZ, "web/tools/.cache-famosos");
 const CAMINHO_RELATORIO = path.join(RAIZ, "docs/roteiro/famosos-revisao.md");
 
@@ -384,15 +388,15 @@ function normalizarCurada(lista) {
 }
 
 const DIST_ANTES = new Map([
-  ["cinema-tv", 363],
-  ["literatura", 241],
-  ["ciencia", 215],
-  ["musica", 117],
-  ["outros", 57],
-  ["esporte", 54],
-  ["desenho-artes", 45],
+  ["literatura", 393],
+  ["cinema-tv", 309],
+  ["outros", 144],
+  ["ciencia", 131],
+  ["musica", 63],
+  ["esporte", 44],
+  ["desenho-artes", 9],
   ["politica", 5],
-  ["culinaria", 1],
+  ["culinaria", 0],
 ]);
 
 function resumirTabela(tabela) {
@@ -428,20 +432,20 @@ function gerarRelatorio(tabela, excluidosTodos, curadasRejeitadas, divergencias,
   todasAreas.sort((a, b) => (r.porArea.get(b) || 0) - (r.porArea.get(a) || 0));
 
   return [
-    "# Revisao da tabela de famosos (366 datas, T26.5)",
+    "# Revisao da tabela de famosos (366 datas, T26.5.2)",
     "",
     `- **Total de datas:** ${r.chaves.length}`,
     `- **Total de pessoas:** ${r.totalPessoas}`,
     `- **Datas curadas preservadas:** ${CURADAS_CHAVES.size}`,
     `- **Brasileiros (\`brasil: true\`):** ${r.brasileiros}`,
     `- **Datas com menos de 3 pessoas apos filtro:** ${r.menosDe3.length} (${r.menosDe3.length > 0 ? r.menosDe3.join(", ") : "nenhuma"})`,
-    `- **Datas com area dominante (\`MINIMO_AREA = 2\`, atual em \`config.ts\`):** ${r.dominantes2.length} (antes: 195)`,
-    `- **Datas com area dominante (\`MINIMO_AREA = 3\`):** ${r.dominantes3.length} (antes: 25)`,
+    `- **Datas com area dominante (\`MINIMO_AREA = 2\`, atual em \`config.ts\`):** ${r.dominantes2.length} (antes: 204)`,
+    `- **Datas com area dominante (\`MINIMO_AREA = 3\`):** ${r.dominantes3.length} (antes: 28)`,
     `- **Total de candidatos excluidos pelo filtro:** ${excluidosTodos.length}`,
     "",
     "## Distribuicao por area (ANTES x DEPOIS)",
     "",
-    "| Area | Antes (7356da3) | Depois (T26.5) | Diferenca |",
+    "| Area | Antes (T26.5.1) | Depois (T26.5.2) | Diferenca |",
     "|---|---|---|---|",
     ...todasAreas.map((a) => {
       const ant = DIST_ANTES.get(a) || 0;
@@ -486,30 +490,146 @@ function gerarRelatorio(tabela, excluidosTodos, curadasRejeitadas, divergencias,
   ].join("\n");
 }
 
-async function main() {
-  fs.mkdirSync(CAMINHO_CACHE, { recursive: true });
-  fs.mkdirSync(path.dirname(CAMINHO_RELATORIO), { recursive: true });
+function carregarAreasCuradas(caminho = CAMINHO_AREAS_CURADAS) {
+  if (!fs.existsSync(caminho)) {
+    throw new Error(`Mapa de areas curadas nao encontrado: ${caminho}`);
+  }
+  const mapa = JSON.parse(fs.readFileSync(caminho, "utf8"));
+  return validarAreasCuradas(mapa, AREAS_PERMITIDAS);
+}
 
-  const existentes = fs.existsSync(CAMINHO_JSON)
-    ? JSON.parse(fs.readFileSync(CAMINHO_JSON, "utf8"))
-    : {};
-  const bloqueados = fs.existsSync(CAMINHO_BLOQUEADOS)
-    ? JSON.parse(fs.readFileSync(CAMINHO_BLOQUEADOS, "utf8"))
-    : [];
+function coletarNomesCurados(existentes) {
+  const nomesGlobais = new Set();
+  for (const ch of CURADAS_CHAVES) {
+    for (const p of existentes[ch] || []) nomesGlobais.add(nomeNormalizado(p.nome));
+  }
+  return nomesGlobais;
+}
 
-  const porDataBase = await coletarCandidatosPorFaixa();
-  const extras = await completarDatasComPoucos(porDataBase);
-  if (extras.length > 0) {
-    const porDataExtras = filtrarDatasBestRank(extras);
-    for (const [ch, mapa] of porDataExtras.entries()) {
-      const dest = porDataBase.get(ch);
-      for (const [q, item] of mapa.entries()) {
-        if (!dest.has(q) || dest.get(q).sitelinks < item.sitelinks) dest.set(q, item);
-      }
+function criarCandidato(cand, det, escolhida) {
+  return {
+    qid: cand.qid,
+    nome: det.nome,
+    ano: cand.ano,
+    ocupacao: escolhida.nome,
+    outrasOcupacoes: escolhida.outras,
+    area: areaDaOcupacao(escolhida, QID_PARA_AREA),
+    ...(det.brasil ? { brasil: true } : {}),
+    ocupacoesQids: [...det.ocupacoesQids],
+    ocupacoesRotulos: [...det.ocupacoesRotulos],
+    cargosQids: [...det.cargosQids],
+    cargosRotulos: [...det.cargosRotulos],
+    condenacoes: [...det.condenacoes],
+    acusacoes: [...det.acusacoes],
+    partidosOrgsQids: [...det.partidosOrgsQids],
+    partidosOrgsRotulos: [...det.partidosOrgsRotulos],
+  };
+}
+
+function candidatoAceitoParaLista(chave, det, nomesVistos, nomesGlobais) {
+  if (!det || !det.nome) return false;
+  const norm = nomeNormalizado(det.nome);
+  if (nomesVistos.has(norm)) return false;
+  if (!CURADAS_CHAVES.has(chave) && nomesGlobais.has(norm)) return false;
+  nomesVistos.add(norm);
+  return true;
+}
+
+function montarCandidatosDaData(chave, candidatosTop, detalhes, nomesGlobais) {
+  const candidatos = [];
+  const nomesVistos = new Set();
+  const semPt = [];
+  for (const cand of candidatosTop || []) {
+    const det = detalhes.get(cand.qid);
+    if (!candidatoAceitoParaLista(chave, det, nomesVistos, nomesGlobais)) continue;
+    const escolhida = escolherOcupacao(det.ocupacoes);
+    if (!escolhida) {
+      semPt.push({ qid: cand.qid, nome: det.nome, motivo: "sem-ocupacao-pt" });
+      continue;
+    }
+    candidatos.push(criarCandidato(cand, det, escolhida));
+  }
+  return { candidatos, semPt };
+}
+
+function processarDataCurada(chave, listaCurada, daWikidata, bloqueados, curadasRejeitadas, divergencias) {
+  const curada = normalizarCurada(listaCurada);
+  for (const p of curada) {
+    const aval = avaliarFamoso(p, bloqueados, EXCLUIR_AREAS);
+    if (!aval.aceito) {
+      curadasRejeitadas.push({ data: chave, nome: p.nome, area: p.area, motivo: aval.motivo });
     }
   }
-  const porData = deduplicarGlobal(porDataBase);
+  const nomesCurados = curada.map((p) => p.nome).join(", ");
+  const nomesWd = daWikidata.map((p) => p.nome).join(", ");
+  if (nomesCurados !== nomesWd) {
+    divergencias.push(`${chave}: curada [${nomesCurados}] vs Wikidata [${nomesWd}]`);
+  }
+  return curada;
+}
 
+function montarTabelaGerada({ chaves, topPorData, detalhes, existentes, bloqueados, areasCuradas }) {
+  const tabelaAntes = {};
+  const excluidosTodos = [];
+  const curadasRejeitadas = [];
+  const divergencias = [];
+  const outrasPorPessoa = new Map();
+  const nomesGlobais = coletarNomesCurados(existentes);
+
+  for (const chave of chaves) {
+    const { candidatos, semPt } = montarCandidatosDaData(chave, topPorData.get(chave), detalhes, nomesGlobais);
+    const { aceitos, excluidos } = selecionarFamosos(candidatos, bloqueados, 3, EXCLUIR_AREAS);
+    const daWikidata = aceitos.map((p) => ({
+      nome: p.nome,
+      ano: p.ano,
+      ...(p.brasil ? { brasil: true } : {}),
+      area: p.area,
+    }));
+
+    if (CURADAS_CHAVES.has(chave)) {
+      tabelaAntes[chave] = processarDataCurada(
+        chave,
+        existentes[chave],
+        daWikidata,
+        bloqueados,
+        curadasRejeitadas,
+        divergencias,
+      );
+    } else {
+      tabelaAntes[chave] = daWikidata;
+      for (const p of daWikidata) nomesGlobais.add(nomeNormalizado(p.nome));
+      for (const p of aceitos) outrasPorPessoa.set(`${chave}|${p.nome}`, p.outrasOcupacoes || []);
+      for (const ex of [...semPt, ...excluidos]) excluidosTodos.push({ data: chave, ...ex });
+    }
+  }
+
+  const tabelaOrdenada = aplicarAreasCuradas(tabelaAntes, areasCuradas, AREAS_PERMITIDAS);
+  return {
+    tabelaAntes,
+    tabelaOrdenada,
+    excluidosTodos,
+    curadasRejeitadas,
+    divergencias,
+    outrasPorPessoa,
+  };
+}
+
+function lerJsonOuPadrao(caminho, padrao) {
+  return fs.existsSync(caminho) ? JSON.parse(fs.readFileSync(caminho, "utf8")) : padrao;
+}
+
+function mesclarExtras(porDataBase, extras) {
+  if (extras.length === 0) return;
+  const porDataExtras = filtrarDatasBestRank(extras);
+  for (const [ch, mapa] of porDataExtras.entries()) {
+    const dest = porDataBase.get(ch);
+    for (const [q, item] of mapa.entries()) {
+      if (!dest.has(q) || dest.get(q).sitelinks < item.sitelinks) dest.set(q, item);
+    }
+  }
+}
+
+function selecionarTopPorData(porData) {
   const topPorData = new Map();
   const todosQids = new Set();
   for (const { chave } of todasAsDatas()) {
@@ -520,90 +640,37 @@ async function main() {
     topPorData.set(chave, top);
     for (const c of top) todosQids.add(c.qid);
   }
+  return { topPorData, todosQids };
+}
+
+async function main() {
+  fs.mkdirSync(CAMINHO_CACHE, { recursive: true });
+  fs.mkdirSync(path.dirname(CAMINHO_RELATORIO), { recursive: true });
+
+  const existentes = lerJsonOuPadrao(CAMINHO_JSON, {});
+  const bloqueados = lerJsonOuPadrao(CAMINHO_BLOQUEADOS, []);
+  const areasCuradas = carregarAreasCuradas(CAMINHO_AREAS_CURADAS);
+
+  const porDataBase = await coletarCandidatosPorFaixa();
+  mesclarExtras(porDataBase, await completarDatasComPoucos(porDataBase));
+  const porData = deduplicarGlobal(porDataBase);
+  const { topPorData, todosQids } = selecionarTopPorData(porData);
 
   const detalhes = await buscarDetalhesEmLote([...todosQids].sort());
-  const tabelaOrdenada = {};
-  const excluidosTodos = [];
-  const curadasRejeitadas = [];
-  const divergencias = [];
-  const outrasPorPessoa = new Map();
-
-  const nomesGlobais = new Set();
-  for (const ch of CURADAS_CHAVES) {
-    for (const p of existentes[ch] || []) nomesGlobais.add(nomeNormalizado(p.nome));
-  }
-
-  for (const { chave } of todasAsDatas()) {
-    const candidatos = [];
-    const nomesVistos = new Set();
-    const semPt = [];
-    for (const cand of topPorData.get(chave)) {
-      const det = detalhes.get(cand.qid);
-      if (!det || !det.nome) continue;
-      const norm = nomeNormalizado(det.nome);
-      if (nomesVistos.has(norm)) continue;
-      if (!CURADAS_CHAVES.has(chave) && nomesGlobais.has(norm)) continue;
-      nomesVistos.add(norm);
-
-      const escolhida = escolherOcupacao(det.ocupacoes);
-      if (!escolhida) {
-        semPt.push({ qid: cand.qid, nome: det.nome, motivo: "sem-ocupacao-pt" });
-        continue;
-      }
-      const area = areaDaOcupacao(escolhida, QID_PARA_AREA);
-      candidatos.push({
-        qid: cand.qid,
-        nome: det.nome,
-        ano: cand.ano,
-        ocupacao: escolhida.nome,
-        outrasOcupacoes: escolhida.outras,
-        area,
-        ...(det.brasil ? { brasil: true } : {}),
-        ocupacoesQids: [...det.ocupacoesQids],
-        ocupacoesRotulos: [...det.ocupacoesRotulos],
-        cargosQids: [...det.cargosQids],
-        cargosRotulos: [...det.cargosRotulos],
-        condenacoes: [...det.condenacoes],
-        acusacoes: [...det.acusacoes],
-        partidosOrgsQids: [...det.partidosOrgsQids],
-        partidosOrgsRotulos: [...det.partidosOrgsRotulos],
-      });
-    }
-
-    const { aceitos, excluidos } = selecionarFamosos(candidatos, bloqueados, 3, EXCLUIR_AREAS);
-    const excluidosComSemPt = [...semPt, ...excluidos];
-    const daWikidata = aceitos.map((p) => ({
-      nome: p.nome,
-      ano: p.ano,
-      ...(p.brasil ? { brasil: true } : {}),
-      area: p.area,
-    }));
-
-    if (CURADAS_CHAVES.has(chave)) {
-      const curada = normalizarCurada(existentes[chave]);
-      tabelaOrdenada[chave] = curada;
-      for (const p of curada) {
-        const aval = avaliarFamoso(p, bloqueados, EXCLUIR_AREAS);
-        if (!aval.aceito) {
-          curadasRejeitadas.push({ data: chave, nome: p.nome, area: p.area, motivo: aval.motivo });
-        }
-      }
-      const nomesCurados = curada.map((p) => p.nome).join(", ");
-      const nomesWd = daWikidata.map((p) => p.nome).join(", ");
-      if (nomesCurados !== nomesWd) {
-        divergencias.push(`${chave}: curada [${nomesCurados}] vs Wikidata [${nomesWd}]`);
-      }
-    } else {
-      tabelaOrdenada[chave] = daWikidata;
-      for (const p of daWikidata) nomesGlobais.add(nomeNormalizado(p.nome));
-      for (const p of aceitos) {
-        outrasPorPessoa.set(`${chave}|${p.nome}`, p.outrasOcupacoes || []);
-      }
-      for (const ex of excluidosComSemPt) {
-        excluidosTodos.push({ data: chave, ...ex });
-      }
-    }
-  }
+  const {
+    tabelaOrdenada,
+    excluidosTodos,
+    curadasRejeitadas,
+    divergencias,
+    outrasPorPessoa,
+  } = montarTabelaGerada({
+    chaves: todasAsDatas().map((d) => d.chave),
+    topPorData,
+    detalhes,
+    existentes,
+    bloqueados,
+    areasCuradas,
+  });
 
   fs.writeFileSync(CAMINHO_JSON, JSON.stringify(tabelaOrdenada, null, 2) + "\n", "utf8");
   fs.writeFileSync(
@@ -616,7 +683,15 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  carregarAreasCuradas,
+  gerarRelatorio,
+  montarTabelaGerada,
+};

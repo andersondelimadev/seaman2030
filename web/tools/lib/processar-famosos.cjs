@@ -124,11 +124,62 @@ function areaDaOcupacao(escolhida, mapaArea) {
   return mapaArea[escolhida.qid] || "outros";
 }
 
+function validarEntradaAreaCurada(nome, area, areasPermitidas) {
+  if (typeof nome !== "string" || nome.trim().length === 0) {
+    throw new Error("Nome invalido no mapa de areas curadas.");
+  }
+  if (typeof area !== "string" || !areasPermitidas.has(area)) {
+    throw new Error(`Area invalida no mapa de areas curadas para "${nome}": "${area}".`);
+  }
+}
+
+function validarAreasCuradas(mapa, areasPermitidas) {
+  if (!mapa || typeof mapa !== "object" || Array.isArray(mapa)) {
+    throw new Error("Mapa de areas curadas deve ser um objeto JSON { nome: area }.");
+  }
+  const entradas = Object.entries(mapa);
+  if (entradas.length === 0) {
+    throw new Error("Mapa de areas curadas nao pode estar vazio.");
+  }
+  for (const [nome, area] of entradas) {
+    validarEntradaAreaCurada(nome, area, areasPermitidas);
+  }
+  return mapa;
+}
+
+function aplicarAreasNaLista(lista, mapa, encontrados) {
+  return (lista || []).map((p) => {
+    if (!Object.prototype.hasOwnProperty.call(mapa, p.nome)) return { ...p };
+    encontrados.add(p.nome);
+    return { ...p, area: mapa[p.nome] };
+  });
+}
+
+function aplicarAreasCuradas(tabela, mapa, areasPermitidas) {
+  validarAreasCuradas(mapa, areasPermitidas);
+  const encontrados = new Set();
+  const resultado = {};
+
+  for (const [chave, lista] of Object.entries(tabela || {})) {
+    resultado[chave] = aplicarAreasNaLista(lista, mapa, encontrados);
+  }
+
+  const faltantes = Object.keys(mapa).filter((nome) => !encontrados.has(nome));
+  if (faltantes.length > 0) {
+    throw new Error(
+      `Nomes do mapa de areas curadas ausentes na tabela (${faltantes.length}): ${faltantes.slice(0, 10).join(", ")}`,
+    );
+  }
+  return resultado;
+}
+
 module.exports = {
+  aplicarAreasCuradas,
   areaDaOcupacao,
   deduplicarGlobal,
   escolherOcupacao,
   filtrarDatasBestRank,
   limparTextoPreservandoAcentos,
   nomeNormalizado,
+  validarAreasCuradas,
 };
